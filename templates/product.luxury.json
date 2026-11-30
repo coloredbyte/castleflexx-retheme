@@ -232,7 +232,7 @@
         "desktop_layout": "left",
         "desktop_media_layout": "thumbnail_slider",
         "show_arrow_button": true,
-        "mobile_media_size": "full_width",
+        "mobile_media_size": "75%",
         "show_thumnail_mobile": true,
         "transition_style": "fade",
         "image_ratio": "natural",
