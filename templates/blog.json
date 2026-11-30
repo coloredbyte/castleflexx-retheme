@@ -111,7 +111,7 @@
       "type": "main-blog",
       "custom_css": [
         ".x-pgw {text-align: center; padding-bottom: 0px;}",
-        " .x-auto-focus {margin-top: 28px;}"
+        ".x-auto-focus {margin-top: 28px;}"
       ],
       "settings": {
         "heading_tag": "h1",
@@ -151,7 +151,7 @@
         "button_read_more_label": "READ NOW",
         "spacing_col": 32,
         "spacing_row": 60,
-        "padding_top": 0,
+        "padding_top": 20,
         "padding_bottom": 60,
         "spacing_row_mobile": 28,
         "padding_top_mobile": 0,
