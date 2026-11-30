@@ -217,6 +217,12 @@
 
   assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src'
 -%}
+
+{%- comment -%} Blank unless this visitor may not buy; then it replaces the buy buttons. {%- endcomment -%}
+{%- capture member_gate -%}
+  {%- render 'castlefit-member-gate', product: product -%}
+{%- endcapture -%}
+{%- assign member_gate = member_gate | strip -%}
 {%- if product.selected_or_first_available_variant.quantity_price_breaks.size > 0 -%}
   {%- capture quantity_price_breaks -%}
     [
@@ -843,7 +849,8 @@
                   {%- capture b2b_price_hidden -%}
                     {%- render 'b2b-price-hidden', product: product -%}
                   {%- endcapture -%}
-                  {%- unless settings.hide_cart or b2b_price_hidden contains 'true' -%}
+                  {{- member_gate -}}
+                  {%- unless settings.hide_cart or b2b_price_hidden contains 'true' or member_gate != blank -%}
                     {%- liquid
                       assign gift_card_recipient_active = false
                       if block.settings.show_gift_card_recipient and product.gift_card?
@@ -2903,7 +2910,7 @@
           </div>
         </div>
 
-        {%- if block_sticky_add_to_cart -%}
+        {%- if block_sticky_add_to_cart and member_gate == blank -%}
           {% liquid
             assign ratio = 100
             case section.settings.image_ratio

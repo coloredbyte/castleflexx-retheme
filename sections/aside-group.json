@@ -192,6 +192,13 @@
             "style": "adapt"
           }
         },
+        "subscription": {
+          "type": "subscription",
+          "settings": {
+            "label": "Purchase options",
+            "text": ""
+          }
+        },
         "buy-buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -238,6 +245,7 @@
         "description",
         "variant-picker",
         "quantity-selector",
+        "subscription",
         "buy-buttons",
         "view_detail_XLwXXA"
       ],
