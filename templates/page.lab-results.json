@@ -1332,6 +1332,9 @@
         "product_3",
         "product_4"
       ],
+      "custom_css": [
+        ".button-text-link {color: #191919;}"
+      ],
       "settings": {
         "title": "Quality You Can Trust",
         "highlight_type": "underline",
