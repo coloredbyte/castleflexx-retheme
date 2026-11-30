@@ -22,9 +22,11 @@
             "subheading": "",
             "subheading_size": 100,
             "text": "Answers to Your Questions",
-            "text_size": 130,
+            "text_size": 120,
             "content_box_type": "square",
-            "add_frame": false
+            "add_frame": false,
+            "color_content_box_light": "rgba(0,0,0,0)",
+            "color_content_box_dark": "rgba(0,0,0,0)"
           }
         }
       },
@@ -33,6 +35,7 @@
       ],
       "settings": {
         "heading": "Promotion Banner",
+        "image": "shopify://shop_images/CFSR-221_1.png",
         "image_link": "",
         "open_new_window": false,
         "image_overlay_opacity": 30,
@@ -46,15 +49,18 @@
         "padding_full_width": false,
         "adapt_corners_desktop": false,
         "rounded_corner_image": false,
+        "desktop_ratio": "px",
         "desktop_height": "450px",
         "padding_top": 0,
         "padding_bottom": 80,
         "full_width_mobile": true,
         "adapt_corners_mobile": false,
         "rounded_corner_image_mobile": false,
+        "mobile_ratio": "px",
         "mobile_height": "250px",
         "padding_top_mobile": 0,
-        "padding_bottom_mobile": 60
+        "padding_bottom_mobile": 60,
+        "section_scheme": "store"
       }
     },
     "main": {
@@ -68,11 +74,18 @@
         "full_width_breadcrumb": true,
         "desktop_content_alignment": "text-left",
         "mobile_content_alignment": "text-left",
+        "background_color_light": "rgba(0,0,0,0)",
+        "text_color_light": "rgba(0,0,0,0)",
+        "textlink_color_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)",
+        "text_color_dark": "rgba(0,0,0,0)",
+        "textlink_color_dark": "rgba(0,0,0,0)",
         "max_container_page_width": 100,
         "padding_top": 0,
         "padding_bottom": 0,
         "padding_top_mobile": 0,
-        "padding_bottom_mobile": 0
+        "padding_bottom_mobile": 0,
+        "section_scheme": "store"
       }
     },
     "faq": {
@@ -85,7 +98,8 @@
             "another_icon": "",
             "custom_icon": "",
             "heading": "What makes Puff Beauty Haven unique?",
-            "row_content": "<p>Puff Beauty Haven stands out for its curated selection of skincare and makeup products that prioritize quality, efficacy, and a touch of elegance. Each product is handpicked to create a beauty haven for our customers.</p>"
+            "row_content": "<p>Puff Beauty Haven stands out for its curated selection of skincare and makeup products that prioritize quality, efficacy, and a touch of elegance. Each product is handpicked to create a beauty haven for our customers.</p>",
+            "open_by_default": false
           }
         },
         "block-2": {
@@ -95,7 +109,8 @@
             "another_icon": "",
             "custom_icon": "",
             "heading": "How can I determine the right skincare products for my skin type?",
-            "row_content": "<p>Explore our detailed product descriptions, which include information on skin types each product is suitable for. Additionally, our skincare specialists are available to provide personalized recommendations.</p>"
+            "row_content": "<p>Explore our detailed product descriptions, which include information on skin types each product is suitable for. Additionally, our skincare specialists are available to provide personalized recommendations.</p>",
+            "open_by_default": false
           }
         },
         "block-3": {
@@ -105,7 +120,8 @@
             "another_icon": "",
             "custom_icon": "",
             "heading": "Do you offer samples of your products?",
-            "row_content": "<p>At this time, we don't provide samples, but we offer a Puff Essentials Discovery Kit, perfect for those wanting to explore a selection of our curated products.</p>"
+            "row_content": "<p>At this time, we don't provide samples, but we offer a Puff Essentials Discovery Kit, perfect for those wanting to explore a selection of our curated products.</p>",
+            "open_by_default": false
           }
         },
         "block-4": {
@@ -115,7 +131,8 @@
             "another_icon": "",
             "custom_icon": "",
             "heading": "Can I get assistance with choosing the right makeup shades?",
-            "row_content": "<p>Certainly! Contact our beauty consultants for personalized assistance in choosing makeup shades that complement your skin tone and preferences.</p>"
+            "row_content": "<p>Certainly! Contact our beauty consultants for personalized assistance in choosing makeup shades that complement your skin tone and preferences.</p>",
+            "open_by_default": false
           }
         },
         "frequently_asked_question_dqkTRm": {
@@ -125,7 +142,8 @@
             "another_icon": "",
             "custom_icon": "",
             "heading": "Are your products cruelty-free?",
-            "row_content": "<p>Yes, all of our products are cruelty-free. We do not test on animals, and we ensure that our suppliers adhere to the same ethical standards.</p>"
+            "row_content": "<p>Yes, all of our products are cruelty-free. We do not test on animals, and we ensure that our suppliers adhere to the same ethical standards.</p>",
+            "open_by_default": false
           }
         }
       },
@@ -161,7 +179,10 @@
         "mobile_height": "250px",
         "show_section_divider_mobile": false,
         "padding_top_mobile": 20,
-        "padding_bottom_mobile": 64
+        "padding_bottom_mobile": 64,
+        "section_scheme": "store",
+        "background_color_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)"
       }
     },
     "faq_KdyWzh": {
@@ -174,7 +195,8 @@
             "another_icon": "",
             "custom_icon": "",
             "heading": "What payment methods do you accept?",
-            "row_content": "<p>We accept various payment methods, including credit/debit cards (Visa, Mastercard, American Express), PayPal, and in some locations, cash on delivery.</p>"
+            "row_content": "<p>We accept various payment methods, including credit/debit cards (Visa, Mastercard, American Express), PayPal, and in some locations, cash on delivery.</p>",
+            "open_by_default": false
           }
         },
         "frequently_asked_question_GihRtG": {
@@ -184,7 +206,8 @@
             "another_icon": "",
             "custom_icon": "",
             "heading": "Do you offer international shipping?",
-            "row_content": "<p>Yes, we offer international shipping to many countries. Shipping costs and delivery times may vary depending on your location. Please refer to our shipping policy or contact our customer service team for more information.</p>"
+            "row_content": "<p>Yes, we offer international shipping to many countries. Shipping costs and delivery times may vary depending on your location. Please refer to our shipping policy or contact our customer service team for more information.</p>",
+            "open_by_default": false
           }
         },
         "frequently_asked_question_KVdWRq": {
@@ -194,7 +217,8 @@
             "another_icon": "",
             "custom_icon": "",
             "heading": "How can I track my order?",
-            "row_content": "<p>Once your order has been shipped, you will receive a tracking number via email or SMS, depending on the contact information provided at checkout. You can use this tracking number to monitor the status of your delivery.</p>"
+            "row_content": "<p>Once your order has been shipped, you will receive a tracking number via email or SMS, depending on the contact information provided at checkout. You can use this tracking number to monitor the status of your delivery.</p>",
+            "open_by_default": false
           }
         }
       },
@@ -228,7 +252,10 @@
         "mobile_height": "250px",
         "show_section_divider_mobile": false,
         "padding_top_mobile": 28,
-        "padding_bottom_mobile": 28
+        "padding_bottom_mobile": 28,
+        "section_scheme": "store",
+        "background_color_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)"
       }
     },
     "contact_form_KGFwd7": {
@@ -297,7 +324,10 @@
         "full_width_mobile": false,
         "show_section_divider_mobile": false,
         "padding_top_mobile": 28,
-        "padding_bottom_mobile": 28
+        "padding_bottom_mobile": 28,
+        "section_scheme": "store",
+        "background_color_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)"
       }
     }
   },
