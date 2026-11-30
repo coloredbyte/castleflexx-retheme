@@ -15,13 +15,13 @@
         "text": {
           "type": "image_banner",
           "settings": {
-            "heading": "FAQs",
+            "heading": "Frequently Asked Questions",
             "highlight_type": "underline",
             "heading_size": 170,
             "heading_tag": "h2",
             "subheading": "",
             "subheading_size": 100,
-            "text": "Answers to Your Questions",
+            "text": "",
             "text_size": 120,
             "content_box_type": "square",
             "add_frame": false,
@@ -57,9 +57,9 @@
         "adapt_corners_mobile": false,
         "rounded_corner_image_mobile": false,
         "mobile_ratio": "px",
-        "mobile_height": "250px",
+        "mobile_height": "300px",
         "padding_top_mobile": 0,
-        "padding_bottom_mobile": 60,
+        "padding_bottom_mobile": 0,
         "section_scheme": "store"
       }
     },
