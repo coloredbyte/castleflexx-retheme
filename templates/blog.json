@@ -117,7 +117,8 @@
         ".x-pgw {text-align: center; padding-bottom: 0px;}",
         ".x-auto-focus {margin-top: 28px;}",
         ".mt-1 {border-radius: 999px; font-weight: 400;}",
-        "@media only screen and (max-width: 748px) {h1 {font-size: 32px; }}"
+        ".mt-5 {font-size: 14px; color: #686868; font-weight: 300; line-height: 160%;}",
+        "@media only screen and (max-width: 748px) {h1 {font-size: 32px; } .mt-5 {font-size: 13px; }}"
       ],
       "settings": {
         "heading_tag": "h1",
@@ -148,13 +149,13 @@
         "image_ratio": "75",
         "item_secondary_background": false,
         "show_author": true,
-        "show_name": true,
+        "show_name": false,
         "show_date": true,
         "show_excerpt": true,
         "show_tag": true,
-        "show_comment_counts": true,
-        "show_read_more": false,
-        "button_read_more_label": "READ NOW",
+        "show_comment_counts": false,
+        "show_read_more": true,
+        "button_read_more_label": "Read More",
         "spacing_col": 32,
         "spacing_row": 60,
         "padding_top": 20,
