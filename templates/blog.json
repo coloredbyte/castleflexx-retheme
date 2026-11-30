@@ -109,6 +109,9 @@
     },
     "main": {
       "type": "main-blog",
+      "custom_css": [
+        ".x-pgw {align-content: center;}"
+      ],
       "settings": {
         "heading_tag": "h1",
         "show_all_tags": true,
