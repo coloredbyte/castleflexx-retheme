@@ -548,6 +548,7 @@
             },
             "details_pack_reach": {
               "type": "lab-details",
+              "disabled": true,
               "settings": {
                 "title": "TPU Fabric REACH Lab Details",
                 "pass": true,
@@ -630,6 +631,7 @@
             },
             "details_pack_rohs": {
               "type": "lab-details",
+              "disabled": true,
               "settings": {
                 "title": "TPU Fabric RoHS Lab Details",
                 "pass": true,
@@ -712,6 +714,7 @@
             },
             "details_pack_prop65": {
               "type": "lab-details",
+              "disabled": true,
               "settings": {
                 "title": "TPU Fabric Prop 65 Lab Details",
                 "pass": true,
