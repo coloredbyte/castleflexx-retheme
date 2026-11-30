@@ -26,7 +26,7 @@
             "see_less_label": "See less",
             "block_scheme": "section",
             "heading_light": "rgba(0,0,0,0)",
-            "text_light": "rgba(0,0,0,0)",
+            "text_light": "#3E4044",
             "color_heading_highlight_light": "rgba(0,0,0,0)",
             "heading_dark": "rgba(0,0,0,0)",
             "text_dark": "rgba(0,0,0,0)",
@@ -63,7 +63,7 @@
         "button_fFA8AK"
       ],
       "custom_css": [
-        ".font-medium {font-size: 12px; padding-top: 12px; font-weight: 600; letter-spacing: 0.12em;}",
+        ".font-medium {font-size: 12px; color: #a8501f; padding-top: 12px; font-weight: 600; letter-spacing: 0.12em;}",
         "@media only screen and (max-width: 748px) {h2 {font-size: 28px; }}"
       ],
       "name": "t:sections.image-with-text.name",
