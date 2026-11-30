@@ -115,7 +115,7 @@
                 "property_2": {
                   "type": "lab-result-property",
                   "settings": {
-                    "icon": "shopify://shop_images/icon_2.png",
+                    "icon": "shopify://shop_images/icon-molecule.svg",
                     "title": "Verified by Eurofins",
                     "description": "<p>Internationally recognized independent testing laboratory, providing third-party verification of the results.</p>"
                   },
@@ -420,7 +420,7 @@
                 "property_pack_1": {
                   "type": "lab-result-property",
                   "settings": {
-                    "icon": "shopify://shop_images/icon_4.png",
+                    "icon": "shopify://shop_images/icon_1.png",
                     "title": "SGS + REACH Screened",
                     "description": ""
                   },
@@ -429,7 +429,7 @@
                 "property_pack_3": {
                   "type": "lab-result-property",
                   "settings": {
-                    "icon": "shopify://shop_images/icon_5.png",
+                    "icon": "shopify://shop_images/icon_2a6d9c37-9439-4ec3-af2b-9fbd4a580067.svg",
                     "title": "Screened for 253 substances of very high concern",
                     "description": ""
                   },
@@ -438,7 +438,7 @@
                 "property_pack_2": {
                   "type": "lab-result-property",
                   "settings": {
-                    "icon": "shopify://shop_images/icon_6.png",
+                    "icon": "shopify://shop_images/icon-checkmark.svg",
                     "title": "No tested SVHC substances detected above reporting limits",
                     "description": ""
                   },
@@ -447,7 +447,7 @@
                 "property_pack_4": {
                   "type": "lab-result-property",
                   "settings": {
-                    "icon": "shopify://shop_images/icon_7.png",
+                    "icon": "shopify://shop_images/icon-molecule.svg",
                     "title": "Includes PFAS-related compounds, phthalates, lead, and BPA-related substances",
                     "description": ""
                   },
