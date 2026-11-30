@@ -846,6 +846,7 @@
             "card_air_4": {
               "type": "lab-card",
               "settings": {
+                "image": "shopify://shop_images/sgs_logo.png",
                 "badge": "",
                 "title": "Lab",
                 "subtitle": "SGS",
