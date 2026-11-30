@@ -110,7 +110,7 @@
     "main": {
       "type": "main-blog",
       "custom_css": [
-        ".x-pgw {align-content: center;}"
+        ".x-pgw {text-align: center; padding-bottom: 0px;}"
       ],
       "settings": {
         "heading_tag": "h1",
