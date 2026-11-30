@@ -16,7 +16,7 @@
         "title": "CastleFlexx \nLab Results \nand PFAS Testing",
         "description": "<p>CastleFlexx submitted materials for independent PFAS screening. Here are the results, the method, and what the report means.</p>",
         "image": "shopify://shop_images/Group_3_1.webp",
-        "cta1_label": "Eurofins Test Summary",
+        "cta1_label": "Eurofins Summary",
         "cta1_url": "https://cdn.shopify.com/s/files/1/0507/8358/4447/files/CastleFlexx_Coated_Fabric_Eurofins_TOF_Test_English_Public_Summary.pdf",
         "cta2_label": "Product Testing Details",
         "cta2_url": "/pages/lab-results#lab-results"
@@ -526,17 +526,6 @@
                 "dp_limit"
               ]
             },
-            "richtext_pack": {
-              "type": "lab-richtext",
-              "settings": {
-                "title": "Why to Test for SVHC?",
-                "content": "<p>The SGS REACH SVHC Screening is an independent laboratory test that analyzes products for the presence of chemicals classified by the European Chemicals Agency (ECHA) as Substances of Very High Concern (SVHCs).</p><p>CastlePack was screened for 253 officially listed SVHCs plus one additional potential SVHC, covering many commonly discussed chemical groups such as phthalates, lead, and BPA-related substances. The laboratory found <strong>no tested SVHCs above the reporting threshold of 0.1% by weight</strong>, resulting in a PASS.</p>",
-                "disclaimer": "",
-                "padding_bottom": 40,
-                "padding_bottom_mobile": 30
-              },
-              "blocks": {}
-            },
             "details_pack_reach": {
               "type": "lab-details",
               "settings": {
@@ -773,6 +762,17 @@
                 "dp6_5",
                 "dp6_6"
               ]
+            },
+            "richtext_pack": {
+              "type": "lab-richtext",
+              "settings": {
+                "title": "Why to Test for SVHC?",
+                "content": "<p>The SGS REACH SVHC Screening is an independent laboratory test that analyzes products for the presence of chemicals classified by the European Chemicals Agency (ECHA) as Substances of Very High Concern (SVHCs).</p><p>CastlePack was screened for 253 officially listed SVHCs plus one additional potential SVHC, covering many commonly discussed chemical groups such as phthalates, lead, and BPA-related substances. The laboratory found <strong>no tested SVHCs above the reporting threshold of 0.1% by weight</strong>, resulting in a PASS.</p>",
+                "disclaimer": "",
+                "padding_bottom": 40,
+                "padding_bottom_mobile": 30
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -990,21 +990,13 @@
                 "da_method"
               ]
             },
-            "richtext_air": {
-              "type": "lab-richtext",
-              "settings": {
-                "title": "Why to Test for PFAS?",
-                "content": "<p>Independent PFAS testing helps verify that product materials have been screened for a broad range of regulated PFAS compounds. It also supports compliance with evolving global chemical regulations while giving customers greater confidence in the materials used.</p><p>For this test, SGS analyzed the CastleAir sample using advanced laboratory techniques, including GC-MS, GC-MS/MS, and HPLC-MS/MS, to screen for a comprehensive list of regulated PFAS compounds and PFAS-related substances. The results reported <strong>no detectable levels of the tested PFAS compounds above the applicable limits</strong>, resulting in a <strong>PASS</strong>.</p>",
-                "disclaimer": "",
-                "padding_bottom": 40,
-                "padding_bottom_mobile": 30
-              },
-              "blocks": {}
-            },
             "details_air_cover": {
               "type": "lab-details",
               "settings": {
                 "title": "Fitted Cover Lab Details",
+                "logo": "shopify://shop_images/image_5_2.png",
+                "logo_height": 60,
+                "logo_height_mobile": 36,
                 "pass": true,
                 "result_label": "Result:",
                 "result_value": "PASS",
@@ -1013,10 +1005,7 @@
                 "report_label": "Download Report",
                 "note": "",
                 "padding_bottom": 40,
-                "padding_bottom_mobile": 32,
-                "logo": "shopify://shop_images/image_5_2.png",
-                "logo_height": 60,
-                "logo_height_mobile": 36
+                "padding_bottom_mobile": 32
               },
               "blocks": {
                 "dac_1": {
@@ -1085,6 +1074,17 @@
                 "dac_6",
                 "dac_7"
               ]
+            },
+            "richtext_air": {
+              "type": "lab-richtext",
+              "settings": {
+                "title": "Why to Test for PFAS?",
+                "content": "<p>Independent PFAS testing helps verify that product materials have been screened for a broad range of regulated PFAS compounds. It also supports compliance with evolving global chemical regulations while giving customers greater confidence in the materials used.</p><p>For this test, SGS analyzed the CastleAir sample using advanced laboratory techniques, including GC-MS, GC-MS/MS, and HPLC-MS/MS, to screen for a comprehensive list of regulated PFAS compounds and PFAS-related substances. The results reported <strong>no detectable levels of the tested PFAS compounds above the applicable limits</strong>, resulting in a <strong>PASS</strong>.</p>",
+                "disclaimer": "",
+                "padding_bottom": 40,
+                "padding_bottom_mobile": 30
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -1106,6 +1106,7 @@
         "tab_castleair"
       ],
       "settings": {
+        "anchor_id": "lab-results",
         "desktop_padding_top": 80,
         "desktop_padding_bottom": 80,
         "mobile_padding_top": 40,
