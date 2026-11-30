@@ -141,14 +141,14 @@
             "details_1": {
               "type": "lab-details",
               "settings": {
-                "title": "CastleFlexx Coated Fabric — Eurofins TOF Screening",
+                "title": "Lab Details",
                 "logo": "shopify://shop_images/image_2_2.png",
                 "pass": true,
                 "result_label": "Result:",
                 "result_value": "PASS",
-                "result_summary": "<p>Total Organic Fluorine (TOF): Not Detected, at a laboratory reporting limit of 10 mg/kg. PASS against the client's stated TOF requirement of less than 10 mg/kg.</p>",
+                "result_summary": "<p>No PFAS-type organic fluorine detected above 10-ppm.</p>",
                 "report_url": "https://cdn.shopify.com/s/files/1/0507/8358/4447/files/CastleFlexx_Coated_Fabric_Eurofins_TOF_Test_English_Public_Summary.pdf",
-                "report_label": "Download Test Summary",
+                "report_label": "Download Report",
                 "note": "",
                 "padding_bottom": 40,
                 "padding_bottom_mobile": 32
@@ -166,7 +166,7 @@
                   "type": "lab-property",
                   "settings": {
                     "label": "Lab:",
-                    "value": "<p>Eurofins MTS Consumer Product Testing</p>"
+                    "value": "<p>Eurofins</p>"
                   },
                   "blocks": {}
                 },
@@ -198,7 +198,7 @@
                   "type": "lab-property",
                   "settings": {
                     "label": "Sample:",
-                    "value": "<p>Green fabric with transparent lamination (raw material)</p>"
+                    "value": "<p>CastleFlexx</p>"
                   },
                   "blocks": {}
                 },
@@ -206,7 +206,7 @@
                   "type": "lab-property",
                   "settings": {
                     "label": "Test Method:",
-                    "value": "<p>TOF = TF − TIF (TF per ASTM D7359-23)</p>"
+                    "value": "<p>TOF screening</p>"
                   },
                   "blocks": {}
                 }
