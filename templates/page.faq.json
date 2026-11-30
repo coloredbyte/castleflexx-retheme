@@ -65,6 +65,7 @@
     },
     "main": {
       "type": "main-page",
+      "disabled": true,
       "settings": {
         "show_heading": false,
         "heading_size": 100,
@@ -94,11 +95,11 @@
         "block-1": {
           "type": "frequently_asked_question",
           "settings": {
-            "icon": "faq",
+            "icon": "none",
             "another_icon": "",
             "custom_icon": "",
-            "heading": "What makes Puff Beauty Haven unique?",
-            "row_content": "<p>Puff Beauty Haven stands out for its curated selection of skincare and makeup products that prioritize quality, efficacy, and a touch of elegance. Each product is handpicked to create a beauty haven for our customers.</p>",
+            "heading": "How is this better than typical stretch straps?",
+            "row_content": "<p>CastleFlexx is the only device with a weight assisted mobility bar as well as a unique patented \"foot hammock\" that is completely velcro free. Our foot hammock gives you the ability to fully flex the toes back, resulting in a stretched plantar fascia. It is truly one of a kind. Fasciial slips insert into all phalanges so it is important to have the toes stretched actively into extension as the foot is pulled into dorsiflexion. Simply put, a stretching strap does NOT achieve this. Furthermore, stretch straps also lack the other components that make CastleFlexx so unique such as the ability to use the weighted mobility bar to improve core strength which is important because it takes stress off of your lower back.</p>",
             "open_by_default": false
           }
         },
@@ -155,13 +156,13 @@
         "frequently_asked_question_dqkTRm"
       ],
       "settings": {
-        "heading": "Products FAQs",
+        "heading": "",
         "highlight_type": "underline",
         "heading_size": 100,
         "heading_tag": "h2",
         "heading_alignment": "center",
         "show_border": false,
-        "row_background": false,
+        "row_background": true,
         "collapsible": true,
         "show_view_all": false,
         "view_all_position": "top",
@@ -178,81 +179,8 @@
         "image_alignment_mobile": "left",
         "mobile_height": "250px",
         "show_section_divider_mobile": false,
-        "padding_top_mobile": 20,
-        "padding_bottom_mobile": 64,
-        "section_scheme": "store",
-        "background_color_light": "rgba(0,0,0,0)",
-        "background_color_dark": "rgba(0,0,0,0)"
-      }
-    },
-    "faq_KdyWzh": {
-      "type": "faq",
-      "blocks": {
-        "frequently_asked_question_Q3wVRx": {
-          "type": "frequently_asked_question",
-          "settings": {
-            "icon": "faq",
-            "another_icon": "",
-            "custom_icon": "",
-            "heading": "What payment methods do you accept?",
-            "row_content": "<p>We accept various payment methods, including credit/debit cards (Visa, Mastercard, American Express), PayPal, and in some locations, cash on delivery.</p>",
-            "open_by_default": false
-          }
-        },
-        "frequently_asked_question_GihRtG": {
-          "type": "frequently_asked_question",
-          "settings": {
-            "icon": "faq",
-            "another_icon": "",
-            "custom_icon": "",
-            "heading": "Do you offer international shipping?",
-            "row_content": "<p>Yes, we offer international shipping to many countries. Shipping costs and delivery times may vary depending on your location. Please refer to our shipping policy or contact our customer service team for more information.</p>",
-            "open_by_default": false
-          }
-        },
-        "frequently_asked_question_KVdWRq": {
-          "type": "frequently_asked_question",
-          "settings": {
-            "icon": "faq",
-            "another_icon": "",
-            "custom_icon": "",
-            "heading": "How can I track my order?",
-            "row_content": "<p>Once your order has been shipped, you will receive a tracking number via email or SMS, depending on the contact information provided at checkout. You can use this tracking number to monitor the status of your delivery.</p>",
-            "open_by_default": false
-          }
-        }
-      },
-      "block_order": [
-        "frequently_asked_question_Q3wVRx",
-        "frequently_asked_question_GihRtG",
-        "frequently_asked_question_KVdWRq"
-      ],
-      "settings": {
-        "heading": "Shippping & Returns FAQs",
-        "highlight_type": "underline",
-        "heading_size": 100,
-        "heading_tag": "h2",
-        "heading_alignment": "center",
-        "show_border": false,
-        "row_background": false,
-        "collapsible": true,
-        "show_view_all": false,
-        "view_all_position": "top",
-        "button_link": "",
-        "open_new_window": false,
-        "enable_microdata_schema": false,
-        "desktop_layout": "1",
-        "image_alignment": "left",
-        "desktop_height": "400px",
-        "show_section_divider": false,
-        "make_full_page_width": false,
-        "padding_top": 28,
-        "padding_bottom": 28,
-        "image_alignment_mobile": "left",
-        "mobile_height": "250px",
-        "show_section_divider_mobile": false,
-        "padding_top_mobile": 28,
-        "padding_bottom_mobile": 28,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
         "section_scheme": "store",
         "background_color_light": "rgba(0,0,0,0)",
         "background_color_dark": "rgba(0,0,0,0)"
@@ -335,7 +263,6 @@
     "promotion-banner",
     "main",
     "faq",
-    "faq_KdyWzh",
     "contact_form_KGFwd7"
   ]
 }
