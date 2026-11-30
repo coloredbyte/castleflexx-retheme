@@ -109,7 +109,7 @@
             "heading": "Size Guide",
             "select_page": "size-guide",
             "additional_info": "Add extra details for the image, such as measuring guide or important notes.",
-            "size_chart_type": "popup"
+            "size_chart_type": "drawer"
           }
         },
         "upsell_aH7axd": {
