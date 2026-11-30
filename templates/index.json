@@ -1696,7 +1696,7 @@
             "see_less_label": "See less",
             "block_scheme": "section",
             "heading_light": "rgba(0,0,0,0)",
-            "text_light": "rgba(0,0,0,0)",
+            "text_light": "#3E4044",
             "color_heading_highlight_light": "rgba(0,0,0,0)",
             "heading_dark": "rgba(0,0,0,0)",
             "text_dark": "rgba(0,0,0,0)",
