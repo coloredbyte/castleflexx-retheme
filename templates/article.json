@@ -69,6 +69,7 @@
         "content",
         "button"
       ],
+      "custom_css": [],
       "settings": {
         "blog_show_comment_counts": false,
         "enable_microdata": false,
@@ -87,6 +88,11 @@
     },
     "featured_blog_EEfNH4": {
       "type": "featured-blog",
+      "custom_css": [
+        ".mt-5 {font-size: 14px; color: #686868; font-weight: 300; line-height: 160%;}",
+        ".nav-link {font-weight: 600;}",
+        "@media only screen and (max-width: 748px) {h1 {font-size: 32px; } .mt-5 {padding-bottom: 0px; }}"
+      ],
       "name": "t:sections.featured-blog.name",
       "settings": {
         "heading": "You May Also Like",
