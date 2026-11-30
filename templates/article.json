@@ -147,47 +147,58 @@
         "section_scheme": "store"
       }
     },
-    "c76580cd-4e30-403e-a8b4-d687105c2965": {
-      "type": "rich-text",
-      "blocks": {
-        "template--15961075744868__c76580cd-4e30-403e-a8b4-d687105c2965-text-1": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>",
-            "number_of_lines_shown": "none",
-            "read_more_label": "Read more",
-            "see_less_label": "See less"
-          }
-        }
-      },
-      "block_order": [
-        "template--15961075744868__c76580cd-4e30-403e-a8b4-d687105c2965-text-1"
-      ],
+    "featured_blog_EEfNH4": {
+      "type": "featured-blog",
+      "name": "t:sections.featured-blog.name",
       "settings": {
+        "heading": "You May Also Like",
+        "highlight_type": "underline",
+        "heading_size": 100,
+        "heading_tag": "h2",
+        "heading_alignment": "center",
+        "subheading": "",
+        "blog": "news",
+        "blog_with_tag": "",
+        "post_limit": 3,
+        "columns_desktop": 3,
+        "show_show_more": false,
+        "show_view_all": true,
+        "view_all_position": "top",
+        "title_size": 140,
         "content_alignment": "left",
+        "show_image": true,
+        "image_ratio": "75",
+        "item_secondary_background": false,
+        "show_author": true,
+        "show_name": false,
+        "show_date": true,
+        "show_excerpt": true,
+        "show_tag": true,
+        "show_comment_counts": false,
+        "show_read_more": true,
+        "button_read_more_label": "Read More",
+        "enable_desktop_slider": false,
+        "pagination_desktop": "dots",
+        "swiper_on_mobile": true,
+        "pagination_mobile": "dots",
+        "auto_play": true,
+        "change_slides_speed": 5,
+        "full_width": false,
+        "spacing": 28,
         "show_section_divider": false,
-        "make_full_page_width": true,
         "padding_top": 28,
         "padding_bottom": 28,
-        "content_alignment_mobile": "left",
+        "columns_mobile": "1",
+        "spacing_mobile": 20,
         "show_section_divider_mobile": false,
-        "padding_top_mobile": 28,
-        "padding_bottom_mobile": 28,
-        "section_scheme": "store",
-        "heading_light": "rgba(0,0,0,0)",
-        "color_heading_highlight_light": "rgba(0,0,0,0)",
-        "text_light": "rgba(0,0,0,0)",
-        "background_color_light": "rgba(0,0,0,0)",
-        "heading_dark": "rgba(0,0,0,0)",
-        "color_heading_highlight_dark": "rgba(0,0,0,0)",
-        "text_dark": "rgba(0,0,0,0)",
-        "background_color_dark": "rgba(0,0,0,0)"
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
       }
     }
   },
   "order": [
     "main",
     "side_bar_gVY8Re",
-    "c76580cd-4e30-403e-a8b4-d687105c2965"
+    "featured_blog_EEfNH4"
   ]
 }
