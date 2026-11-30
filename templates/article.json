@@ -21,6 +21,16 @@
             "full_width_mobile": true
           }
         },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_tag": "h1",
+            "blog_show_author": false,
+            "blog_show_date": false,
+            "content_alignment": "text-left",
+            "title_size": 100
+          }
+        },
         "breadcrumbs": {
           "type": "breadcrumbs",
           "settings": {
@@ -35,16 +45,6 @@
             "background_color_dark": "rgba(0,0,0,0)",
             "text_color_dark": "rgba(0,0,0,0)",
             "textlink_color_dark": "rgba(0,0,0,0)"
-          }
-        },
-        "title": {
-          "type": "title",
-          "settings": {
-            "heading_tag": "h1",
-            "blog_show_author": false,
-            "blog_show_date": false,
-            "content_alignment": "text-left",
-            "title_size": 100
           }
         },
         "content": {
@@ -64,8 +64,8 @@
       },
       "block_order": [
         "featured_image",
-        "breadcrumbs",
         "title",
+        "breadcrumbs",
         "content",
         "button"
       ],
