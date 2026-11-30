@@ -16,12 +16,17 @@
           "type": "image_banner",
           "settings": {
             "heading": "Contact us",
+            "highlight_type": "underline",
             "heading_size": 170,
+            "heading_tag": "h2",
             "subheading": "",
+            "subheading_size": 100,
             "text": "Questions? Comments? Let your customers get in touch with you by filling out the email form below. Reassure them that someone will get back to them within a certain timeframe",
             "text_size": 130,
             "content_box_type": "square",
-            "add_frame": false
+            "add_frame": false,
+            "color_content_box_light": "rgba(0,0,0,0)",
+            "color_content_box_dark": "rgba(0,0,0,0)"
           }
         }
       },
@@ -39,25 +44,134 @@
         "position_content_mobile": "center",
         "content_alignment": "center",
         "show_hero": false,
+        "full_width": true,
+        "padding_full_width": false,
+        "adapt_corners_desktop": true,
+        "rounded_corner_image": false,
+        "desktop_ratio": "px",
         "desktop_height": "450px",
         "padding_top": 0,
         "padding_bottom": 0,
+        "full_width_mobile": true,
+        "adapt_corners_mobile": true,
+        "rounded_corner_image_mobile": false,
+        "mobile_ratio": "px",
         "mobile_height": "250px",
         "padding_top_mobile": 0,
-        "padding_bottom_mobile": 0
+        "padding_bottom_mobile": 0,
+        "section_scheme": "store"
+      }
+    },
+    "rich_text_eBJAy7": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_FETrze": {
+          "type": "heading",
+          "settings": {
+            "heading": "Talk about your brand",
+            "highlight_type": "underline",
+            "heading_size": 100,
+            "heading_tag": "h2"
+          }
+        },
+        "text_r73cMm": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>",
+            "number_of_lines_shown": "none",
+            "read_more_label": "Read more",
+            "see_less_label": "See less"
+          }
+        },
+        "button_LdiTcr": {
+          "type": "button",
+          "settings": {
+            "button_label": "Button label",
+            "button_link": "",
+            "open_new_window_button": false,
+            "show_button_style_1": "primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "open_new_window_button_2": false,
+            "show_button_style_2": "primary",
+            "block_scheme": "section",
+            "color_button": "rgba(0,0,0,0)",
+            "color_text_button": "rgba(0,0,0,0)",
+            "color_button_hover": "rgba(0,0,0,0)",
+            "color_text_button_hover": "rgba(0,0,0,0)",
+            "color_button_secondary": "rgba(0,0,0,0)",
+            "secondary_button_text": "rgba(0,0,0,0)",
+            "colors_text_link": "rgba(0,0,0,0)",
+            "color_button_dark": "rgba(0,0,0,0)",
+            "color_text_button_dark": "rgba(0,0,0,0)",
+            "color_button_hover_dark": "rgba(0,0,0,0)",
+            "color_text_button_hover_dark": "rgba(0,0,0,0)",
+            "color_button_secondary_dark": "rgba(0,0,0,0)",
+            "secondary_button_text_dark": "rgba(0,0,0,0)",
+            "colors_text_link_dark": "rgba(0,0,0,0)"
+          }
+        },
+        "caption_XTjjUJ": {
+          "type": "caption",
+          "settings": {
+            "caption": "Add a tagline",
+            "text_style": "uppercase",
+            "text_size": 100
+          }
+        }
+      },
+      "block_order": [
+        "heading_FETrze",
+        "text_r73cMm",
+        "button_LdiTcr",
+        "caption_XTjjUJ"
+      ],
+      "name": "t:sections.rich-text.name",
+      "settings": {
+        "content_alignment": "center",
+        "show_section_divider": false,
+        "make_full_page_width": true,
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "content_alignment_mobile": "center",
+        "show_section_divider_mobile": false,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "section_scheme": "store",
+        "heading_light": "rgba(0,0,0,0)",
+        "color_heading_highlight_light": "rgba(0,0,0,0)",
+        "text_light": "rgba(0,0,0,0)",
+        "background_color_light": "rgba(0,0,0,0)",
+        "heading_dark": "rgba(0,0,0,0)",
+        "color_heading_highlight_dark": "rgba(0,0,0,0)",
+        "text_dark": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)"
       }
     },
     "main": {
       "type": "main-page",
+      "disabled": true,
       "settings": {
         "show_heading": false,
         "heading_size": 100,
+        "heading_tag": "h1",
+        "show_breadcrumbs": true,
+        "show_breadcrumbs_border": false,
+        "full_width_breadcrumb": true,
         "desktop_content_alignment": "text-left",
         "mobile_content_alignment": "text-left",
+        "background_color_light": "rgba(0,0,0,0)",
+        "text_color_light": "rgba(0,0,0,0)",
+        "textlink_color_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)",
+        "text_color_dark": "rgba(0,0,0,0)",
+        "textlink_color_dark": "rgba(0,0,0,0)",
+        "max_container_page_width": 100,
         "padding_top": 0,
         "padding_bottom": 0,
         "padding_top_mobile": 0,
-        "padding_bottom_mobile": 0
+        "padding_bottom_mobile": 0,
+        "section_scheme": "store"
       }
     },
     "form": {
@@ -98,8 +212,10 @@
         "message"
       ],
       "settings": {
-        "heading": "Questions? Send us an email",
+        "heading": "Send us an Email",
+        "highlight_type": "underline",
         "heading_size": 70,
+        "heading_tag": "h2",
         "heading_alignment": "left",
         "text": "",
         "button_label": "Send",
@@ -107,12 +223,16 @@
         "success_message": "Thanks for contacting us. We'll get back to you as soon as possible.",
         "show_content": "info",
         "form_alignment": "left",
+        "desktop_height": "550px",
+        "mobile_height": "400px",
         "contact_heading": "Contact infomation",
+        "highlight_type_1": "underline",
+        "heading_tag_2": "h2",
         "infomation": "",
         "address": "75 9th Ave, New York, NY 10011-7006",
         "phone_nummber": "+1234567890",
         "email_address": "info@yourstore.com",
-        "contact_text": "<p>Opening hours<\/p><p>Mon - Fri, 8:30am - 10:30pm,<br\/>Saturday, 8:30am - 10:30pm,<br\/>Sunday, 8:30am - 10:30pm<\/p>",
+        "contact_text": "<p>Opening hours</p><p>Mon - Fri, 8:30am - 10:30pm,<br/>Saturday, 8:30am - 10:30pm,<br/>Sunday, 8:30am - 10:30pm</p>",
         "full_width": false,
         "show_section_divider": false,
         "padding_top": 76,
@@ -120,12 +240,16 @@
         "full_width_mobile": false,
         "show_section_divider_mobile": false,
         "padding_top_mobile": 48,
-        "padding_bottom_mobile": 60
+        "padding_bottom_mobile": 60,
+        "section_scheme": "store",
+        "background_color_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)"
       }
     }
   },
   "order": [
     "promotion-banner",
+    "rich_text_eBJAy7",
     "main",
     "form"
   ]
