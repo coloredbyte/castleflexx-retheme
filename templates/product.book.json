@@ -607,8 +607,8 @@
         "color_line": "#DEDEDE",
         "color_accent": "#A34D2C",
         "spacing": 40,
-        "padding_top": 80,
-        "padding_bottom": 80
+        "padding_top": 60,
+        "padding_bottom": 60
       }
     },
     "image_with_text_Xh6wM3": {
