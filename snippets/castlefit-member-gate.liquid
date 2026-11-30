@@ -1,0 +1,36 @@
+{% doc %}
+  Stands in for the buy buttons when a product is for CastleFIT members
+  only and the visitor isn't one. Outputs nothing otherwise.
+
+    members-only product? --no--> (blank)
+      | yes
+    tagged member?        --yes-> (blank)
+      | no
+    signed in? --yes--> "Join CastleFIT"
+               --no---> "CastleFIT member? Sign in" (returns here)
+
+  Matches the 'members only' plan card in castlefit-access.
+
+  @param {object} product
+{% enddoc %}
+
+{%- liquid
+  assign members_only_handle = 'after-dark-add-on'
+  assign member_tag = 'Active Subscriber'
+  assign join_url = '/products/castlefit'
+
+  assign gated = false
+  if product.handle == members_only_handle
+    unless customer.tags contains member_tag
+      assign gated = true
+    endunless
+  endif
+
+  assign return_path = request.path | url_encode
+-%}
+
+{%- if gated and customer -%}
+  <a class="button button-solid block w-full text-center leading-normal pt-3 pb-3 pl-5 pr-5 mb-5" data-cf-member-gate="join" href="{{ join_url }}">Join CastleFIT</a>
+{%- elsif gated -%}
+  <a class="button button-solid block w-full text-center leading-normal pt-3 pb-3 pl-5 pr-5 mb-5" data-cf-member-gate="signin" href="/customer_authentication/login?return_to={{ return_path }}">CastleFIT member? Sign in</a>
+{%- endif -%}
