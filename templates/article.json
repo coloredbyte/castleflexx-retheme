@@ -17,7 +17,7 @@
           "settings": {
             "desktop_height": "450px",
             "full_width": true,
-            "mobile_height": "300px",
+            "mobile_height": "250px",
             "full_width_mobile": true
           }
         },
