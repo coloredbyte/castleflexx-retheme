@@ -236,7 +236,7 @@
               "type": "lab-tab-content",
               "settings": {
                 "title": "Fabric Health & Safety Tested",
-                "subtitle": "Measured on a Submitted Fabric Sample",
+                "subtitle": "Cleaner Fabric, Higher Standards",
                 "image": "shopify://shop_images/image_6_2.png",
                 "padding_top": 60,
                 "padding_bottom": 24,
@@ -291,14 +291,14 @@
             "details_2": {
               "type": "lab-details",
               "settings": {
-                "title": "CastleFlexx Fabric — SGS Antimicrobial Activity Test",
+                "title": "Lab Details",
                 "logo": "shopify://shop_images/image_5_2.png",
                 "logo_height": 60,
                 "logo_height_mobile": 36,
                 "pass": true,
                 "result_label": "Result:",
-                "result_value": "Activity Tested",
-                "result_summary": "<p>Antimicrobial activity tested on the submitted fabric sample. Activity values (A*): Staphylococcus aureus 3.6, Candida albicans 2.2, Escherichia coli 0.5.</p>",
+                "result_value": "Activity Demonstrated",
+                "result_summary": "<p>Antimicrobial activity demonstrated. Strongest result against Staphylococcus aureus (A*=3.6), activity against Candida albicans (A*=2.2), limited activity against E.coli (A*=0.5)</p>",
                 "report_url": "https://cdn.shopify.com/s/files/1/0507/8358/4447/files/CastleFlexx_Fabric_SGS_Antimicrobial_Test_English_Public_Summary.pdf",
                 "report_label": "Download Test Summary",
                 "note": "<p>For press/reference: SGS Antimicrobial activity testing under ISO 20743:2021(E), absorption method.</p>",
