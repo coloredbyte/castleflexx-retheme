@@ -146,6 +146,61 @@
             "row_content": "<p>CastleFlexx is velcro-free and does not require any strapping in or out. CastleFlexx has a patented handlebar with optional magnetic weights that provides a controlled comfortable stretch and it wont slip out of your hands like rope straps can. CastleFlexx can be used sitting, standing, or laying down. CastleFlexx is designed to focus on BOTH mobility and flexibility AND you will ALSO get a natural bicep workout while using the device while gripping the bar on both sides.</p>",
             "open_by_default": false
           }
+        },
+        "frequently_asked_question_RWg4Up": {
+          "type": "frequently_asked_question",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "Why is CastleFlexx better than traditional red and black colored stretching devices that use Velcro strap enclosures?",
+            "row_content": "<p>CastleFlexx is velcro-free and does not require any strapping in or out. CastleFlexx has a patented handlebar with optional magnetic weights that provides a controlled comfortable stretch and it wont slip out of your hands like rope straps can. CastleFlexx can be used sitting, standing, or laying down. CastleFlexx is designed to focus on BOTH mobility and flexibility AND you will ALSO get a natural bicep workout while using the device while gripping the bar on both sides.</p>",
+            "open_by_default": false
+          }
+        },
+        "frequently_asked_question_GmPnkC": {
+          "type": "frequently_asked_question",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "Why is CastleFlexx used by pro athletes and what makes it so unique?",
+            "row_content": "<p>Castleflexx is used by the Pros across many different sports from golf and tennis to soccer and football. The athletes report they are “able to improve flexibility which increases power as well as reduces their odds of incurring injuries.” Baseball players are seeing improved velocity and spin rate to their pitches and runners are seeing faster times and a quicker recovery between races. Each sport finds different benefits of Castleflexxing regularly but all seem to agree on one thing, that “it’s the most effective and unique stretch and full body strengthening device they have ever experienced.”</p>",
+            "open_by_default": false
+          }
+        },
+        "frequently_asked_question_jhNgFq": {
+          "type": "frequently_asked_question",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "Can I use my HSA/FSA funds?",
+            "row_content": "<p>Yes! Checkout as a GUEST and choose FSA/HSA at payment, then pay with your HSA/FSA card. CastleFIT and the FlexxMat also ask a few quick health questions. To use HSA/FSA for CastleFIT, choose the one-time option, not auto-renew. You can use your funds for prevention or treating of health related issues.</p>",
+            "open_by_default": false
+          }
+        },
+        "frequently_asked_question_WKnDYi": {
+          "type": "frequently_asked_question",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "Is CastleFlexx TSA approved?",
+            "row_content": "<p>No. Ship it ahead or pack it in your luggage.</p>",
+            "open_by_default": false
+          }
+        },
+        "frequently_asked_question_DqeQ8Y": {
+          "type": "frequently_asked_question",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "Is CastleFlexx TSA approved?",
+            "row_content": "<p>No. Ship it ahead or pack it in your luggage.</p>",
+            "open_by_default": false
+          }
         }
       },
       "block_order": [
@@ -153,7 +208,12 @@
         "frequently_asked_question_H4iBX8",
         "frequently_asked_question_jVtAVz",
         "frequently_asked_question_7DXXPk",
-        "frequently_asked_question_teibXj"
+        "frequently_asked_question_teibXj",
+        "frequently_asked_question_RWg4Up",
+        "frequently_asked_question_GmPnkC",
+        "frequently_asked_question_jhNgFq",
+        "frequently_asked_question_WKnDYi",
+        "frequently_asked_question_DqeQ8Y"
       ],
       "settings": {
         "heading": "",
