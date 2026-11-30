@@ -1,0 +1,137 @@
+/*
+  "Look inside" book preview (sections/book-look-inside.liquid): the book
+  open on a dark studio table, lit from above, so the pages are the
+  brightest thing on screen.
+
+    ............... glow (--li-glow) ...............
+         (<)   [board [photo | steps] board]   (>)
+                 ~~~~~ table shadow ~~~~~
+              [cover] [spread] [spread] [spread]
+
+  Colours, spacing and heading size arrive as --li-* variables from the
+  section settings, so Luisa can change them in the theme editor.
+  .cf-small / .cf-single are set by book-look-inside.js from the
+  component's own width, not the viewport.
+*/
+.cf-look-band {
+  --li-board: 10px;
+  --li-ratio: 1.535;
+  --li-chrome: 380px;
+  background: radial-gradient(ellipse 70% 55% at 50% 42%, rgb(var(--li-glow)), rgb(var(--li-ground)) 100%);
+  color: rgb(var(--li-ink));
+}
+book-look-inside { display: block; }
+book-look-inside * { box-sizing: border-box; }
+book-look-inside [hidden] { display: none !important; }
+
+/* [type] outranks Eurus's [type="button"] rule: white text, pill corners. */
+book-look-inside button[type="button"] { font: inherit; letter-spacing: inherit; color: inherit; background: transparent; border: 0; border-radius: 0; cursor: pointer; }
+book-look-inside button[type="button"]:disabled { cursor: default; }
+book-look-inside button:focus-visible, book-look-inside summary:focus-visible { outline: 2px solid rgb(var(--li-accent)); outline-offset: 3px; }
+
+/* Header */
+book-look-inside .cf-heading { max-width: 720px; margin: 0 auto var(--li-spacing); text-align: center; }
+book-look-inside .cf-kicker { margin: 0 0 8px; font-size: 14px; color: rgb(var(--li-accent)); }
+book-look-inside .cf-title { margin: 0; font-size: calc(var(--li-heading) * .75); line-height: 1.15; color: inherit; text-wrap: balance; }
+book-look-inside .cf-note { display: block; margin-top: 10px; font-size: 15px; line-height: 1.5; color: rgb(var(--li-muted)); }
+@media (min-width: 768px) { book-look-inside .cf-title { font-size: var(--li-heading); } }
+
+/* Arrows flank the book; its width is capped so it fits the screen height. */
+book-look-inside .cf-turner { display: grid; grid-template-columns: 52px minmax(0, calc((100vh - var(--li-chrome)) * var(--li-ratio))) 52px; justify-content: center; align-items: center; column-gap: 28px; }
+book-look-inside .cf-turner > button[type="button"] { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid rgb(var(--li-ink) / .28); border-radius: 50%; transition: background .2s, border-color .2s; }
+book-look-inside .cf-turner > button[type="button"]:hover:not(:disabled) { background: rgb(var(--li-ink) / .1); border-color: rgb(var(--li-accent)); }
+book-look-inside .cf-turner > button[type="button"]:disabled { opacity: .25; }
+
+/* Book and page turn */
+book-look-inside .cf-stage { position: relative; width: 100%; min-width: 320px; aspect-ratio: var(--li-ratio) / 1; margin: var(--li-board) 0; isolation: isolate; touch-action: pan-y pinch-zoom; }
+book-look-inside .cf-stage::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -34px; height: 40px; z-index: -2; border-radius: 50%; background: radial-gradient(ellipse at center, #000c, #0000 70%); filter: blur(6px); }
+book-look-inside .cf-book { position: absolute; inset: 0; perspective: 2200px; transform-style: preserve-3d; transition: transform .85s cubic-bezier(.25, .65, .2, 1); }
+book-look-inside .cf-book.cf-closed { transform: translateX(-25%); }
+
+/* Hardcover boards behind the pages; only the right half while closed. */
+book-look-inside .cf-book::before { content: ""; position: absolute; inset: calc(var(--li-board) * -1); transform: translateZ(-1px); border-radius: 4px; background: linear-gradient(90deg, #2b1f17, #3a2a1e 48.5%, #0e0907 50%, #3a2a1e 51.5%, #241a13); box-shadow: inset 0 0 0 1px rgb(var(--li-accent) / .35), 0 30px 55px #000a; transition: left .85s cubic-bezier(.25, .65, .2, 1); }
+book-look-inside .cf-book.cf-closed::before { left: calc(50% - 2px); }
+
+/* Pages, with the edges of the stacked leaves showing on the outer sides. */
+book-look-inside button[type="button"].cf-page { position: absolute; top: 0; width: 50%; height: 100%; padding: 0; background: #fff; overflow: hidden; }
+book-look-inside .cf-page img, book-look-inside .cf-leaf img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+book-look-inside button[type="button"].cf-left { left: 0; transform-origin: right center; box-shadow: -2px 1px 0 #e9e4da, -4px 2px 0 #bdb6aa, -6px 3px 0 #ece8df; }
+book-look-inside button[type="button"].cf-right { left: 50%; transform-origin: left center; box-shadow: 2px 1px 0 #e9e4da, 4px 2px 0 #bdb6aa, 6px 3px 0 #ece8df; }
+book-look-inside .cf-left::after, book-look-inside .cf-right::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14%; pointer-events: none; }
+book-look-inside .cf-left::after { right: 0; background: linear-gradient(to left, #0000004d, #00000014 25%, #0000); }
+book-look-inside .cf-right::after { left: 0; background: linear-gradient(to right, #0000004d, #00000014 25%, #0000); }
+book-look-inside .cf-closed .cf-right::after { width: 5%; background: linear-gradient(to right, #00000059, #ffffff1f 55%, #0000); }
+book-look-inside .cf-closed .cf-left { visibility: hidden; }
+book-look-inside .cf-leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; z-index: 5; transform-origin: left center; transform-style: preserve-3d; pointer-events: none; }
+book-look-inside .cf-leaf.cf-reverse { left: 0; transform-origin: right center; }
+book-look-inside .cf-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; overflow: hidden; box-shadow: 0 4px 18px #0006; }
+book-look-inside .cf-face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0000002e, #0000 18%, #0000 70%, #0000001f); pointer-events: none; }
+book-look-inside .cf-back { transform: rotateY(180deg); }
+
+/* Caption under the book */
+book-look-inside .cf-meta { margin-top: 40px; text-align: center; font-size: 13px; line-height: 1.6; color: rgb(var(--li-muted)); }
+book-look-inside .cf-current { display: block; font-size: 17px; color: rgb(var(--li-ink)); }
+book-look-inside .cf-source:not(:empty) + .cf-position::before { content: ""; display: inline-block; width: 1px; height: 10px; margin: 0 12px; background: rgb(var(--li-line)); }
+
+/* Thumbnail tabs: the real spreads */
+book-look-inside .cf-tabs { display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
+book-look-inside .cf-tabs button[type="button"] { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; font-size: 13px; line-height: 1.3; color: rgb(var(--li-muted)); }
+book-look-inside .cf-thumb { display: flex; height: 54px; padding: 3px; border: 1px solid transparent; }
+book-look-inside .cf-thumb img { width: 37px; height: 48px; object-fit: cover; background: #fff; opacity: .5; transition: opacity .2s; }
+book-look-inside .cf-tabs button:hover .cf-thumb img { opacity: .85; }
+book-look-inside .cf-tabs button[type="button"][aria-pressed="true"] { color: rgb(var(--li-ink)); }
+book-look-inside .cf-tabs button[aria-pressed="true"] .cf-thumb { border-color: rgb(var(--li-accent)); }
+book-look-inside .cf-tabs button[aria-pressed="true"] .cf-thumb img { opacity: 1; }
+
+/* Open / enlarge */
+book-look-inside .cf-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px 22px; margin-top: 20px; }
+book-look-inside .cf-actions button[type="button"] { min-height: 44px; padding: 10px 4px; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgb(var(--li-accent)); }
+book-look-inside .cf-actions button[type="button"].cf-open { padding: 10px 28px; background: rgb(var(--li-ink)); color: rgb(var(--li-ground)); text-decoration: none; }
+
+/* Health and safety dropdown */
+book-look-inside .cf-safety { max-width: 720px; margin: var(--li-spacing) auto 0; border-top: 1px solid rgb(var(--li-line)); }
+book-look-inside .cf-safety summary { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0 4px; font-size: 13px; color: rgb(var(--li-muted)); list-style: none; cursor: pointer; }
+book-look-inside .cf-safety summary::-webkit-details-marker { display: none; }
+book-look-inside .cf-safety summary::after { content: "+"; font-size: 18px; line-height: 1; color: rgb(var(--li-accent)); }
+book-look-inside .cf-safety[open] summary::after { content: "−"; }
+book-look-inside .cf-safety-body { padding-top: 10px; font-size: 13px; line-height: 1.7; color: rgb(var(--li-muted)); }
+book-look-inside .cf-safety-body p { margin: 0 0 10px; }
+
+/* Enlarged reader */
+book-look-inside .cf-reader-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 760px; margin: 0 auto 18px; }
+book-look-inside .cf-reader-title { margin: 0; font-size: 17px; line-height: 1.4; }
+book-look-inside .cf-reader-toolbar button[type="button"], book-look-inside .cf-reader-tabs button[type="button"] { min-height: 44px; padding: 10px 16px; border: 1px solid rgb(var(--li-ink) / .28); font-size: 13px; line-height: 1.3; }
+book-look-inside .cf-reader-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+book-look-inside .cf-reader-tabs button[type="button"][aria-pressed="true"] { background: rgb(var(--li-ink)); border-color: rgb(var(--li-ink)); color: rgb(var(--li-ground)); }
+book-look-inside .cf-reader-image { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto 20px; box-shadow: 0 24px 50px #0009; }
+book-look-inside .cf-text { max-width: 680px; margin: 8px auto 0; padding: 28px 32px; background: #fff; color: #292b29; font-size: 18px; line-height: 1.65; box-shadow: 0 24px 50px #0009; }
+book-look-inside .cf-text h3 { margin: 0 0 22px; font-size: 20px; font-weight: 600; line-height: 1.35; color: inherit; }
+book-look-inside .cf-text p { margin: 0 0 18px; }
+book-look-inside .cf-text ol { margin: 0 0 25px; padding-left: 24px; list-style: decimal; }
+book-look-inside .cf-text li { margin-bottom: 20px; padding-left: 6px; }
+book-look-inside .cf-text .cf-text-label { margin-bottom: 18px; font-size: 12px; line-height: 1.4; color: #686761; }
+
+/* One page at a time: arrows drop below the book. */
+book-look-inside.cf-single .cf-turner { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; }
+book-look-inside.cf-single .cf-stage { grid-column: 1 / -1; grid-row: 1; justify-self: center; width: min(400px, calc(100% - var(--li-board) * 2)); min-width: 0; aspect-ratio: .768 / 1; }
+book-look-inside.cf-single .cf-turner > button { grid-row: 2; }
+book-look-inside.cf-single .cf-prev { grid-column: 1; justify-self: end; }
+book-look-inside.cf-single .cf-next { grid-column: 2; justify-self: start; }
+book-look-inside.cf-single .cf-book, book-look-inside.cf-single .cf-book.cf-closed { transform: none; }
+book-look-inside.cf-single .cf-book::before, book-look-inside.cf-single .cf-book.cf-closed::before { left: calc(var(--li-board) * -.6); right: calc(var(--li-board) * -1); background: linear-gradient(90deg, #120c08, #3a2a1e 4%, #241a13); }
+book-look-inside.cf-single .cf-left { display: none; }
+book-look-inside.cf-single button[type="button"].cf-right { left: 0; width: 100%; }
+book-look-inside.cf-single .cf-right::after { width: 4%; background: linear-gradient(to right, #00000040, #0000); }
+book-look-inside.cf-single .cf-leaf { left: 0; width: 100%; transform-origin: left center; }
+book-look-inside.cf-single .cf-leaf.cf-reverse { transform-origin: right center; }
+book-look-inside.cf-single .cf-meta { margin-top: 20px; }
+book-look-inside.cf-small .cf-tabs { gap: 8px; }
+book-look-inside.cf-small .cf-thumb img { width: 30px; height: 39px; }
+book-look-inside.cf-small .cf-thumb { height: 47px; }
+book-look-inside.cf-small .cf-tabs button[type="button"] { font-size: 12px; }
+book-look-inside.cf-small .cf-reader-toolbar { align-items: flex-start; flex-direction: column; }
+book-look-inside.cf-small .cf-text { padding: 22px 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  book-look-inside .cf-book, book-look-inside .cf-book::before { transition: none; }
+}
