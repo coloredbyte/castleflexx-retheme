@@ -68,71 +68,33 @@
         "heading_FETrze": {
           "type": "heading",
           "settings": {
-            "heading": "Talk about your brand",
+            "heading": "Contact Us",
             "highlight_type": "underline",
-            "heading_size": 100,
+            "heading_size": 130,
             "heading_tag": "h2"
           }
         },
         "text_r73cMm": {
           "type": "text",
           "settings": {
-            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>",
+            "text": "<p>If you’re wondering about your order, have a question about CastleFlexx, or anything else, we are happy to help!&nbsp;You can also check out the<a href=\"https://castleflexx.com/pages/faqs\"> <strong>Help & FAQs section </strong></a>— the answer might be there already!</p>",
             "number_of_lines_shown": "none",
             "read_more_label": "Read more",
             "see_less_label": "See less"
-          }
-        },
-        "button_LdiTcr": {
-          "type": "button",
-          "settings": {
-            "button_label": "Button label",
-            "button_link": "",
-            "open_new_window_button": false,
-            "show_button_style_1": "primary",
-            "button_label_2": "",
-            "button_link_2": "",
-            "open_new_window_button_2": false,
-            "show_button_style_2": "primary",
-            "block_scheme": "section",
-            "color_button": "rgba(0,0,0,0)",
-            "color_text_button": "rgba(0,0,0,0)",
-            "color_button_hover": "rgba(0,0,0,0)",
-            "color_text_button_hover": "rgba(0,0,0,0)",
-            "color_button_secondary": "rgba(0,0,0,0)",
-            "secondary_button_text": "rgba(0,0,0,0)",
-            "colors_text_link": "rgba(0,0,0,0)",
-            "color_button_dark": "rgba(0,0,0,0)",
-            "color_text_button_dark": "rgba(0,0,0,0)",
-            "color_button_hover_dark": "rgba(0,0,0,0)",
-            "color_text_button_hover_dark": "rgba(0,0,0,0)",
-            "color_button_secondary_dark": "rgba(0,0,0,0)",
-            "secondary_button_text_dark": "rgba(0,0,0,0)",
-            "colors_text_link_dark": "rgba(0,0,0,0)"
-          }
-        },
-        "caption_XTjjUJ": {
-          "type": "caption",
-          "settings": {
-            "caption": "Add a tagline",
-            "text_style": "uppercase",
-            "text_size": 100
           }
         }
       },
       "block_order": [
         "heading_FETrze",
-        "text_r73cMm",
-        "button_LdiTcr",
-        "caption_XTjjUJ"
+        "text_r73cMm"
       ],
       "name": "t:sections.rich-text.name",
       "settings": {
         "content_alignment": "center",
         "show_section_divider": false,
         "make_full_page_width": true,
-        "padding_top": 28,
-        "padding_bottom": 28,
+        "padding_top": 40,
+        "padding_bottom": 0,
         "content_alignment_mobile": "center",
         "show_section_divider_mobile": false,
         "padding_top_mobile": 28,
