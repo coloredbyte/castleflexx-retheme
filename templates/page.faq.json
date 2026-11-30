@@ -103,57 +103,57 @@
             "open_by_default": false
           }
         },
-        "block-2": {
+        "frequently_asked_question_H4iBX8": {
           "type": "frequently_asked_question",
           "settings": {
-            "icon": "faq",
+            "icon": "none",
             "another_icon": "",
             "custom_icon": "",
-            "heading": "How can I determine the right skincare products for my skin type?",
-            "row_content": "<p>Explore our detailed product descriptions, which include information on skin types each product is suitable for. Additionally, our skincare specialists are available to provide personalized recommendations.</p>",
+            "heading": "I’m over the age of 65 and have arthritic hands, will this work better for me than a stretch band?",
+            "row_content": "<p>Based on feedback we have received over the years from the 65-85 age demographic, gripping and pulling a rope was found to be very stressful on the hands and fingers, especially for those with arthritic hands and arms. In addition, CastleFlexx is completely effective when utilized in a seated position, which is great for those who have injuries or other issues that may prevent them from laying down the way they would with standard stretching.</p>",
             "open_by_default": false
           }
         },
-        "block-3": {
+        "frequently_asked_question_jVtAVz": {
           "type": "frequently_asked_question",
           "settings": {
-            "icon": "faq",
+            "icon": "none",
             "another_icon": "",
             "custom_icon": "",
-            "heading": "Do you offer samples of your products?",
-            "row_content": "<p>At this time, we don't provide samples, but we offer a Puff Essentials Discovery Kit, perfect for those wanting to explore a selection of our curated products.</p>",
+            "heading": "Ok, I get that, so can’t I just use a towel?",
+            "row_content": "<p>The use of a towel is simply not effective because the anchor point at the heel is poor and the foot (and therefore the leg) is not secured properly. The CastleFlexx has comfortable handles that provide a secure grip for a steady pull; a towel offers nothing more than an inconsistent amount of material which can be difficult to hold and maintain. Try stretching your hips, hamstrings or lats with a towel, and we are sure you will agree that the CastleFlexx is the most fun and effective stretch you’ve ever experienced!</p>",
             "open_by_default": false
           }
         },
-        "block-4": {
+        "frequently_asked_question_7DXXPk": {
           "type": "frequently_asked_question",
           "settings": {
-            "icon": "faq",
+            "icon": "none",
             "another_icon": "",
             "custom_icon": "",
-            "heading": "Can I get assistance with choosing the right makeup shades?",
-            "row_content": "<p>Certainly! Contact our beauty consultants for personalized assistance in choosing makeup shades that complement your skin tone and preferences.</p>",
+            "heading": "How is this better than typical stretch straps?",
+            "row_content": "<p>CastleFlexx is the only device with a weight assisted mobility bar as well as a unique patented \"foot hammock\" that is completely velcro free. Our foot hammock gives you the ability to fully flex the toes back, resulting in a stretched plantar fascia. It is truly one of a kind. Fasciial slips insert into all phalanges so it is important to have the toes stretched actively into extension as the foot is pulled into dorsiflexion. Simply put, a stretching strap does NOT achieve this. Furthermore, stretch straps also lack the other components that make CastleFlexx so unique such as the ability to use the weighted mobility bar to improve core strength which is important because it takes stress off of your lower back.</p>",
             "open_by_default": false
           }
         },
-        "frequently_asked_question_dqkTRm": {
+        "frequently_asked_question_teibXj": {
           "type": "frequently_asked_question",
           "settings": {
-            "icon": "faq",
+            "icon": "none",
             "another_icon": "",
             "custom_icon": "",
-            "heading": "Are your products cruelty-free?",
-            "row_content": "<p>Yes, all of our products are cruelty-free. We do not test on animals, and we ensure that our suppliers adhere to the same ethical standards.</p>",
+            "heading": "How is this better than typical stretch straps?",
+            "row_content": "<p>CastleFlexx is the only device with a weight assisted mobility bar as well as a unique patented \"foot hammock\" that is completely velcro free. Our foot hammock gives you the ability to fully flex the toes back, resulting in a stretched plantar fascia. It is truly one of a kind. Fasciial slips insert into all phalanges so it is important to have the toes stretched actively into extension as the foot is pulled into dorsiflexion. Simply put, a stretching strap does NOT achieve this. Furthermore, stretch straps also lack the other components that make CastleFlexx so unique such as the ability to use the weighted mobility bar to improve core strength which is important because it takes stress off of your lower back.</p>",
             "open_by_default": false
           }
         }
       },
       "block_order": [
         "block-1",
-        "block-2",
-        "block-3",
-        "block-4",
-        "frequently_asked_question_dqkTRm"
+        "frequently_asked_question_H4iBX8",
+        "frequently_asked_question_jVtAVz",
+        "frequently_asked_question_7DXXPk",
+        "frequently_asked_question_teibXj"
       ],
       "settings": {
         "heading": "",
