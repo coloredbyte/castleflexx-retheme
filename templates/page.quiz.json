@@ -138,7 +138,7 @@
       "type": "custom-liquid",
       "name": "Octane AI quiz",
       "settings": {
-        "custom_liquid": "<div class=\"octane-ai-quiz\" data-abtest-id=\"af639c7c\" data-embed-type=\"fullpage\" data-mobile-height=\"match_browser\" data-desktop-height=\"match_browser\"></div> <script src=\"https://app.octaneai.com/h4heg4ugxf2hln0k/quiz.js\" defer></script>",
+        "custom_liquid": "<div class=\"octane-ai-quiz\" data-abtest-id=\"af639c7c\" data-embed-type=\"fullpage\" data-mobile-height=\"match_browser\" data-desktop-height=\"match_browser\"></div> <script src=\"https://app.octaneai.com/h4heg4ugxf2hln0k/quiz.js\" defer></script> <script>/* Octane adds to cart itself, so refresh the Eurus cart drawer */ document.addEventListener(\"octane.quiz.addToCart\", () => { Alpine.store(\"xMiniCart\").reLoad(); });</script>",
         "full_width": false,
         "show_section_divider": false,
         "padding_top": 28,
