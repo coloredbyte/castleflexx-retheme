@@ -591,8 +591,8 @@
       ],
       "settings": {
         "kicker": "",
-        "heading": "See the pages behind the cover.",
-        "note": "3 complete spreads from Volume 1",
+        "heading": "Take a Look Inside",
+        "note": "See the pages behind the cover. Explore three complete spreads, exactly as they appear in Volume 1.",
         "heading_size": 38,
         "cover": "shopify://shop_images/cf-book-vol1-cover.webp",
         "cover_label": "The cover",
