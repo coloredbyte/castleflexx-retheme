@@ -63,7 +63,7 @@
         "button_fFA8AK"
       ],
       "custom_css": [
-        ".font-medium {font-size: 12px; padding-top: 12px; letter-spacing: 0.12em;}",
+        ".font-medium {font-size: 12px; padding-top: 12px; font-weight: 600; letter-spacing: 0.12em;}",
         "@media only screen and (max-width: 748px) {h2 {font-size: 28px; }}"
       ],
       "name": "t:sections.image-with-text.name",
