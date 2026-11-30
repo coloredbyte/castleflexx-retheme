@@ -277,7 +277,7 @@
         "quickview_label": "Quick View",
         "color_button": "#3e4044",
         "color_text_button": "#ffffff",
-        "color_button_hover": "#7991A4",
+        "color_button_hover": "#7991a4",
         "color_text_button_hover": "#ffffff",
         "color_button_dark": "rgba(0,0,0,0)",
         "color_text_button_dark": "rgba(0,0,0,0)",
@@ -399,6 +399,7 @@
         "sections--18371362324774__2eca4af3-5277-406b-a4de-c52946c34b5f-1680002178ae4a2c07-2",
         "text_VGnQcp"
       ],
+      "disabled": true,
       "settings": {
         "popup_position": "bottom-left",
         "content_position": "right",
