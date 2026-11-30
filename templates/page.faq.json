@@ -301,7 +301,7 @@
         "heading_size": 100,
         "heading_tag": "h2",
         "heading_alignment": "center",
-        "text": "<p>If you’re wondering about your order, have a question about CastleFlexx, or anything else, we are happy to help!&nbsp;</p>",
+        "text": "<p>Submit any information about your product or order to our email: <a href=\"mailto:info@castleflexx.com\">info@castleflexx.com</a>.&nbsp;</p><p>For additional support, text us at: +1-404-566-5190</p>",
         "button_label": "Send message",
         "button_alignment": "center",
         "success_message": "Thanks for contacting us. We'll get back to you as soon as possible.",
