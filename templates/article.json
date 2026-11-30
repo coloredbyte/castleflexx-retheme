@@ -79,7 +79,7 @@
         "table_of_contents_title": "Table of Contents",
         "table_position": "left",
         "open_tab": true,
-        "sticky_table_of_contents": false,
+        "sticky_table_of_contents": true,
         "list_style": "Ordered",
         "social_sharing": false,
         "section_scheme": "store"
