@@ -151,7 +151,7 @@
         "payment_enable": false,
         "custom_payment": "",
         "show_copyright": true,
-        "add_copyright_text": "<p>CastleFlexx products are general fitness and wellness products, not medical devices. Not intended to diagnose, treat, cure, or prevent any disease or condition, and nothing on this site is medical advice - consult a physician before starting any exercise program. Read our full Health Disclaimer.</p>",
+        "add_copyright_text": "<p>CastleFlexx products are general fitness and wellness products, not medical devices. Not intended to diagnose, treat, cure, or prevent any disease or condition, and nothing on this site is medical advice - consult a physician before starting any exercise program. Read our full <a href=\"https://castleflexx.com/pages/terms-conditions\" title=\"https://castleflexx.com/pages/terms-conditions\"><strong>Health Disclaimer.</strong></a></p>",
         "additional_layout": "vertical",
         "show_powered": false,
         "enable_follow_on_shop": false,
