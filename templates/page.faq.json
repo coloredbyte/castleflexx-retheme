@@ -15,7 +15,7 @@
         "text": {
           "type": "image_banner",
           "settings": {
-            "heading": "Frequently Asked Questions",
+            "heading": "FAQs",
             "highlight_type": "underline",
             "heading_size": 170,
             "heading_tag": "h2",
@@ -42,7 +42,7 @@
         "content_position": "center",
         "content_horizontal": 50,
         "content_vertical": 50,
-        "position_content_mobile": "center",
+        "position_content_mobile": "bottom-center",
         "content_alignment": "center",
         "show_hero": false,
         "full_width": true,
@@ -57,7 +57,7 @@
         "adapt_corners_mobile": false,
         "rounded_corner_image_mobile": false,
         "mobile_ratio": "px",
-        "mobile_height": "300px",
+        "mobile_height": "250px",
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 0,
         "section_scheme": "store"
