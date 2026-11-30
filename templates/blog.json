@@ -119,6 +119,7 @@
         ".x-auto-focus {margin-top: 28px;}",
         ".mt-1 {border-radius: 999px; font-weight: 400;}",
         ".mt-5 {font-size: 14px; color: #686868; font-weight: 300; line-height: 160%;}",
+        " .nav-link {font-weight: 600;}",
         "@media only screen and (max-width: 748px) {h1 {font-size: 32px; } .mt-5 {padding-bottom: 0px; }}"
       ],
       "settings": {
