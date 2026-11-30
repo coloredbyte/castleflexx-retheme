@@ -9,59 +9,6 @@
  */
 {
   "sections": {
-    "promotion-banner": {
-      "type": "promotion-banner",
-      "blocks": {
-        "text": {
-          "type": "image_banner",
-          "settings": {
-            "heading": "Contact us",
-            "highlight_type": "underline",
-            "heading_size": 170,
-            "heading_tag": "h2",
-            "subheading": "",
-            "subheading_size": 100,
-            "text": "Questions? Comments? Let your customers get in touch with you by filling out the email form below. Reassure them that someone will get back to them within a certain timeframe",
-            "text_size": 130,
-            "content_box_type": "square",
-            "add_frame": false,
-            "color_content_box_light": "rgba(0,0,0,0)",
-            "color_content_box_dark": "rgba(0,0,0,0)"
-          }
-        }
-      },
-      "block_order": [
-        "text"
-      ],
-      "settings": {
-        "heading": "Promotion Banner",
-        "image_link": "",
-        "open_new_window": false,
-        "image_overlay_opacity": 20,
-        "content_position": "center",
-        "content_horizontal": 50,
-        "content_vertical": 50,
-        "position_content_mobile": "center",
-        "content_alignment": "center",
-        "show_hero": false,
-        "full_width": true,
-        "padding_full_width": false,
-        "adapt_corners_desktop": true,
-        "rounded_corner_image": false,
-        "desktop_ratio": "px",
-        "desktop_height": "450px",
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "full_width_mobile": true,
-        "adapt_corners_mobile": true,
-        "rounded_corner_image_mobile": false,
-        "mobile_ratio": "px",
-        "mobile_height": "250px",
-        "padding_top_mobile": 0,
-        "padding_bottom_mobile": 0,
-        "section_scheme": "store"
-      }
-    },
     "rich_text_eBJAy7": {
       "type": "rich-text",
       "blocks": {
@@ -92,9 +39,9 @@
       "settings": {
         "content_alignment": "center",
         "show_section_divider": false,
-        "make_full_page_width": true,
-        "padding_top": 40,
-        "padding_bottom": 0,
+        "make_full_page_width": false,
+        "padding_top": 60,
+        "padding_bottom": 48,
         "content_alignment_mobile": "center",
         "show_section_divider_mobile": false,
         "padding_top_mobile": 28,
@@ -103,7 +50,7 @@
         "heading_light": "rgba(0,0,0,0)",
         "color_heading_highlight_light": "rgba(0,0,0,0)",
         "text_light": "rgba(0,0,0,0)",
-        "background_color_light": "rgba(0,0,0,0)",
+        "background_color_light": "#F7F8F6",
         "heading_dark": "rgba(0,0,0,0)",
         "color_heading_highlight_dark": "rgba(0,0,0,0)",
         "text_dark": "rgba(0,0,0,0)",
@@ -210,7 +157,6 @@
     }
   },
   "order": [
-    "promotion-banner",
     "rich_text_eBJAy7",
     "main",
     "form"
