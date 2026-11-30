@@ -430,8 +430,8 @@
                   "type": "lab-result-property",
                   "settings": {
                     "icon": "shopify://shop_images/icon_5.png",
-                    "title": "",
-                    "description": "<p>Screened for 253 substances of very high concern</p>"
+                    "title": "Screened for 253 substances of very high concern",
+                    "description": ""
                   },
                   "blocks": {}
                 },
@@ -439,8 +439,8 @@
                   "type": "lab-result-property",
                   "settings": {
                     "icon": "shopify://shop_images/icon_6.png",
-                    "title": "",
-                    "description": "<p>No tested SVHC substances detected above reporting limits</p>"
+                    "title": "No tested SVHC substances detected above reporting limits",
+                    "description": ""
                   },
                   "blocks": {}
                 },
@@ -448,8 +448,8 @@
                   "type": "lab-result-property",
                   "settings": {
                     "icon": "shopify://shop_images/icon_7.png",
-                    "title": "",
-                    "description": "<p>Includes phthalates, lead, and BPA-related substances</p>"
+                    "title": "Includes PFAS-related compounds, phthalates, lead, and BPA-related substances",
+                    "description": ""
                   },
                   "blocks": {}
                 }
