@@ -600,15 +600,15 @@
         "cover_note": "Selected pages from the book",
         "safety_label": "Read the book’s health & safety notice",
         "safety_text": "<p>This book is provided for general educational and informational purposes only. It is not medical advice and is not intended to diagnose, treat, cure, or prevent any disease or medical condition. The exercises may not be appropriate for every person.</p><p>Consult a qualified healthcare professional before beginning a new movement or stretching program, particularly if you are pregnant, recovering from surgery or injury, have a diagnosed medical condition, experience balance problems, or have been advised to limit physical activity.</p><p>Move only within a comfortable, controlled range. Stop immediately if you experience sharp pain, dizziness, numbness, tingling, unusual weakness, shortness of breath, or any other concerning symptom. The author, publisher, and affiliated companies are not responsible for injury or loss resulting from the use or misuse of the information in this book.</p>",
-        "color_ground": "#16110d",
-        "color_glow": "#4a3626",
-        "color_ink": "#f4efe7",
-        "color_muted": "#b5a999",
-        "color_line": "#3d332a",
-        "color_accent": "#c9a066",
-        "spacing": 22,
-        "padding_top": 56,
-        "padding_bottom": 56
+        "color_ground": "#F3F1EC",
+        "color_glow": "#F3F1EC",
+        "color_ink": "#191A1B",
+        "color_muted": "#686761",
+        "color_line": "#DEDEDE",
+        "color_accent": "#A34D2C",
+        "spacing": 40,
+        "padding_top": 80,
+        "padding_bottom": 80
       }
     },
     "image_with_text_Xh6wM3": {
