@@ -128,7 +128,7 @@
         "heading_alignment": "left",
         "text": "<p>We respond to all emails within <strong>24-48 hours.</strong></p>",
         "button_label": "Send",
-        "button_alignment": "right",
+        "button_alignment": "left",
         "success_message": "Thanks for contacting us. We'll get back to you as soon as possible.",
         "show_content": "info",
         "form_alignment": "left",
