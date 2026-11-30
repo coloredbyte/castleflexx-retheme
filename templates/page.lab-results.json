@@ -66,9 +66,9 @@
               "type": "lab-card",
               "settings": {
                 "badge": "PASS",
-                "title": "TOF Requirement",
+                "title": "PFAS Screen",
                 "subtitle": "",
-                "description": "<p>Below 10 mg/kg</p>"
+                "description": "<p>No PFAS detected</p>"
               },
               "blocks": {}
             },
@@ -78,7 +78,7 @@
                 "badge": "",
                 "title": "Reporting Limit",
                 "subtitle": "10 mg/kg / 10ppm",
-                "description": "<p>Laboratory reporting limit</p>"
+                "description": "<p>No PFAS detected above 10-ppm</p>"
               },
               "blocks": {}
             },
