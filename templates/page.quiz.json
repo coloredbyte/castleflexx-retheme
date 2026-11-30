@@ -134,8 +134,24 @@
         "padding_bottom_mobile": 0
       }
     },
+    "custom_liquid_octane": {
+      "type": "custom-liquid",
+      "name": "Octane AI quiz",
+      "settings": {
+        "custom_liquid": "<div class=\"octane-ai-quiz\" data-abtest-id=\"af639c7c\" data-embed-type=\"fullpage\" data-mobile-height=\"match_browser\" data-desktop-height=\"match_browser\"></div> <script src=\"https://app.octaneai.com/h4heg4ugxf2hln0k/quiz.js\" defer></script>",
+        "full_width": false,
+        "show_section_divider": false,
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "full_width_mobile": false,
+        "show_section_divider_mobile": false,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20
+      }
+    },
     "quiz_jXWUWM": {
       "type": "quiz",
+      "disabled": true,
       "blocks": {
         "question_FW4EEB": {
           "type": "_question",
@@ -387,6 +403,7 @@
   "order": [
     "slideshow_nqye7A",
     "custom_liquid_KKEFFi",
+    "custom_liquid_octane",
     "quiz_jXWUWM",
     "main"
   ]
