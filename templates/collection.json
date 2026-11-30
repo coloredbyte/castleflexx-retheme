@@ -938,7 +938,7 @@
       ],
       "name": "t:sections.testimonials-with-card.name",
       "settings": {
-        "heading": "Trusted by the Experts",
+        "heading": "Award Winning & Expert Trusted",
         "highlight_type": "font_highlight",
         "subheading": "",
         "text": "<p>The most accomplished team doctors, pro athletes and business moguls trust CastleFlexx for their recovery.</p>",
@@ -976,7 +976,7 @@
         "heading_c6PP3k": {
           "type": "heading",
           "settings": {
-            "heading": "Talk about your brand",
+            "heading": "Why choose CastleFlexx",
             "highlight_type": "underline",
             "heading_size": 100,
             "heading_tag": "h2"
