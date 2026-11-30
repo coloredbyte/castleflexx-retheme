@@ -261,7 +261,7 @@
         "spacing_col": "small",
         "padding_top": 32,
         "padding_bottom": 80,
-        "padding_top_mobile": 0,
+        "padding_top_mobile": 16,
         "padding_bottom_mobile": 48,
         "section_scheme": "store"
       }
