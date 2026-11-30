@@ -85,68 +85,6 @@
         "section_scheme": "store"
       }
     },
-    "side_bar_gVY8Re": {
-      "type": "side-bar",
-      "blocks": {
-        "highlight_text_f9b7AH": {
-          "type": "highlight_text",
-          "settings": {
-            "title": "Eurus Cosmetics",
-            "title_size": 80,
-            "text": "<p>Nurture your skin with high-quality, natural ingredients that hydrate, rejuvenate, and protect.</p>",
-            "text_size": 100
-          }
-        },
-        "promotion_banner_dDkEBw": {
-          "type": "promotion-banner",
-          "settings": {
-            "image_height": 350,
-            "overlay_opacity": 30,
-            "subheading": "",
-            "heading": "Puff Official",
-            "highlight_type": "underline",
-            "heading_size": 70,
-            "content": "<p>Up to 10% Off</p>",
-            "text_size": 100,
-            "button_label": "Discover Now",
-            "button_link": "",
-            "open_new_window_button": true,
-            "show_button_style": "primary",
-            "content_alignment": "left",
-            "content_position": "bottom",
-            "block_scheme": "section",
-            "color_text": "rgba(0,0,0,0)",
-            "color_heading_highlight_light": "rgba(0,0,0,0)",
-            "color_button": "rgba(0,0,0,0)",
-            "color_text_button": "rgba(0,0,0,0)",
-            "color_button_hover": "rgba(0,0,0,0)",
-            "color_text_button_hover": "rgba(0,0,0,0)",
-            "color_button_secondary": "rgba(0,0,0,0)",
-            "secondary_button_text": "rgba(0,0,0,0)",
-            "colors_text_link": "rgba(0,0,0,0)"
-          }
-        },
-        "product_Yi7CCf": {
-          "type": "product",
-          "settings": {
-            "heading": "",
-            "heading_size": 80,
-            "product_list": [],
-            "show_rating": false
-          }
-        }
-      },
-      "block_order": [
-        "highlight_text_f9b7AH",
-        "promotion_banner_dDkEBw",
-        "product_Yi7CCf"
-      ],
-      "settings": {
-        "side_bar_position": "left",
-        "enable_sticky_side_bar": true,
-        "section_scheme": "store"
-      }
-    },
     "featured_blog_EEfNH4": {
       "type": "featured-blog",
       "name": "t:sections.featured-blog.name",
@@ -198,7 +136,6 @@
   },
   "order": [
     "main",
-    "side_bar_gVY8Re",
     "featured_blog_EEfNH4"
   ]
 }
