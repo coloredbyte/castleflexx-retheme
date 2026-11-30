@@ -300,7 +300,7 @@
                 "result_value": "Activity Demonstrated",
                 "result_summary": "<p>Antimicrobial activity demonstrated. Strongest result against Staphylococcus aureus (A*=3.6), activity against Candida albicans (A*=2.2), limited activity against E.coli (A*=0.5)</p>",
                 "report_url": "https://cdn.shopify.com/s/files/1/0507/8358/4447/files/CastleFlexx_Fabric_SGS_Antimicrobial_Test_English_Public_Summary.pdf",
-                "report_label": "Download Test Summary",
+                "report_label": "Download Report",
                 "note": "<p>For press/reference: SGS Antimicrobial activity testing under ISO 20743:2021(E), absorption method.</p>",
                 "padding_bottom": 40,
                 "padding_bottom_mobile": 32
@@ -334,7 +334,7 @@
                   "type": "lab-property",
                   "settings": {
                     "label": "Report ID:",
-                    "value": "<p>GZHL260401861601SP</p>"
+                    "value": "<p>GZHL260603137301SD</p>"
                   },
                   "blocks": {}
                 },
@@ -342,7 +342,7 @@
                   "type": "lab-property",
                   "settings": {
                     "label": "Test Method:",
-                    "value": "<p>ISO 20743:2021(E), Section 8.1, absorption method</p>"
+                    "value": "<p>ISO 20743:2021(E)</p>"
                   },
                   "blocks": {}
                 },
@@ -350,7 +350,7 @@
                   "type": "lab-property",
                   "settings": {
                     "label": "Sample:",
-                    "value": "<p>CastleFlexx fabric (block sample)</p>"
+                    "value": "<p>CastleFlexx</p>"
                   },
                   "blocks": {}
                 },
