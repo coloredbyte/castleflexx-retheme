@@ -532,6 +532,85 @@
         "color_icon_dark": "rgba(0,0,0,0)"
       }
     },
+    "book_look_inside": {
+      "type": "book-look-inside",
+      "blocks": {
+        "shoulders": {
+          "type": "spread",
+          "settings": {
+            "tab": "Shoulders",
+            "label": "Shoulder stretch · Seated",
+            "photo": "shopify:\/\/shop_images\/cf-book-vol1-shoulder-photo.webp",
+            "instructions": "shopify:\/\/shop_images\/cf-book-vol1-shoulder-steps.webp",
+            "first_page": 24,
+            "text_title": "SHOULDER STRETCH - SEATED",
+            "steps": "Sit tall with both feet supported. Hold the CastleFlexx Bar overhead with one hand. Reach the opposite hand behind your back and securely hold the Heel Pocket.\nKeep the ribs stacked over the hips. Gently guide the top arm upward and slightly forward while keeping the lower hand anchored behind your back.\nFor additional range, extend the top arm forward without rounding the spine. Keep the lower hand anchored behind your back. Breathe steadily, then return slowly.",
+            "time": "Hold for 20–30 seconds. Repeat on the opposite side.",
+            "targets": "Deltoids • Latissimus dorsi • Triceps",
+            "feel": "A controlled stretch through the shoulder and side of the torso.",
+            "avoid": "Leaning backward, flaring the ribs, or forcing the lower shoulder."
+          }
+        },
+        "glutes": {
+          "type": "spread",
+          "settings": {
+            "tab": "Glutes",
+            "label": "Figure-4 glute stretch · Bed",
+            "photo": "shopify:\/\/shop_images\/cf-book-vol1-glute-photo.webp",
+            "instructions": "shopify:\/\/shop_images\/cf-book-vol1-glute-steps.webp",
+            "first_page": 42,
+            "text_title": "FIGURE-4 GLUTE STRETCH - BED",
+            "steps": "Lie on your back with one heel secured in the Heel Pocket.\nCross the opposite ankle over the supported thigh to form a figure-4 position. Draw the supported leg toward the chest.\nKeep the crossed foot flexed and the pelvis relaxed. Hold, breathe, and release gradually.",
+            "time": "Hold for 20–30 seconds. Repeat on the opposite side.",
+            "targets": "Gluteus maximus • Gluteus medius • Piriformis",
+            "feel": "A deeper stretch through the outer buttock of the crossed leg.",
+            "avoid": "Pressing directly on the knee, allowing the foot to collapse, or forcing the hip open."
+          }
+        },
+        "calves": {
+          "type": "spread",
+          "settings": {
+            "tab": "Calves",
+            "label": "Calf stretch · Seated",
+            "photo": "shopify:\/\/shop_images\/cf-book-vol1-calf-photo.webp",
+            "instructions": "shopify:\/\/shop_images\/cf-book-vol1-calf-steps.webp",
+            "first_page": 68,
+            "text_title": "CALF STRETCH - SEATED",
+            "steps": "Sit tall and secure one heel in the Heel Pocket. Extend the leg in front of you.\nKeep the knee nearly straight and draw the toes toward the shin with the bar. Maintain a long spine.\nHold the ankle position and breathe. Increase tension gradually, then return to neutral.",
+            "time": "Hold for 20–30 seconds. Repeat on the opposite side.",
+            "targets": "Gastrocnemius • Soleus • Achilles tendon region • Plantar fascia",
+            "feel": "A stretch through the calf and the underside of the foot.",
+            "avoid": "Pulling sharply on the forefoot, locking the knee, or allowing the foot to turn inward or outward."
+          }
+        }
+      },
+      "block_order": [
+        "shoulders",
+        "glutes",
+        "calves"
+      ],
+      "settings": {
+        "kicker": "",
+        "heading": "See the pages behind the cover.",
+        "note": "3 complete spreads from Volume 1",
+        "heading_size": 38,
+        "cover_label": "The cover",
+        "cover_tab": "Cover",
+        "cover_note": "Selected pages from the book",
+        "safety_label": "Read the book’s health & safety notice",
+        "color_ground": "#16110d",
+        "color_glow": "#4a3626",
+        "color_ink": "#f4efe7",
+        "color_muted": "#b5a999",
+        "color_line": "#3d332a",
+        "color_accent": "#c9a066",
+        "spacing": 22,
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "cover": "shopify:\/\/shop_images\/cf-book-vol1-cover.webp",
+        "safety_text": "<p>This book is provided for general educational and informational purposes only. It is not medical advice and is not intended to diagnose, treat, cure, or prevent any disease or medical condition. The exercises may not be appropriate for every person.<\/p><p>Consult a qualified healthcare professional before beginning a new movement or stretching program, particularly if you are pregnant, recovering from surgery or injury, have a diagnosed medical condition, experience balance problems, or have been advised to limit physical activity.<\/p><p>Move only within a comfortable, controlled range. Stop immediately if you experience sharp pain, dizziness, numbness, tingling, unusual weakness, shortness of breath, or any other concerning symptom. The author, publisher, and affiliated companies are not responsible for injury or loss resulting from the use or misuse of the information in this book.<\/p>"
+      }
+    },
     "image_with_text_Xh6wM3": {
       "type": "image-with-text",
       "blocks": {
@@ -1179,6 +1258,7 @@
     "image_with_scrolling_text_3fANQm",
     "image_with_text_xzBJaf",
     "multicolumn_qEyh98",
+    "book_look_inside",
     "image_with_text_Xh6wM3",
     "product_specifications_xrB8PD",
     "rich_text_jAKJmg",
