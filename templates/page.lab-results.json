@@ -98,7 +98,7 @@
                   "type": "lab-result-property",
                   "settings": {
                     "icon": "shopify://shop_images/icon.png",
-                    "title": "TOF Not Detected",
+                    "title": "PFAS Not Detected",
                     "description": "<p>No Total Organic Fluorine (TOF) was detected in the tested raw fabric sample, at a reporting limit of 10 mg/kg.</p>"
                   },
                   "blocks": {}
@@ -107,8 +107,8 @@
                   "type": "lab-result-property",
                   "settings": {
                     "icon": "shopify://shop_images/icon_1.png",
-                    "title": "Passed TOF Requirement",
-                    "description": "<p>The sample received a PASS against the stated TOF requirement of less than 10 mg/kg.</p>"
+                    "title": "Passed PFAS Screening",
+                    "description": "<p>The sample received an overall PASS, successfully meeting the PFAS testing requirements.</p>"
                   },
                   "blocks": {}
                 },
