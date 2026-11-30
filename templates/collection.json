@@ -970,6 +970,54 @@
         "item_text_color_dark": "rgba(0,0,0,0)"
       }
     },
+    "rich_text_XTd7VK": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_c6PP3k": {
+          "type": "heading",
+          "settings": {
+            "heading": "Talk about your brand",
+            "highlight_type": "underline",
+            "heading_size": 100,
+            "heading_tag": "h2"
+          }
+        },
+        "text_HXLcwd": {
+          "type": "text",
+          "settings": {
+            "text": "<p>With a plethora of products that just mask symptoms, our devices are built around the stretch itself - addressing tightness at the source.</p>",
+            "number_of_lines_shown": "none",
+            "read_more_label": "Read more",
+            "see_less_label": "See less"
+          }
+        }
+      },
+      "block_order": [
+        "heading_c6PP3k",
+        "text_HXLcwd"
+      ],
+      "name": "t:sections.rich-text.name",
+      "settings": {
+        "content_alignment": "center",
+        "show_section_divider": false,
+        "make_full_page_width": false,
+        "padding_top": 60,
+        "padding_bottom": 0,
+        "content_alignment_mobile": "center",
+        "show_section_divider_mobile": false,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 0,
+        "section_scheme": "store",
+        "heading_light": "rgba(0,0,0,0)",
+        "color_heading_highlight_light": "rgba(0,0,0,0)",
+        "text_light": "rgba(0,0,0,0)",
+        "background_color_light": "#F7F8F6",
+        "heading_dark": "rgba(0,0,0,0)",
+        "color_heading_highlight_dark": "rgba(0,0,0,0)",
+        "text_dark": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)"
+      }
+    },
     "multicolumn_fBhYME": {
       "type": "multicolumn",
       "blocks": {
@@ -1362,7 +1410,7 @@
       "custom_css": [
         ".promotion-content {padding-bottom: 0px;}",
         ".promotion-content,.button {padding-left: 0px; padding-right: 0px;}",
-        " @media screen and (max-width: 1024px) {h2 {font-size: 30px; }}"
+        "@media screen and (max-width: 1024px) {h2 {font-size: 30px; }}"
       ],
       "name": "t:sections.collage.name",
       "settings": {
@@ -1519,6 +1567,7 @@
     "comparison_table_apcnzi",
     "rich_text_xyNgGa",
     "testimonials_with_card_6jzcme",
+    "rich_text_XTd7VK",
     "multicolumn_fBhYME",
     "featured_collection_AP8hYU",
     "collage_QX9JTE",
