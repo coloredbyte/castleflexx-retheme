@@ -201,6 +201,17 @@
             "row_content": "<p>You can use our free youtube channel for basic getting started videos and flows OR subscribe to CastleFIT for the price of one cappuccino a month :) You have two weeks to use CastleFit’s online classes for all ages and abilities RISK FREE. If you dont love it, just ask for a full refund.</p>",
             "open_by_default": false
           }
+        },
+        "frequently_asked_question_FGKDHC": {
+          "type": "frequently_asked_question",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "Is CastleFlexx patented?",
+            "row_content": "<p>All our devices have multiple utility and design patents. If you see anything similar please notify us so we can initiate litigation.</p>",
+            "open_by_default": false
+          }
         }
       },
       "block_order": [
@@ -213,7 +224,8 @@
         "frequently_asked_question_GmPnkC",
         "frequently_asked_question_jhNgFq",
         "frequently_asked_question_WKnDYi",
-        "frequently_asked_question_DqeQ8Y"
+        "frequently_asked_question_DqeQ8Y",
+        "frequently_asked_question_FGKDHC"
       ],
       "settings": {
         "heading": "",
