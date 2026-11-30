@@ -261,11 +261,31 @@
                     "description": ""
                   },
                   "blocks": {}
+                },
+                "lab_result_property_JTjqNP": {
+                  "type": "lab-result-property",
+                  "settings": {
+                    "icon": "shopify://shop_images/ChatGPT_Image_May_15_2026_11_37_13_PM_4.png",
+                    "title": "Tested against S. aureus (A*=3.6), C. albicans (A*=2.2) and E. coli (A*=0.5)",
+                    "description": ""
+                  },
+                  "blocks": {}
+                },
+                "lab_result_property_ijKqHq": {
+                  "type": "lab-result-property",
+                  "settings": {
+                    "icon": "shopify://shop_images/ChatGPT_Image_May_15_2026_11_37_13_PM_4.png",
+                    "title": "Tested against S. aureus (A*=3.6), C. albicans (A*=2.2) and E. coli (A*=0.5)",
+                    "description": ""
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
                 "property_5",
-                "property_7"
+                "property_7",
+                "lab_result_property_JTjqNP",
+                "lab_result_property_ijKqHq"
               ]
             },
             "details_2": {
