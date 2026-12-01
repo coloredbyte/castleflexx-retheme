@@ -143,6 +143,9 @@
         "link_list_JMLJPG",
         "text_fa7UTa"
       ],
+      "custom_css": [
+        ".ml-1 {padding-top: 12px; font-size: 12px;}"
+      ],
       "settings": {
         "columns_desktop": 5,
         "show_language_selector": true,
