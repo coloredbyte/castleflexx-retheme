@@ -265,7 +265,7 @@
           "type": "button",
           "settings": {
             "button_label": "Read the Heat FAQs",
-            "button_link": "",
+            "button_link": "https://castleflexx.com/products/heat?variant=43486552948927#faq",
             "open_new_window": false,
             "show_button_style": "primary",
             "block_scheme": "section",
