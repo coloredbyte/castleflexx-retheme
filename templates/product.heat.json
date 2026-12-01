@@ -1194,6 +1194,21 @@
         "background_color_dark": "rgba(0,0,0,0)"
       }
     },
+    "custom_liquid_JLX9Bj": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.name",
+      "settings": {
+        "custom_liquid": "{%- assign section_id = 'faq' -%} <div id=\"{{ section_id }}\" class=\"section-{{ section_id }}\"></div>",
+        "full_width": false,
+        "show_section_divider": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "full_width_mobile": false,
+        "show_section_divider_mobile": false,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
     "faq_WpfEXX": {
       "type": "faq",
       "blocks": {
@@ -1405,6 +1420,7 @@
     "buy_box",
     "image_with_text_H6X6JH",
     "rich_text_MRCG33",
+    "custom_liquid_JLX9Bj",
     "faq_WpfEXX",
     "rich_text_EMPjhp",
     "1795466769a754480c"
