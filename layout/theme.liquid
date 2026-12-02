@@ -7,8 +7,11 @@
       App: appbrew-portal-gate (tags from the Appbrew SDK; no Shopify session).
     {%- endcomment -%}
     <script src="https://solutions.appbrew.tech/web-sdk/appbrew-sdk.js" defer></script>
+    {%- comment -%} Consent banner (CookieYes). Replaces the Eurus cookie-banner section, which is off. {%- endcomment -%}
+    <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/c20e8d995bdae04f0592e2e719c8fb33/script.js"></script>
     {% render 'castlefit-redirect', redirect_enabled: true %}
     {% render 'appbrew-portal-gate' %}
+    {% render 'replo-head' %}
 
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">

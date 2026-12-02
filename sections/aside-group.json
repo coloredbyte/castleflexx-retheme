@@ -476,7 +476,7 @@
     "cookie-banner": {
       "type": "cookie-banner",
       "settings": {
-        "cookie_enabled": true,
+        "cookie_enabled": false,
         "enable_manage_preferences": false,
         "cookie_notice": "<p>We use cookies and similar technologies to provide the best experience on our website. </p>",
         "cookie_delay": 4,
