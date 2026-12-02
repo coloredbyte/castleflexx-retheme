@@ -1243,6 +1243,8 @@
                             {% endunless %}
                           {%- endif -%}
                         {%- endform -%}
+                        {%- comment -%} Appikon Back in Stock inserts its Notify Me button after ".flex.items-center.mt-8" (store-level setting). {%- endcomment -%}
+                        <div class="flex items-center mt-8 hidden" aria-hidden="true"></div>
                         <div class="flex items-center mb-3 pl-4 pr-4 pt-3 pb-3 bg-[rgba(var(--color-error),0.2)]{% if settings.edges_type == 'rounded_corners' %} rounded-md{% endif %}" role="alert" x-cloak x-show="errorMessage" @click.away="errorMessage=false">
                           <div class="flex">
                             <span class="w-4 h-4">{% render 'icon-alls', icon: 'icon-error' %}</span>
