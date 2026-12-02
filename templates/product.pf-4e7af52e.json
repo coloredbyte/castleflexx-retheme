@@ -1,0 +1,574 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "rating_AeRdFJ": {
+          "type": "rating",
+          "settings": {}
+        },
+        "breadcrumb_Gn76cF": {
+          "type": "breadcrumb",
+          "settings": {}
+        },
+        "product_name_xkPbAa": {
+          "type": "product_name",
+          "settings": {
+            "title_size": 150,
+            "heading_tag": "h1",
+            "enable_product_rating": false
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "adapt_custom_price_format": false,
+            "show_tax_and_shipping": false,
+            "text_size_price": 60
+          }
+        },
+        "text_JiX7zw": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.metafields.product.description_list | metafield_tag }}",
+            "number_of_lines_shown": "none",
+            "read_more_label": "Read more",
+            "see_less_label": "See less"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "max_swatch": 20,
+            "show_variant_option": true,
+            "enable_color_swatches": true,
+            "swatch_size": "small",
+            "enable_size_chart": false,
+            "option_to_show_size_chart": "",
+            "heading": "Size chart",
+            "select_page": "",
+            "additional_info": "Add extra details for the image, such as measuring guide or important notes.",
+            "size_chart_type": "popup"
+          }
+        },
+        "upsell": {
+          "type": "upsell",
+          "settings": {
+            "heading": "",
+            "description": "",
+            "layout": "checkbox",
+            "show_image": false,
+            "checked_by_default": false,
+            "option_device_title": "CastleFlexx HEAT Only",
+            "option_device_details": "Built-in Heat • USB-C Rechargeable • 30-Day Returns",
+            "option_bundle_title": "CastleFlexx HEAT + CastleFIT",
+            "option_bundle_details": "Heat Device • 200+ guided classes",
+            "badge": "Best value • Save [savings]",
+            "return_text": "30 Day Return Policy",
+            "return_text_bundle": "60 Day Return Policy",
+            "origin_text": "USA Owned",
+            "show_border": true,
+            "block_scheme": "section"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_button_style": "primary",
+            "show_dynamic_checkout": false,
+            "dymanic_checkout_style": "primary",
+            "show_atc_quantity": false,
+            "show_add_to_cart": true,
+            "show_price": true,
+            "hide_sale_price": true,
+            "show_gift_card_recipient": false,
+            "pickup_availability": false,
+            "hide_when_pre_order": false,
+            "preorder_button_label": "Pre-order",
+            "preorder_message": "<p>This product will be available for sale in 2 weeks, but you can pre-order now to receive 10% discount!</p>",
+            "preorder_show_dynamic_button": false,
+            "show_background": false,
+            "box_type": "square",
+            "background_color_light": "rgba(0,0,0,0)",
+            "message_color_light": "rgba(0,0,0,0)",
+            "background_color_dark": "rgba(0,0,0,0)",
+            "message_color_dark": "rgba(0,0,0,0)",
+            "block_scheme": "section",
+            "button_light": "rgba(0,0,0,0)",
+            "button_text_light": "rgba(0,0,0,0)",
+            "button_hover_light": "rgba(0,0,0,0)",
+            "button_text_hover_light": "rgba(0,0,0,0)",
+            "secondary_button_light": "rgba(0,0,0,0)",
+            "secondary_button_text_light": "rgba(0,0,0,0)",
+            "button_dark": "rgba(0,0,0,0)",
+            "button_text_dark": "rgba(0,0,0,0)",
+            "button_hover_dark": "rgba(0,0,0,0)",
+            "button_text_hover_dark": "rgba(0,0,0,0)",
+            "secondary_button_dark": "rgba(0,0,0,0)",
+            "secondary_button_text_dark": "rgba(0,0,0,0)"
+          }
+        },
+        "collapsible_tab_7iGByz": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_by_default": false,
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "use_secondary_background": false,
+            "heading": "Product Details",
+            "tab_content": "{{ product.description }}",
+            "media_type": "none",
+            "image_position": "below",
+            "image_ratio": "natural",
+            "show_sound_control": false,
+            "video_position": "below",
+            "video_ratio": "natural",
+            "is_adapt_to_edges_type": false,
+            "is_rounded_corners": false,
+            "video_url": "",
+            "video_alt_text": "",
+            "enable_video_autoplay": false
+          }
+        },
+        "complementary_aBm93n": {
+          "type": "complementary",
+          "settings": {
+            "heading": "Pairs well with",
+            "show_tab": false,
+            "show_background": true,
+            "show_border": false,
+            "layout": "vertical",
+            "max_product_show": 3,
+            "enable_carousel_desktop": true,
+            "enable_swiper_mobile": true,
+            "number_product_per_page": 1,
+            "image_ratio": "square",
+            "show_vendor": false,
+            "show_product_rating": true,
+            "show_highlighted_features": false,
+            "add_as_bundle": true,
+            "block_scheme": "section",
+            "border_color_light": "rgba(0,0,0,0)",
+            "border_color_dark": "rgba(0,0,0,0)"
+          }
+        },
+        "sticky-atc": {
+          "type": "sticky_add_to_cart",
+          "settings": {
+            "desktop_display_type": "full_width",
+            "show_quantity_selector": false,
+            "link_to_atc_btn": false
+          }
+        }
+      },
+      "block_order": [
+        "rating_AeRdFJ",
+        "breadcrumb_Gn76cF",
+        "product_name_xkPbAa",
+        "price",
+        "text_JiX7zw",
+        "variant_picker",
+        "upsell",
+        "buy_buttons",
+        "collapsible_tab_7iGByz",
+        "complementary_aBm93n",
+        "sticky-atc"
+      ],
+      "custom_css": [
+        ".x-product-upsell__return {display: inline-flex; padding: 6px 12px; border: 1px solid #3d7d65; border-radius: 999px; color: #3d7d65; margin-top: 10px;}",
+        ".x-product-upsell__origin {display: inline-flex; padding: 6px 12px; border: 1px solid #1a1a1a; border-radius: 999px; color: #1a1a1a; margin-top: 10px;}",
+        ".x-product-upsell .items-start {display: flex; align-items: flex-start; gap: 20px; padding: 18px 18px; border: 1px solid #cfcfcf; border-radius: 8px;}"
+      ],
+      "settings": {
+        "enable_sticky_image": true,
+        "show_product_name": false,
+        "title_size": 130,
+        "heading_tag": "h1",
+        "show_vendor": false,
+        "link_vendor": false,
+        "make_content_center": false,
+        "desktop_layout": "left",
+        "desktop_media_layout": "thumbnail_slider",
+        "show_arrow_button": true,
+        "mobile_media_size": "75%",
+        "show_thumnail_mobile": true,
+        "transition_style": "fade",
+        "image_ratio": "natural",
+        "thumbnail_position": "horizontal",
+        "enable_thumbnail_overlay": true,
+        "enable_image_zoom": true,
+        "zoom_effect": "gallery",
+        "enable_video_autoplay": false,
+        "enable_video_loop": false,
+        "show_first_image_avaiable": true,
+        "show_media_with_variant_selected": true,
+        "option_to_classify_variant_media": "Color",
+        "enable_microdata": false,
+        "show_breadcrumbs": false,
+        "show_breadcrumbs_border": false,
+        "full_width_breadcrumb": true,
+        "desktop_content_alignment": "text-center",
+        "mobile_content_alignment": "text-center",
+        "background_color_light": "rgba(0,0,0,0)",
+        "text_color_light": "rgba(0,0,0,0)",
+        "textlink_color_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)",
+        "text_color_dark": "rgba(0,0,0,0)",
+        "textlink_color_dark": "rgba(0,0,0,0)",
+        "full_width": false,
+        "spacing_col": "small",
+        "padding_top": 40,
+        "padding_bottom": 80,
+        "padding_top_mobile": 12,
+        "padding_bottom_mobile": 32,
+        "section_scheme": "store"
+      }
+    },
+    "image_with_text_hc": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_8nMPQf": {
+          "type": "heading",
+          "settings": {
+            "subheading": "HOT/COLD PACKS",
+            "heading": "Flexible and pliable",
+            "highlight_type": "underline",
+            "heading_base_size": 110,
+            "heading_tag": "h2",
+            "text": "<p><strong>No freezing necessary! Fridge only.</strong></p><p>Cold: Chill in refrigerator before use.</p><p>Hot: Warm in microwave before use.</p>",
+            "number_of_lines_shown": "none",
+            "read_more_label": "Read more",
+            "see_less_label": "See less",
+            "block_scheme": "section",
+            "heading_light": "rgba(0,0,0,0)",
+            "text_light": "#3E4044",
+            "color_heading_highlight_light": "rgba(0,0,0,0)",
+            "heading_dark": "rgba(0,0,0,0)",
+            "text_dark": "rgba(0,0,0,0)",
+            "color_heading_highlight_dark": "rgba(0,0,0,0)"
+          }
+        }
+      },
+      "block_order": [
+        "heading_8nMPQf"
+      ],
+      "custom_css": [
+        "h2 {line-height: 120%;}",
+        "@media screen and (max-width: 749px) {h2 {font-size: 30px; margin-top: 10px; margin-bottom: 10px; } .font-medium {padding-top: 10px; font-size: 13px; letter-spacing: 0.1em; }}"
+      ],
+      "settings": {
+        "show_hero": false,
+        "image": "shopify://shop_images/Temperature_Therapy_updated.jpg",
+        "desktop_height": "550px",
+        "mobile_height": "natural",
+        "desktop_image_width": "medium",
+        "image_layout": "normal",
+        "adapt_radius": true,
+        "image_corner_radius": 10,
+        "show_sound_control": false,
+        "video_url": "",
+        "video_alt_text": "",
+        "enable_video_autoplay": false,
+        "content_layout": "no-overlap",
+        "spacing_image": false,
+        "text_position": "center",
+        "text_alignment": "start",
+        "line_border": "dashed",
+        "icon_position": "col",
+        "icon_size": 45,
+        "alignment": "center",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "heading_color_light": "rgba(0,0,0,0)",
+        "text_color_light": "rgba(0,0,0,0)",
+        "line_border_light": "rgba(0,0,0,0)",
+        "icon_color_light": "rgba(0,0,0,0)",
+        "heading_color_dark": "rgba(0,0,0,0)",
+        "text_color_dark": "rgba(0,0,0,0)",
+        "line_border_dark": "rgba(0,0,0,0)",
+        "icon_color_dark": "rgba(0,0,0,0)",
+        "image_alignment": "left",
+        "full_width": false,
+        "padding_full_width": false,
+        "top_padding": 80,
+        "bottom_padding": 80,
+        "image_alignment_mobile": "left",
+        "full_width_mobile": false,
+        "top_padding_mobile": 40,
+        "bottom_padding_mobile": 40,
+        "section_scheme": "store",
+        "background_color_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)"
+      }
+    },
+    "multicolumn_hc": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_hc0": {
+          "type": "column",
+          "settings": {
+            "icon": "star",
+            "another_icon": "",
+            "custom_image": "shopify://shop_images/train-icon.svg",
+            "custom_icon": "",
+            "title": "Microwavable + Refrigerator Ready",
+            "highlight_type": "underline",
+            "title_link": "",
+            "open_new_window": false,
+            "heading_size": 80,
+            "text": "<p>Made for warming in the microwave or chilling in the refrigerator. Offered in earthly colors that blend with different home decors.</p>"
+          }
+        },
+        "column_hc1": {
+          "type": "column",
+          "settings": {
+            "icon": "star",
+            "another_icon": "",
+            "custom_image": "shopify://shop_images/Icon.svg",
+            "custom_icon": "",
+            "title": "Cold",
+            "highlight_type": "underline",
+            "title_link": "",
+            "open_new_window": false,
+            "heading_size": 80,
+            "text": "<p>Chill on the top shelf of the refrigerator. Do not freeze.</p>"
+          }
+        },
+        "column_hc2": {
+          "type": "column",
+          "settings": {
+            "icon": "star",
+            "another_icon": "",
+            "custom_image": "shopify://shop_images/yoga-icon.svg",
+            "custom_icon": "",
+            "title": "Hot",
+            "highlight_type": "underline",
+            "title_link": "",
+            "open_new_window": false,
+            "heading_size": 80,
+            "text": "<p>Warm in the microwave for 35–40 seconds. Test temperature before use.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_hc0",
+        "column_hc1",
+        "column_hc2"
+      ],
+      "custom_css": [],
+      "name": "t:sections.multicolumn.name",
+      "settings": {
+        "title": "Key Benefits",
+        "highlight_type": "underline",
+        "heading_size": 100,
+        "heading_tag": "h2",
+        "heading_alignment": "center",
+        "secondary_background": "none",
+        "border_column": "line_vertical",
+        "column_content_alignment": "center",
+        "icon_position": "next",
+        "icon_size": 30,
+        "enable_desktop_slider": false,
+        "pagination_desktop": "dots",
+        "swiper_on_mobile": false,
+        "pagination_mobile": "dots",
+        "auto_play": false,
+        "change_bar_every": 5,
+        "column_layout_desktop": "lg:w-1/4",
+        "section_height_desktop": "md:py-0",
+        "spacing_desktop": 0,
+        "full_width": false,
+        "padding_full_width": false,
+        "show_section_divider": false,
+        "padding_top": 0,
+        "padding_bottom": 40,
+        "column_layout_mobile": "w-full",
+        "section_height_mobile": "py-0",
+        "spacing_mobile": 12,
+        "full_width_mobile": false,
+        "show_section_divider_mobile": false,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 24,
+        "section_scheme": "scheme3",
+        "background_color_light": "rgba(0,0,0,0)",
+        "heading_light": "rgba(0,0,0,0)",
+        "text_light": "rgba(0,0,0,0)",
+        "color_heading_highlight_light": "rgba(0,0,0,0)",
+        "line_border_light": "rgba(0,0,0,0)",
+        "color_icon_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)",
+        "heading_dark": "rgba(0,0,0,0)",
+        "text_dark": "rgba(0,0,0,0)",
+        "color_heading_highlight_dark": "rgba(0,0,0,0)",
+        "line_border_dark": "rgba(0,0,0,0)",
+        "color_icon_dark": "rgba(0,0,0,0)"
+      }
+    },
+    "faq_hc": {
+      "type": "faq",
+      "blocks": {
+        "frequently_asked_question_hc0": {
+          "type": "frequently_asked_question",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "Do I put it in the freezer?",
+            "row_content": "<p>No. This pack is designed to be chilled in the refrigerator only. Freezing is not recommended.</p>",
+            "open_by_default": false
+          }
+        },
+        "frequently_asked_question_hc1": {
+          "type": "frequently_asked_question",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "How do I heat it?",
+            "row_content": "<p>Microwave for about 35–40 seconds, then carefully test the temperature before applying. If it feels too hot, let it cool briefly before use.</p>",
+            "open_by_default": false
+          }
+        },
+        "frequently_asked_question_hc2": {
+          "type": "frequently_asked_question",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "What makes this pack different from a standard gel pack?",
+            "row_content": "<p>It uses a proprietary formula designed to stay soft, pliable, and comfortable against the area you're treating.</p>",
+            "open_by_default": false
+          }
+        },
+        "frequently_asked_question_hc3": {
+          "type": "frequently_asked_question",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "Can I use it directly on skin?",
+            "row_content": "<p>Always test the temperature first. If you have sensitive skin, reduced sensation, or poor circulation, place a thin cloth between the pack and your skin.</p>",
+            "open_by_default": false
+          }
+        },
+        "frequently_asked_question_hc4": {
+          "type": "frequently_asked_question",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "Can children use it?",
+            "row_content": "<p>Adult supervision is recommended. This product is not a toy and should not be used on infants or by anyone unable to remove it on their own.</p>",
+            "open_by_default": false
+          }
+        },
+        "frequently_asked_question_hc5": {
+          "type": "frequently_asked_question",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "What is your return policy?",
+            "row_content": "<p>We offer a 30-day return policy.</p>",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "frequently_asked_question_hc0",
+        "frequently_asked_question_hc1",
+        "frequently_asked_question_hc2",
+        "frequently_asked_question_hc3",
+        "frequently_asked_question_hc4",
+        "frequently_asked_question_hc5"
+      ],
+      "custom_css": [
+        ".pt-3 {background-color: #f7f8f6;}",
+        "@media screen and (max-width: 1024px) {h2 {font-size: 30px; }}"
+      ],
+      "name": "t:sections.question_and_answer.name",
+      "settings": {
+        "heading": "FAQs",
+        "highlight_type": "underline",
+        "heading_size": 100,
+        "heading_tag": "h2",
+        "heading_alignment": "center",
+        "show_border": false,
+        "row_background": true,
+        "collapsible": true,
+        "show_view_all": false,
+        "view_all_position": "top",
+        "button_link": "",
+        "open_new_window": false,
+        "enable_microdata_schema": false,
+        "desktop_layout": "1",
+        "image_alignment": "left",
+        "desktop_height": "400px",
+        "show_section_divider": false,
+        "make_full_page_width": false,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "image_alignment_mobile": "left",
+        "mobile_height": "250px",
+        "show_section_divider_mobile": false,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "section_scheme": "store",
+        "background_color_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)"
+      }
+    },
+    "apps_reviews": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_YxzWHU": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_YxzWHU"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "custom_liquid_hc": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.name",
+      "settings": {
+        "custom_liquid": "<video width=\"100%\" src=\"https://cdn.shopify.com/videos/c/o/v/046927423a7340f7b777de481cc8ad61.mp4\" poster=\"https://cdn.shopify.com/s/files/1/0507/8358/4447/files/video-banner.jpg?v=1715755222\" controls></video>",
+        "full_width": false,
+        "show_section_divider": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "full_width_mobile": false,
+        "show_section_divider_mobile": false,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_hc",
+    "multicolumn_hc",
+    "faq_hc",
+    "apps_reviews",
+    "custom_liquid_hc"
+  ]
+}
