@@ -1,0 +1,107 @@
+{%- comment -%}
+  CastleFIT app download — the CastleAir quick-start booklet QR target.
+
+  Sends phones straight to their app store:
+    iPhone / iPad → App Store
+    Android       → Google Play
+    anything else → stays on the page and sees both store buttons
+
+  The buttons render regardless, so a failed or blocked script never
+  strands the visitor.
+{%- endcomment -%}
+
+<script>
+  (function () {
+    const APP_STORE_URL = {{ section.settings.app_store_url | json }};
+    const PLAY_STORE_URL = {{ section.settings.play_store_url | json }};
+    const IOS_UA = /iPhone|iPad|iPod/i;
+    const ANDROID_UA = /Android/i;
+
+    // Theme editor needs the page to stay put.
+    if (window.Shopify && window.Shopify.designMode) {
+      return;
+    }
+
+    const ua = navigator.userAgent || '';
+
+    // iPadOS 13+ reports as a Mac; a touchscreen gives it away.
+    const isIpadOs = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+
+    if (IOS_UA.test(ua) || isIpadOs) {
+      window.location.replace(APP_STORE_URL);
+      return;
+    }
+
+    if (ANDROID_UA.test(ua)) {
+      window.location.replace(PLAY_STORE_URL);
+    }
+  })();
+</script>
+
+<style>
+  .app-download {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 64px 16px;
+    text-align: center;
+  }
+
+  .app-download__title {
+    font-size: 40px;
+    line-height: 110%;
+    color: #212121;
+    margin-bottom: 16px;
+  }
+
+  .app-download__text {
+    color: #6b7280;
+    margin-bottom: 32px;
+  }
+
+  .app-download__buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+</style>
+
+<div class="app-download">
+  <h1 class="app-download__title">{{ page.title | escape }}</h1>
+
+  {%- if section.settings.text != blank -%}
+    <p class="app-download__text">{{ section.settings.text }}</p>
+  {%- endif -%}
+
+  <div class="app-download__buttons">
+    <a class="button button-solid pl-8 pr-8 pt-3 pb-3" href="{{ section.settings.app_store_url }}">Download on the App Store</a>
+    <a class="button button-solid pl-8 pr-8 pt-3 pb-3" href="{{ section.settings.play_store_url }}">Get it on Google Play</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "App download",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Choose your app store to download."
+    },
+    {
+      "type": "text",
+      "id": "app_store_url",
+      "label": "App Store URL",
+      "default": "https://apps.apple.com/app/castlefit/id6786671032"
+    },
+    {
+      "type": "text",
+      "id": "play_store_url",
+      "label": "Google Play URL",
+      "default": "https://play.google.com/store/apps/details?id=com.castlefit.android"
+    }
+  ]
+}
+{% endschema %}

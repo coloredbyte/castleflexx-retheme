@@ -1,0 +1,24 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "app-download",
+      "settings": {
+        "text": "Choose your app store to download.",
+        "app_store_url": "https://apps.apple.com/app/castlefit/id6786671032",
+        "play_store_url": "https://play.google.com/store/apps/details?id=com.castlefit.android"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
