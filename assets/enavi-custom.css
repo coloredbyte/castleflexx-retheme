@@ -1,0 +1,955 @@
+/* ENAVI ARCHIVE (inert)
+Copied from the live theme (BLACK FRIDAY / PRE HOLIDAY FREEZE) on 2026-12-02 so Enavi's work isn't lost in the retheme.
+Nothing here runs: the layout does not load this file, and every line is commented out.
+
+Where each Enavi item went:
+  3-1-R   Homepage Featured Products ATC popup ........ not ported (retheme homepage is Eurus)
+  14-1-R  PDP Chronic Pain Accordions .................. not ported (section: enavi-chronic-accordions, castle-flexx only)
+  17-1-R  FIT Product Image Carousel ................... not ported (Eurus gallery)
+  23-1-R  PDP Color Selector styling ................... not ported (Eurus swatches; see the .css file)
+  24-1-R  PDP Thumbnails styling ....................... not ported (Eurus gallery; see the .css file)
+  29-1-R  More Results ................................. not ported
+  Vimeo course videos / tier videos .................... not ported (section: enavi-tier-videos)
+  Hide review stars under 20 reviews ................... DORMANT on live: it only matched Loox markup in PageFly
+                                                          pages ([data-raters]); live PDP stars are Okendo, so it did nothing.
+  Black Large shipping message ......................... DORMANT on live: the snippet markup is wrapped in a Liquid comment,
+                                                          so the message never rendered. Black Large variant id 43357056172223.
+
+To revive an item: uncomment it, load the file from layout/theme.liquid, and rebuild against Eurus markup.
+
+===== assets/enavi-custom.css (live), commented out below =====
+
+/* .image-text-block img {
+    width:100%;
+} * /
+@media (min-width: 769px) {
+	.image-text-slider .swiper-wrapper {
+		gap: 20px;
+		justify-content: center;
+	}
+	.image-text-slider-wrapper {
+		max-width: 1400px;
+		margin: auto;
+		padding-top: 20px;
+		padding-bottom: 80px;
+		padding-left: 20px;
+		padding-right: 20px;
+		display: none;
+	}
+	.image-text-slider .swiper-slide {
+		/* width: calc(33.33% - 50px); * /
+		width: 33.33%;
+		flex-shrink: unset !important;
+	}
+}
+@media (max-width: 768px) {
+	.image-text-block img {
+		width: 100%;
+	}
+	.image-text-slider-wrapper {
+		padding-left: 15px;
+	}
+	.image-text-block {
+		padding-bottom: 60px;
+	}
+	.image-text-slider-wrapper .swiper-pagination {
+		bottom: 20px;
+	}
+}
+/* Evergreen hero * /
+.overlay-logo {
+	transform: translate(-50%, -50%);
+}
+.custom-section {
+	background: #f8f8f8;
+}
+.custom-section h2 {
+	font-size: 50px;
+	line-height: 60px;
+}
+.custom-section .button-light-blue {
+	display: block;
+	width: 100%;
+	text-align: center !important;
+	max-width: 360px;
+}
+.custom-section p {
+	font-size: 24px;
+}
+@media (max-width: 1024px) {
+	.custom-section .sm\:text-center {
+		text-align: center;
+	}
+	.custom-section .button-light-blue {
+		margin: auto;
+	}
+	.custom-section .sm\:justify-center {
+		justify-content: center;
+	}
+}
+@media (max-width: 768px) {
+	.custom-section h2 {
+		font-size: 40px;
+		line-height: normal;
+	}
+	.custom-section p {
+		font-size: 16px;
+	}
+	.overlay-logo {
+		max-width: 80px;
+	}
+}
+/* Evergreen hero * /
+
+/* Enavi 3-1-R-HP-Featured Products ATC * /
+.plp-variant-inner:not(.active-plp-variant) {
+	display: none;
+}
+.show-atc-popup .plp-variant-options {
+	position: fixed;
+	bottom: 0;
+	width: 100%;
+	background: #fff;
+	padding: 20px;
+	z-index: 999;
+}
+@media (max-width: 767px) {
+	.show-atc-popup .trigger-variant-popup {
+		padding: 10px;
+		font-size: 14px;
+	}
+}
+body.variant-popup-open .plp-variant-options {
+	display: block;
+}
+.variant-popup-open {
+	overflow: hidden;
+	position: relative;
+}
+.variant-popup-open #MainContent:before {
+	content: "";
+	background: rgba(0, 0, 0, 0.7);
+	position: absolute;
+	height: 100%;
+	width: 100%;
+	z-index: 99;
+}
+.show-atc-popup .plp-variant-inner .unavailable {
+	display: none !important;
+}
+.show-atc-popup .plp-variant-inner .sold-out {
+	pointer-events: none;
+}
+.show-atc-popup .plp-variant-inner {
+	text-align: center;
+	max-width: 500px;
+	margin: auto;
+}
+@media (min-width: 768px) {
+	.show-atc-popup .plp-options-wrapper fieldset {
+		justify-content: center;
+	}
+}
+.show-atc-popup featured-products .card--product,
+.show-atc-popup featured-products .card-information,
+.show-atc-popup featured-products .card-information__wrapper {
+	height: 100%;
+}
+.show-atc-popup .trigger-variant-popup {
+	margin-top: auto;
+}
+.show-atc-popup featured-products .price {
+	display: none;
+}
+body:not(.show-atc-popup) .trigger-variant-popup,
+.plp-variant-options {
+	display: none;
+}
+
+.add-product-plp {
+	margin-bottom: 20px;
+}
+/* Enavi 3-1-R-HP-Featured Products ATC * /
+
+.bfcm-cta {
+	background: #fec627;
+	border: none;
+}
+.bfcm-design {
+	background: #fec627;
+	border: none;
+	border-radius: 50px;
+}
+.buy-bfcm-msg .bfcm-design {
+	font-size: 14px;
+}
+.bfcm-header-cta + #dropdown-button,
+.bfcm-header-cta + #dropdown-button + #dropdown-menu {
+	display: none;
+}
+.find-my-device .button-light-blue {
+	width: 90%;
+	display: block;
+	margin: auto;
+}
+.find-my-device {
+	text-align: center;
+}
+.product__info-container .castlefit-breadcrumb {
+	padding-left: 0;
+}
+.product-description .bullet-list p {
+	margin-top: 5px;
+}
+.product-description .bullet-list {
+	margin-top: 16px;
+}
+/* new slider product template * /
+video.product__media {
+	height: auto;
+}
+#main-swiper .swiper-slide,
+#main-swiper img {
+	max-height: 600px;
+	object-fit: cover;
+}
+.thumb-active {
+	border: 2px solid #000;
+	padding: 2px;
+}
+@media (min-width: 768px) {
+	.product-media-wrapper {
+		padding-right: 40px;
+	}
+	.product-content-wrapper {
+		padding-left: 40px;
+	}
+}
+@media (max-width: 767px) {
+	.thumbnail-scroll {
+		margin-bottom: 30px;
+	}
+}
+/* new slider product template * /
+
+/* Implementation - 14-1-R-PDP-Chronic Pain Accordions * /
+.accordion-item {
+	max-width: 400px;
+	margin-left: auto;
+	border-radius: 10px;
+	margin-bottom: 20px;
+}
+.gap-3 {
+	gap: 10px;
+}
+span.accordion-icon {
+	width: 50px;
+}
+.accordion-header.px-8 {
+	padding-left: 20px;
+	padding-right: 20px;
+}
+.castleflexx-left {
+	width: 60%;
+}
+.castleflexx-right {
+	width: 40%;
+}
+.castleflexx-section-inner {
+	max-width: 1440px;
+	margin: auto;
+}
+.castleflex-heading {
+	font-size: 52px;
+	margin-bottom: 60px;
+}
+span.accordion-title {
+	font-size: 22px;
+}
+@media (max-width: 1024px) {
+	.castleflexx-right,
+	.castleflexx-left {
+		width: 100%;
+	}
+	.accordion-item {
+		max-width: 100%;
+	}
+}
+@media (max-width: 768px) {
+	.castleflex-heading {
+		font-size: 36px;
+		margin-bottom: 30px;
+	}
+	.video-wrapper {
+		padding: 0 20px;
+	}
+}
+/* Implementation - 14-1-R-PDP-Chronic Pain Accordions * /
+
+/* Implementation - 7-2-R-HP-Find My Device * /
+.additional-cta {
+	width: 100%;
+	max-width: 300px;
+}
+.cta-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+}
+.custom-section .button-light-blue {
+	max-width: 300px;
+}
+@media (max-width: 1024px) {
+	.additional-cta,
+	.custom-section .button-light-blue {
+		max-width: 80%;
+		margin: auto;
+	}
+}
+/* Implementation - 7-2-R-HP-Find My Device * /
+@media (max-width: 1024px) {
+	.desktop-manage-subscription {
+		display: none;
+	}
+}
+
+/* Vimeo Course Videos * /
+.vimeo-poster {
+	cursor: pointer;
+	transition: opacity 0.3s ease;
+}
+.vimeo-poster.hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.vimeo-play-btn.hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+.vimeo-play-btn {
+	align-items: center;
+	border: none;
+	border-radius: 50%;
+	bottom: 7px;
+	color: #fff;
+	cursor: pointer;
+	display: flex;
+	height: 32px;
+	justify-content: center;
+	left: 9px;
+	opacity: 1;
+	position: absolute;
+	top: auto;
+	transition: opacity 0.5s ease;
+	width: 32px;
+	z-index: 99;
+}
+/* Vimeo Course Videos * /
+/* Implementation - CastleFlexx Luxury Black Large shipping message * /
+.variant-shipping-message[hidden],
+.variant-shipping-message.is-hidden {
+	display: none !important;
+}
+
+.variant-shipping-message {
+	align-items: center;
+	background: #fdf3f3;
+	border-radius: 8px;
+	color: #8b1a1a;
+	display: flex;
+	gap: 10px;
+	margin-top: 16px;
+	padding: 12px 14px;
+}
+
+.variant-shipping-message__icon {
+	flex-shrink: 0;
+	height: 20px;
+	width: 20px;
+}
+
+.variant-shipping-message__text {
+	font-size: 14px;
+	line-height: 150%;
+	margin: 0;
+}
+
+.variant-shipping-message__text strong {
+	font-weight: 700;
+}
+/* Implementation - CastleFlexx Luxury Black Large shipping message * /
+
+/* Implementation - 23-1-R-PDP-Color Selector * /
+[data-handle="castle-flexx"] fieldset#Color label,
+.product__info-container fieldset#Color label.swatch {
+	width: 90px;
+	border-radius: 10px;
+	padding: 5px;
+	background: transparent !important;
+	height: auto;
+	border: 1px solid #c5c5c7 !important;
+	text-align: center;
+	font-size: 12px;
+	margin: 0;
+}
+[data-handle="castle-flexx"]
+	fieldset#Color
+	input[type="radio"]:checked
+	+ .swatch,
+[data-handle="castle-flexx"] fieldset#Color .swatch:hover,
+.product__info-container fieldset#Color input[type="radio"]:checked + .swatch,
+.product__info-container fieldset#Color .swatch:hover {
+	border: 1px solid #000 !important;
+}
+[data-handle="castle-flexx"] .swatch-card-image,
+.product__info-container #Color .swatch-card-image {
+	height: 60px;
+	background-size: contain;
+	background-repeat: no-repeat;
+}
+[data-handle="castle-flexx"] #Color,
+.product__info-container #Color {
+	gap: 10px;
+}
+[data-handle="castle-flexx"] .swatch-card-image,
+[data-handle="castle-flexx"] .swatch-card-label,
+.product__info-container #Color .swatch-card-image,
+.product__info-container #Color .swatch-card-label {
+	position: relative;
+	z-index: -1;
+}
+@media (max-width: 749px) {
+	[data-handle="castle-flexx"] fieldset#Color label,
+	.product__info-container fieldset#Color label.swatch {
+		width: 17%;
+		font-size: 10px;
+	}
+	[data-handle="castle-flexx"] .swatch-card-image,
+	.product__info-container #Color .swatch-card-image {
+		height: 40px;
+		margin-bottom: 5px;
+	}
+}
+/* Implementation - 23-1-R-PDP-Color Selector * /
+
+/* Implementation - Guidebook cover cards * /
+/* Scoped to the .guidebook-cover-cards wrapper that main-product.liquid only renders
+   for Guide Book products, so every other PDP keeps the swatch rules above. * /
+/* Always two cards per row. Tracks cap at 336px - where the card is a little wider than
+   its content, leaving breathing room to the right of the text - and shrink below that
+   when the PDP info column is tight (it collapses to ~395px at 1024px viewport, so the
+   card has to work down to ~190px). container-type lets the card size its own internals
+   off the column width, which no media query can do: the same viewport is a 960px column
+   below 1024 and a 395px one above it. * /
+.product__info-container .guidebook-cover-cards fieldset#Color {
+	container-type: inline-size;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 336px));
+	gap: 14px;
+	justify-content: start;
+}
+
+.product__info-container .guidebook-cover-cards fieldset#Color label.swatch {
+	align-items: center;
+	background: #fff !important;
+	border: 1px solid #c5c5c7 !important;
+	border-radius: 14px;
+	display: flex;
+	flex-direction: row;
+	font-size: 12px;
+	gap: 14px;
+	height: 100%;
+	/* .sold-out-selectable centres its content, which would split the card's slack
+	   between both sides and make sold out cards sit differently to in stock ones * /
+	justify-content: flex-start;
+	margin: 0;
+	opacity: 1;
+	outline: none !important;
+	overflow: visible;
+	padding: 14px;
+	position: relative;
+	text-align: left;
+	width: auto;
+}
+
+.product__info-container
+	.guidebook-cover-cards
+	fieldset#Color
+	input[type="radio"]:checked
+	+ .swatch,
+.product__info-container .guidebook-cover-cards fieldset#Color .swatch:hover {
+	border: 1px solid #191919 !important;
+}
+
+/* The shared rules park the swatch contents behind the card with z-index: -1, which
+   would hide them now that the card has a background of its own * /
+.product__info-container .guidebook-cover-cards fieldset#Color .swatch * {
+	z-index: 0;
+}
+
+/* Strike-through overlay from app.js is replaced by the sold out badge * /
+.product__info-container .guidebook-cover-cards fieldset#Color .swatch:before,
+.product__info-container .guidebook-cover-cards fieldset#Color .swatch:after {
+	content: none;
+}
+
+/* The variant art is 4:3 with the book in the middle third, so crop to the book * /
+.product__info-container .guidebook-cover-cards #Color .swatch-card-image {
+	background-position: center 58%;
+	background-size: cover;
+	/* Shrinkable, so the image gives up width as the card narrows and the text column
+	   is never squeezed. 2/3 keeps the current 144x216 proportions. * /
+	aspect-ratio: 2 / 3;
+	border-radius: 7px;
+	flex: 0 1 144px;
+	height: auto;
+	margin: 0;
+}
+
+.product__info-container
+	.guidebook-cover-cards
+	#Color
+	.sold-out
+	.swatch-card-image,
+.product__info-container
+	.guidebook-cover-cards
+	#Color
+	.sold-out-selectable
+	.swatch-card-image {
+	opacity: 0.55;
+}
+
+/* Not shrinkable, so on narrow phones the image absorbs the whole deficit rather than
+   the text column being squeezed past the card edge * /
+.guidebook-cover-cards .gb-cover-card__body {
+	align-items: flex-start;
+	display: flex;
+	flex: 0 0 auto;
+	flex-direction: column;
+	gap: 7px;
+	min-width: 0;
+	padding-left: 10px;
+}
+
+/* Centre the pill on the title instead of sharing its left edge: the offset is half
+   the difference between the two widths, and the body's 10px padding absorbs the
+   resulting overhang. Tuned to the current ~76px cover names. * /
+.guidebook-cover-cards .gb-cover-card__pill {
+	margin-left: -12px;
+}
+
+.guidebook-cover-cards #Color .swatch-card-label {
+	color: #191919;
+	font-family: "Inter-bold", Inter, sans-serif;
+	font-size: 14px;
+	line-height: 130%;
+}
+
+.guidebook-cover-cards .gb-cover-card__pill {
+	align-items: center;
+	border: 1px solid #191919;
+	border-radius: 9999px;
+	color: #191919;
+	display: flex;
+	font-family: "Inter-regular", Inter, sans-serif;
+	font-size: 9px;
+	justify-content: center;
+	letter-spacing: 0.6px;
+	line-height: 1;
+	min-height: 24px;
+	min-width: 100px;
+	padding: 0 12px;
+	text-align: center;
+	text-transform: uppercase;
+	transition: background-color 0.3s, color 0.3s;
+	width: auto;
+}
+
+.guidebook-cover-cards .gb-cover-card__pill-active {
+	display: none;
+}
+
+.guidebook-cover-cards
+	fieldset#Color
+	input[type="radio"]:checked
+	+ .swatch
+	.gb-cover-card__pill {
+	background-color: #3e4044;
+	border-color: #3e4044;
+	color: #fff;
+}
+
+.guidebook-cover-cards
+	fieldset#Color
+	input[type="radio"]:checked
+	+ .swatch
+	.gb-cover-card__pill-idle {
+	display: none;
+}
+
+.guidebook-cover-cards
+	fieldset#Color
+	input[type="radio"]:checked
+	+ .swatch
+	.gb-cover-card__pill-active {
+	display: inline;
+}
+
+.guidebook-cover-cards .gb-cover-card__price {
+	color: #191919;
+	font-family: "Inter-bold", Inter, sans-serif;
+	font-size: 16px;
+	line-height: 130%;
+}
+
+.guidebook-cover-cards .gb-cover-card__support {
+	color: #666768;
+	font-size: 12px;
+	line-height: 130%;
+}
+
+.guidebook-cover-cards .gb-cover-card__badge {
+	background-color: #eeefed;
+	border-radius: 9999px;
+	color: #3e4044;
+	font-size: 9px;
+	letter-spacing: 0.5px;
+	line-height: 1;
+	padding: 5px 9px;
+	position: absolute;
+	right: 9px;
+	text-transform: uppercase;
+	top: 9px;
+}
+
+/* Narrow cards (column < 480px, so card < ~233px): claw back room for the image, and
+   move the sold out badge over the cover. The card is short at these widths, so the
+   title sits in the top-right corner where the badge would otherwise land. * /
+@container (max-width: 479px) {
+	.product__info-container .guidebook-cover-cards fieldset#Color label.swatch {
+		gap: 8px;
+		padding: 10px;
+	}
+
+	.guidebook-cover-cards .gb-cover-card__badge {
+		font-size: 7px;
+		left: 9px;
+		padding: 3px 6px;
+		right: auto;
+	}
+}
+
+@media (max-width: 439px) {
+	.product__info-container .guidebook-cover-cards fieldset#Color {
+		grid-template-columns: minmax(0, 356px);
+	}
+
+	.product__info-container .guidebook-cover-cards fieldset#Color label.swatch {
+		font-size: 12px;
+		gap: 18px;
+		padding: 16px;
+		width: auto;
+	}
+
+	/* Shrinkable so the content can't spill outside the card on narrow phones, where
+	   the PDP column drops to ~288px * /
+	.product__info-container .guidebook-cover-cards #Color .swatch-card-image {
+		aspect-ratio: 164 / 246;
+		flex: 0 1 164px;
+		height: auto;
+		margin: 0;
+	}
+
+	/* Stacked cards are tall enough for the badge to stay in the card corner, so undo
+	   the compact tier's move onto the image (this column is under 480px too) * /
+	.guidebook-cover-cards .gb-cover-card__badge {
+		font-size: 9px;
+		left: auto;
+		padding: 5px 9px;
+		right: 9px;
+	}
+}
+/* Implementation - Guidebook cover cards * /
+
+/* Implementation - 24-1-R-PDP-Thumbnails * /
+@media (max-width: 768px) {
+	.custom-thumbs {
+		display: flex;
+		gap: 8px;
+		margin-top: 12px;
+		overflow: auto;
+		padding-bottom: 4px;
+		padding-right: 15px;
+	}
+
+	.thumb-item {
+		border: 2px solid transparent;
+		padding: 0;
+		background: none;
+		cursor: pointer;
+		flex: 0 0 90px;
+		height: 90px;
+		box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.18);
+		border-radius: 8px;
+	}
+
+	.thumb-item img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 5px;
+	}
+
+	.thumb-item.active {
+		opacity: 1;
+		border-color: #000;
+	}
+
+	img.swiper-slide.product__media {
+		padding-right: 15px;
+	}
+	.product__info-container {
+		display: flex;
+		flex-direction: column;
+	}
+	.product__info-container span.product-grid-item__label {
+		order: -1;
+		width: fit-content;
+		transform: unset;
+	}
+	.product__media {
+		max-height: 550px;
+		object-fit: contain;
+	}
+	.product-title {
+		order: -1;
+	}
+}
+[data-is-extra="true"] {
+	display: none;
+}
+/* Implementation - 24-1-R-PDP-Thumbnails * /
+
+/* Soldout tooltip * /
+.swatch.sold-out:before,
+.swatch.sold-out:after {
+	position: absolute;
+	left: -5px;
+	content: "";
+	height: 1px;
+	width: 110%;
+	background-color: #c5c5c7;
+}
+.swatch.sold-out:before {
+	transform: rotate(22deg);
+}
+.swatch.sold-out:after {
+	transform: rotate(-22deg);
+}
+.swatch.sold-out {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	position: relative;
+	opacity: 0.5;
+	overflow: hidden;
+}
+.sold-out-tooltip {
+	position: fixed;
+	background: #3f4044;
+	color: #fff;
+	font-size: 12px;
+	line-height: 1;
+	white-space: nowrap;
+	padding: 6px 8px;
+	border-radius: 4px;
+	pointer-events: none;
+	opacity: 0;
+	transform: translate(-50%, -100%) translateY(-6px);
+	transition: opacity 0.15s ease;
+	z-index: 9999;
+}
+.sold-out-tooltip.visible {
+	opacity: 1;
+}
+/* Implementation - OOS Variant Select * /
+.swatch.sold-out-selectable {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	position: relative;
+	opacity: 0.5;
+	overflow: hidden;
+	outline: 2px solid #3e4044 !important;
+	outline-offset: 2px !important;
+}
+.button-swatch.sold-out-selectable {
+	border: 0 !important;
+	background-color: #eeefed !important;
+	color: #b2b2b2 !important;
+	overflow: hidden;
+}
+input[type="radio"]:checked + .button-swatch.sold-out-selectable {
+	border: 0 !important;
+	background-color: #eeefed !important;
+	color: #b2b2b2 !important;
+}
+/* Soldout tooltip * /
+
+/* Implementation - 29-1-R-PDP-More results section * /
+.castlefit-results-section {
+	background: #191a1b;
+	color: #fff;
+	box-sizing: border-box;
+	padding: 4rem 0;
+}
+.castlefit-inner {
+	text-align: center;
+}
+.castlefit-eyebrow {
+	display: inline-block;
+	background: #2a2b2d;
+	border: 1px solid #3a3b3d;
+	border-radius: 999px;
+	padding: 5px 14px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #b0bec5;
+	margin-bottom: 20px;
+}
+.castlefit-heading {
+	font-size: clamp(26px, 5vw, 38px);
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0 0 14px;
+	color: #ffffff;
+}
+.castlefit-subhead {
+	color: #a8a8a8;
+	max-width: 500px;
+	margin: 0 auto 40px;
+	line-height: 1.65;
+}
+.castlefit-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 16px;
+	margin-bottom: 36px;
+}
+.castlefit-card {
+	background: #1f2022;
+	border: 1px solid #2e2f31;
+	border-radius: 14px;
+	overflow: hidden;
+	text-align: left;
+	transition: border-color 0.2s;
+}
+.castlefit-card:hover {
+	border-color: #4a5568;
+}
+.castlefit-card-img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	display: block;
+	width: 100%;
+	mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+	-webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+.castlefit-card-body {
+	padding: 20px 20px 24px;
+}
+.castlefit-card-num {
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	font-weight: 600;
+	color: #a8a8a8;
+	margin-bottom: 14px;
+	background: rgb(185 203 221);
+	color: #000;
+}
+.castlefit-card-title {
+	font-size: 17px;
+	font-weight: 600;
+	color: #fff;
+	margin: 0 0 10px;
+	line-height: 1.3;
+}
+.castlefit-card-text {
+	color: #a8a8a8;
+	margin: 0;
+}
+.castlefit-trust {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	margin-bottom: 36px;
+}
+.castlefit-trust-item {
+	display: flex;
+	align-items: center;
+	color: #a8a8a8;
+	border-right: 1px solid #a8a8a8;
+	padding: 0 20px;
+	gap: 10px;
+}
+.castlefit-trust-item svg {
+	width: 20px;
+	height: 20px;
+	color: rgb(185 203 221);
+}
+.castlefit-trust-item:last-child {
+	border-right: none;
+}
+
+@media (max-width: 640px) {
+	.castlefit-section {
+		padding: 48px 16px;
+	}
+	.castlefit-trust {
+		gap: 16px;
+	}
+	.castlefit-trust-item {
+		border: none;
+	}
+	.castlefit-inner a {
+		width: 100%;
+		justify-content: center;
+	}
+}
+/* Implementation - 29-1-R-PDP-More results section * /
+
+.skip-to-content-link {
+	position: absolute;
+	top: 50px;
+	left: 10px;
+	transform: translateY(-200%);
+	z-index: 99;
+	opacity: 0;
+	display: inline-block;
+	border-radius: 2px;
+	border: 1px solid #000;
+}
+
+.skip-to-content-link:focus,
+.skip-to-content-link:focus-visible {
+	transform: translateY(0);
+	opacity: 1;
+}
+:focus-visible {
+	outline: 2px solid #e53935;
+	outline-offset: 3px;
+}
+.product__variant--button:focus-visible + label.swatch {
+	outline: 2px solid #e53935;
+	outline-offset: 3px;
+}
+*/
