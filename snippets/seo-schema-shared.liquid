@@ -1,0 +1,103 @@
+{%- comment -%}
+  Shared Organization + WebSite + SiteNavigationElement schema graph.
+  Rendered as graph entries inside the page-specific seo-schema snippet.
+{%- endcomment -%}
+{
+  "@type": "Organization",
+  "@id": "{{ shop.url }}/#organization",
+  "name": "CastleFlexx",
+  "legalName": "Castle Fit Corporation",
+  "url": "{{ shop.url }}",
+  "logo": {
+    "@type": "ImageObject",
+    "@id": "{{ shop.url }}/#logo",
+    "url": "https://castleflexx.com/cdn/shop/files/CastleFlexx_Logo.png",
+    "contentUrl": "https://castleflexx.com/cdn/shop/files/CastleFlexx_Logo.png",
+    "caption": "CastleFlexx Logo",
+    "inLanguage": "en-US"
+  },
+  "image": { "@id": "{{ shop.url }}/#logo" },
+  "description": "CastleFlexx is a patented stretching and recovery device trusted by 80,000+ customers, professional athletes, and medical professionals. Winner of HEALTH Magazine's Best Recovery Device 2024.",
+  "foundingDate": "2020",
+  "founder": {
+    "@type": "Person",
+    "@id": "{{ shop.url }}/#founder",
+    "name": "Dan Castle",
+    "jobTitle": "Founder & CEO",
+    "description": "Former Managing Director of Martha Stewart who left the corporate world to solve chronic pain, inventing the CastleFlexx device.",
+    "worksFor": { "@id": "{{ shop.url }}/#organization" }
+  },
+  "email": "info@castleflexx.com",
+  "contactPoint": [{
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "info@castleflexx.com",
+    "availableLanguage": ["English"],
+    "areaServed": ["US","CA","GB","AU"],
+    "hoursAvailable": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "09:00",
+      "closes": "17:00"
+    }
+  }],
+  "sameAs": [
+    "https://www.instagram.com/castleflexx/",
+    "https://www.facebook.com/castleflexx/",
+    "https://twitter.com/castleflexx",
+    "https://www.youtube.com/@castleflexx",
+    "https://www.tiktok.com/@castleflexx"
+  ],
+  "award": ["HEALTH Magazine Best Recovery Device 2024"],
+  "numberOfEmployees": { "@type": "QuantitativeValue", "value": "2-10" },
+  "slogan": "The World's Best Stretching Device",
+  "knowsAbout": [
+    "Stretching devices","Muscle recovery","Flexibility training","Physical therapy",
+    "Sports recovery","Plantar fasciitis relief","Calf stretching","Hamstring stretching"
+  ],
+  "hasCredential": [{
+    "@type": "EducationalOccupationalCredential",
+    "credentialCategory": "Patent",
+    "name": "3 USPTO Patents for Stretching Device Design"
+  }]
+},
+{
+  "@type": "WebSite",
+  "@id": "{{ shop.url }}/#website",
+  "url": "{{ shop.url }}",
+  "name": "CastleFlexx",
+  "description": "The World's Best Stretching Device - Patented recovery tool trusted by 80,000+ customers, professional athletes, and medical professionals.",
+  "publisher": { "@id": "{{ shop.url }}/#organization" },
+  "inLanguage": "en-US",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "{{ shop.url }}/search?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+},
+{
+  "@type": "SiteNavigationElement",
+  "@id": "{{ shop.url }}/#navigation",
+  "name": "Main Navigation",
+  "url": "{{ shop.url }}",
+  "hasPart": [
+    {
+      "@type": "SiteNavigationElement",
+      "name": "Shop",
+      "url": "{{ shop.url }}/collections/all",
+      "hasPart": [
+        { "@type": "SiteNavigationElement", "name": "CastleFlexx Luxury", "url": "{{ shop.url }}/products/castle-flexx" },
+        { "@type": "SiteNavigationElement", "name": "Hot/Cold Packs", "url": "{{ shop.url }}/products/ice-pack" },
+        { "@type": "SiteNavigationElement", "name": "CastleFIT Membership", "url": "{{ shop.url }}/products/castlefit" },
+        { "@type": "SiteNavigationElement", "name": "Private Zoom Lessons", "url": "{{ shop.url }}/products/castleflexx-training-session" }
+      ]
+    },
+    { "@type": "SiteNavigationElement", "name": "About Us", "url": "{{ shop.url }}/pages/about-us" },
+    { "@type": "SiteNavigationElement", "name": "Testimonials", "url": "{{ shop.url }}/pages/testimonials" },
+    { "@type": "SiteNavigationElement", "name": "FAQ", "url": "{{ shop.url }}/pages/faq" },
+    { "@type": "SiteNavigationElement", "name": "Contact", "url": "{{ shop.url }}/pages/contact" }
+  ]
+}

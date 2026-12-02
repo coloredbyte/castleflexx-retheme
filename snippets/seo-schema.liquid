@@ -1,0 +1,795 @@
+{%- comment -%}
+  SEO JSON-LD structured data based on the CastleFlexx Schema Audit recommendations.
+  Renders an Organization + WebSite + SiteNavigationElement graph on every page,
+  plus page-type-specific entries (WebPage, ProductPage, AboutPage, ContactPage,
+  FAQPage, MerchantReturnPolicy, ItemList of testimonials, BreadcrumbList, etc.).
+{%- endcomment -%}
+
+{%- assign canonical = canonical_url | default: shop.url -%}
+{%- comment -%} Live lookup for the flagship product, used anywhere it's referenced outside its own PDP (homepage tile, cross-sell stubs) so those spots can't go stale. {%- endcomment -%}
+{%- assign flagship_product = all_products['castle-flexx'] -%}
+{%- assign seo_title = page_title | replace: '&amp;', '&' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&lt;', '<' | replace: '&gt;', '>' -%}
+{%- assign seo_desc_default = page_description -%}
+{%- if template.name == 'index' -%}
+  {%- assign seo_desc_default = 'The CastleFlexx device is designed to improve mobility by integrating stretching with core strengthening to help treat the underlying causes of lower back pain, plantar fasciitis, calf tightness, hamstring tightness, and related movement limitations.' -%}
+{%- endif -%}
+{%- assign seo_desc = seo_desc_default | replace: '&amp;', '&' | replace: '&quot;', '"' | replace: '&#39;', "'" -%}
+
+{%- assign is_contact_page = false -%}
+{%- assign is_faq_page = false -%}
+{%- if page.handle == 'contact' or page.handle == 'contact-us' -%}{%- assign is_contact_page = true -%}{%- endif -%}
+{%- if page.handle == 'faq' or page.handle == 'faqs' -%}{%- assign is_faq_page = true -%}{%- endif -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {%- render 'seo-schema-shared' -%},
+
+    {%- if template.name == 'index' -%}
+      {
+        "@type": "WebPage",
+        "@id": "https://castleflexx.com/#webpage",
+        "url": "https://castleflexx.com",
+        "name": "CastleFlexx - The World's Best Stretching Device | Patented Recovery Tool",
+        "description": "CastleFlexx is a patented stretching device trusted by 80,000+ customers, pro athletes like Martha Stewart, Phil Heath & Ronald Acuna Jr. Winner of HEALTH Best Recovery Device 2024. 3 USPTO Patents. Free shipping.",
+        "isPartOf": { "@id": "https://castleflexx.com/#website" },
+        "about": { "@id": "https://castleflexx.com/#organization" },
+        "inLanguage": "en-US",
+        "datePublished": "2020-01-01",
+        "dateModified": "2025-01-15",
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://castleflexx.com/cdn/shop/files/CastleFlexx_Hero.jpg",
+          "width": 1920,
+          "height": 1080,
+          "caption": "CastleFlexx Stretching Device - The World's Best Stretching Device"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://castleflexx.com" }
+          ]
+        },
+        "significantLink": [
+          "https://castleflexx.com/collections/all",
+          "https://castleflexx.com/products/castle-flexx?variant=43836511092927",
+          "https://castleflexx.com/products/castlefit",
+          "https://castleflexx.com/pages/testimonials"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Featured Products",
+        "description": "CastleFlexx's most popular stretching and recovery products",
+        "url": "https://castleflexx.com",
+        "numberOfItems": 4,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "CastleFlexx Luxury", "url": "https://castleflexx.com/products/castle-flexx?variant=43836511092927" },
+          { "@type": "ListItem", "position": 2, "name": "Hot/Cold Packs", "url": "https://castleflexx.com/products/ice-pack?variant=43429084823743" },
+          { "@type": "ListItem", "position": 3, "name": "CastleFIT Membership", "url": "https://castleflexx.com/products/castlefit" },
+          { "@type": "ListItem", "position": 4, "name": "Private Training Session", "url": "https://castleflexx.com/products/castleflexx-training-session" }
+        ]
+      },
+      {
+        "@type": "Brand",
+        "@id": "https://castleflexx.com/#brand",
+        "name": "CastleFlexx",
+        "logo": { "@id": "https://castleflexx.com/#logo" },
+        "slogan": "The World's Best Stretching Device",
+        "description": "Patented stretching and recovery device with 3 USPTO patents, trusted by 80,000+ customers worldwide."
+      },
+      {
+        "@type": "Product",
+        "@id": "https://castleflexx.com/products/castle-flexx#product-homepage",
+        "name": "CastleFlexx Luxury",
+        "sku": {{ flagship_product.selected_or_first_available_variant.sku | json }},
+        "mpn": {{ flagship_product.selected_or_first_available_variant.sku | json }},
+        "description": "The world's best stretching device with eco-friendly cork handles, premium aluminum construction, and patented foot hammock design. 3 USPTO Patents.",
+        "brand": { "@id": "https://castleflexx.com/#brand" },
+        "image": "https:{{ flagship_product.featured_image | image_url: width: 1200 }}",
+        "url": "{{ shop.url }}{{ flagship_product.url }}",
+        "review": [
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Martha Stewart", "description": "American businesswoman, writer, and television personality" },
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "I love this product. It really helps me stretch after a long day of work.",
+            "datePublished": "2023-01-15"
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Phil Heath", "description": "7x Mr. Olympia Champion" },
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "The CastleFlexx has become an essential part of my stretching routine. It targets areas that are hard to reach on your own.",
+            "datePublished": "2023-03-20"
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Ronald Acuna Jr.", "description": "2023 NL MVP, Atlanta Braves Outfielder" },
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "CastleFlexx helps me stay loose and ready for game day. It's part of my daily routine now.",
+            "datePublished": "2023-06-10"
+          }
+        ],
+        "offers": {
+          "@type": "Offer",
+          "url": "{{ shop.url }}{{ flagship_product.url }}",
+          "priceCurrency": "USD",
+          "price": {{ flagship_product.selected_or_first_available_variant.price | money_without_currency | remove: ',' | json }},
+          "priceValidUntil": "{{ 'now' | date: '%Y' | plus: 1 }}-12-31",
+          "availability": "{% if flagship_product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+          "itemCondition": "https://schema.org/NewCondition",
+          "seller": { "@id": "https://castleflexx.com/#organization" },
+          "shippingDetails": { "@id": "https://castleflexx.com/#shipping" },
+          "hasMerchantReturnPolicy": { "@id": "https://castleflexx.com/#returnpolicy" }
+        }
+      },
+      {
+        "@type": "MerchantReturnPolicy",
+        "@id": "https://castleflexx.com/#returnpolicy",
+        "name": "CastleFlexx Return Policy",
+        "url": "https://castleflexx.com/pages/return-policy",
+        "applicableCountry": ["US","CA"],
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": "30",
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn",
+        "returnPolicySeasonalOverride": {
+          "@type": "MerchantReturnPolicySeasonalOverride",
+          "merchantReturnDays": "60",
+          "startDate": "2024-11-01",
+          "endDate": "2025-01-31"
+        }
+      },
+      {
+        "@type": "OfferShippingDetails",
+        "@id": "https://castleflexx.com/#shipping",
+        "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" },
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": { "@type": "QuantitativeValue", "minValue": "1", "maxValue": "2", "unitCode": "d" },
+          "transitTime":  { "@type": "QuantitativeValue", "minValue": "3", "maxValue": "7", "unitCode": "d" }
+        }
+      }
+
+    {%- elsif template.name == 'product' -%}
+      {%- assign is_flagship = false -%}
+      {%- assign is_icepack = false -%}
+      {%- assign is_castlefit = false -%}
+      {%- if product.handle == 'castle-flexx' or product.handle == 'castleflexx' -%}
+        {%- assign is_flagship = true -%}
+      {%- endif -%}
+      {%- if product.handle == 'ice-pack' or product.handle == 'hot-cold-packs' -%}
+        {%- assign is_icepack = true -%}
+      {%- endif -%}
+      {%- if product.handle == 'castlefit' or product.handle == 'castle-fit' -%}
+        {%- assign is_castlefit = true -%}
+      {%- endif -%}
+      {%- assign is_training = false -%}
+      {%- if product.handle == 'castleflexx-training-session' or product.handle == 'training-session' -%}
+        {%- assign is_training = true -%}
+      {%- endif -%}
+      {%- if is_training -%}
+      {
+        "@type": "WebPage",
+        "@id": "{{ shop.url }}{{ product.url }}#webpage",
+        "url": "{{ canonical }}",
+        "name": {{ seo_title | default: product.title | json }},
+        "description": {{ seo_desc | default: product.description | strip_html | truncatewords: 40 | json }},
+        "isPartOf": { "@id": "{{ shop.url }}/#website" },
+        "inLanguage": "en-US",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" },
+            { "@type": "ListItem", "position": 2, "name": "All Products", "item": "{{ shop.url }}/collections/all" },
+            { "@type": "ListItem", "position": 3, "name": "Training Session", "item": "{{ shop.url }}{{ product.url }}" }
+          ]
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "{{ shop.url }}{{ product.url }}#service",
+        "name": "CastleFlexx Private Training Session",
+        "description": "One-on-one private stretching lesson via Zoom with a certified CastleFlexx instructor. Request Sydnee Lincoln or founder Dan Castle. Personalized instruction tailored to your flexibility goals and needs. Email info@castleflexx.com to schedule after purchase.",
+        "url": "{{ canonical }}",
+        "serviceType": "Private Fitness Training",
+        "provider": { "@id": "{{ shop.url }}/#organization" },
+        "brand": { "@id": "{{ shop.url }}/#brand" },
+        "image": "https:{{ product.featured_image | image_url: width: 1200 }}",
+        "areaServed": { "@type": "Place", "name": "Worldwide (Virtual via Zoom)" },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Training Session Options",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Private Zoom Lesson" },
+              "priceCurrency": {{ cart.currency.iso_code | json }},
+              "price": {{ product.selected_or_first_available_variant.price | money_without_currency | remove: ',' | json }},
+              "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+              "seller": { "@id": "{{ shop.url }}/#organization" }
+            }
+          ]
+        },
+        "termsOfService": "Email info@castleflexx.com to schedule after purchase"
+      },
+      {
+        "@type": "Person",
+        "name": "Sydnee Lincoln",
+        "jobTitle": "Lead CastleFlexx Instructor",
+        "description": "Certified stretching and recovery instructor from Denver Sports Recovery",
+        "worksFor": { "@id": "{{ shop.url }}/#organization" }
+      }
+      {%- else -%}
+      {
+        "@type": ["ProductPage","WebPage"],
+        "@id": "{{ shop.url }}{{ product.url }}#webpage",
+        "url": "{{ canonical }}",
+        "name": {{ seo_title | default: product.title | json }},
+        "description": {{ seo_desc | default: product.description | strip_html | truncatewords: 40 | json }},
+        "isPartOf": { "@id": "{{ shop.url }}/#website" },
+        "inLanguage": "en-US",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" },
+            { "@type": "ListItem", "position": 2, "name": "All Products", "item": "{{ shop.url }}/collections/all" },
+            { "@type": "ListItem", "position": 3, "name": {{ product.title | json }}, "item": "{{ shop.url }}{{ product.url }}" }
+          ]
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "{{ shop.url }}{{ product.url }}#product",
+        "name": {{ product.title | json }},
+        "description": {{ product.description | strip_html | truncatewords: 80 | json }},
+        "url": "{{ canonical }}",
+        "sku": {{ product.selected_or_first_available_variant.sku | default: product.handle | json }},
+        "mpn": {{ product.selected_or_first_available_variant.sku | default: product.handle | json }},
+        "brand": { "@type": "Brand", "@id": "{{ shop.url }}/#brand", "name": "CastleFlexx" },
+        "manufacturer": { "@id": "{{ shop.url }}/#organization" },
+        "category": {% if is_icepack %}"Health & Wellness > Pain Relief > Hot/Cold Therapy"{% elsif is_castlefit %}"Health & Wellness > Fitness > Online Classes"{% else %}"Health & Wellness > Fitness > Stretching Equipment"{% endif %},
+        "image": [
+          {%- for img in product.images limit: 5 -%}
+            {
+              "@type": "ImageObject",
+              "url": "https:{{ img | image_url: width: 1200 }}",
+              "name": {{ product.title | append: ' - Image ' | append: forloop.index | json }},
+              "caption": {{ img.alt | default: product.title | json }}
+            }{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ],
+        {%- if product.type != blank -%}
+        "additionalType": {{ product.type | json }},
+        {%- endif -%}
+        {%- if is_flagship -%}
+        "material": ["Cork","Aluminum","Nylon"],
+        "weight": { "@type": "QuantitativeValue", "value": "3", "unitCode": "LBR" },
+        "color": "Natural Cork / Silver",
+        "award": ["HEALTH Magazine Best Recovery Device 2024"],
+        "additionalProperty": [
+          { "@type": "PropertyValue", "name": "USPTO Patents", "value": "3 Patents" },
+          { "@type": "PropertyValue", "name": "PFAS Testing", "value": "Eurofins Certified 2025" },
+          { "@type": "PropertyValue", "name": "Foot Hammock Design", "value": "Patented Velcro-Free" },
+          { "@type": "PropertyValue", "name": "FlexxBar Weight", "value": "2 lbs Magnetic" },
+          { "@type": "PropertyValue", "name": "Handle Material", "value": "Eco-Friendly Cork" },
+          { "@type": "PropertyValue", "name": "HSA/FSA Eligible", "value": "Yes - via Redo" },
+          { "@type": "PropertyValue", "name": "TSA Approved", "value": "Yes - Travel Friendly" },
+          { "@type": "PropertyValue", "name": "Return Rate", "value": "Less than 1%" }
+        ],
+        "review": [
+          { "@type": "Review", "author": { "@type": "Person", "name": "Martha Stewart", "description": "American businesswoman, writer, and television personality" }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "I love this product. It really helps me stretch after a long day of work.", "datePublished": "2023-01-15" },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Phil Heath", "description": "7x Mr. Olympia Champion" }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "The CastleFlexx has become an essential part of my stretching routine. It targets areas that are hard to reach on your own.", "datePublished": "2023-03-20" },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Ronald Acuna Jr.", "description": "2023 NL MVP, Atlanta Braves Outfielder" }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "CastleFlexx helps me stay loose and ready for game day. It's part of my daily routine now.", "datePublished": "2023-06-10" },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Dr. Rachel Skolnick", "honorificPrefix": "Dr.", "description": "Doctor of Chiropractic (D.C.)" }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "As a chiropractor, I recommend CastleFlexx to my patients for at-home stretching. It's the most effective self-stretching tool I've found.", "datePublished": "2023-02-28" },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Dr. Adam Miller", "honorificPrefix": "Dr.", "description": "D.C., CCSP - Team Chiropractor for the New England Revolution" }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "I use the CastleFlexx with my professional athletes on the New England Revolution. It provides a consistent, deep stretch that's hard to replicate with other tools.", "datePublished": "2023-04-15" },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Harrison Bader", "description": "Professional Baseball Player, New York Mets" }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "CastleFlexx is a game changer for my recovery routine. Easy to travel with and incredibly effective.", "datePublished": "2023-07-05" },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Dominic Calvert-Lewin", "description": "Professional Footballer, Everton FC" }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "I've been using the CastleFlexx to keep my muscles loose between training sessions. It's become an essential part of my kit.", "datePublished": "2023-05-18" },
+          { "@type": "Review", "author": { "@type": "Person", "name": "Taylor Twellman", "description": "Former MLS Star and ESPN Soccer Analyst" }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Wish I had the CastleFlexx during my playing days. An incredible tool for stretching and recovery.", "datePublished": "2023-08-22" }
+        ],
+        {%- assign related_products = product.metafields.shopify.related_products.value -%}
+        {%- if related_products == blank -%}
+          {%- assign related_products = collections.all.products -%}
+        {%- endif -%}
+        "isRelatedTo": [
+          {%- for related in related_products limit: 3 -%}
+            {%- if related.handle != product.handle -%}
+              {
+                "@type": "Product",
+                "name": {{ related.title | json }},
+                "sku": {{ related.selected_or_first_available_variant.sku | default: related.handle | json }},
+                "image": "https:{{ related.featured_image | image_url: width: 800 }}",
+                "url": "{{ shop.url }}{{ related.url }}",
+                "offers": {
+                  "@type": "Offer",
+                  "priceCurrency": {{ cart.currency.iso_code | json }},
+                  "price": {{ related.price | money_without_currency | remove: ',' | json }},
+                  "availability": "{% if related.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
+                }
+              }{%- unless forloop.last -%},{%- endunless -%}
+            {%- endif -%}
+          {%- endfor -%}
+        ],
+        {%- elsif is_icepack -%}
+        "additionalProperty": [
+          { "@type": "PropertyValue", "name": "Material", "value": "Non-Toxic" },
+          { "@type": "PropertyValue", "name": "Heat Method", "value": "Microwave 40 seconds" },
+          { "@type": "PropertyValue", "name": "Cold Method", "value": "Refrigerate (do not freeze)" },
+          { "@type": "PropertyValue", "name": "Use Cases", "value": "Migraines, Inflammation, Tech Neck, Muscle Soreness, Joint Pain" },
+          { "@type": "PropertyValue", "name": "HSA/FSA Eligible", "value": "Yes - via Redo" }
+        ],
+        "review": [
+          { "@type": "Review", "author": { "@type": "Person", "name": "Dr. Rachel Skolnick", "honorificPrefix": "Dr.", "description": "Doctor of Chiropractic (D.C.)" }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "As a chiropractor, I recommend CastleFlexx to my patients for at-home stretching. It's the most effective self-stretching tool I've found.", "datePublished": "2023-02-28" }
+        ],
+        "isRelatedTo": [
+          {
+            "@type": "Product",
+            "name": "CastleFlexx Luxury",
+            "sku": {{ flagship_product.selected_or_first_available_variant.sku | json }},
+            "image": "https:{{ flagship_product.featured_image | image_url: width: 800 }}",
+            "url": "{{ shop.url }}{{ flagship_product.url }}",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": {{ flagship_product.selected_or_first_available_variant.price | money_without_currency | remove: ',' | json }},
+              "availability": "{% if flagship_product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
+            }
+          }
+        ],
+        {%- elsif is_castlefit -%}
+        "additionalProperty": [
+          { "@type": "PropertyValue", "name": "Number of Classes", "value": "100+" },
+          { "@type": "PropertyValue", "name": "Lead Instructor", "value": "Sydnee Lincoln, Denver Sports Recovery" },
+          { "@type": "PropertyValue", "name": "Platforms", "value": "Web, Google Play, Apple App Store" },
+          { "@type": "PropertyValue", "name": "TV Streaming", "value": "Mirror/Stream to TV supported" },
+          { "@type": "PropertyValue", "name": "Annual Guarantee", "value": "60-day money-back guarantee" },
+          { "@type": "PropertyValue", "name": "One-Time Guarantee", "value": "30-day money-back guarantee" }
+        ],
+        {%- endif -%}
+        {%- if is_castlefit -%}
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Annual Subscription",
+            "url": "{{ canonical }}",
+            "priceCurrency": "USD",
+            "price": "99.00",
+            "priceValidUntil": "{{ 'now' | date: '%Y' | plus: 1 }}-12-31",
+            "availability": "https://schema.org/InStock",
+            "description": "Annual subscription with 60-day money-back guarantee and product insurance",
+            "seller": { "@id": "{{ shop.url }}/#organization" }
+          },
+          {
+            "@type": "Offer",
+            "name": "One-Time Purchase",
+            "url": "{{ canonical }}",
+            "priceCurrency": "USD",
+            "price": "149.00",
+            "priceValidUntil": "{{ 'now' | date: '%Y' | plus: 1 }}-12-31",
+            "availability": "https://schema.org/InStock",
+            "description": "One-time purchase with 30-day money-back guarantee",
+            "seller": { "@id": "{{ shop.url }}/#organization" }
+          }
+        ]
+        {%- else -%}
+        "offers": {
+          "@type": "Offer",
+          "url": "{{ canonical }}",
+          "priceCurrency": {{ cart.currency.iso_code | json }},
+          "price": {{ product.selected_or_first_available_variant.price | money_without_currency | remove: ',' | json }},
+          "priceValidUntil": "{{ 'now' | date: '%Y' | plus: 1 }}-12-31",
+          "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+          "itemCondition": "https://schema.org/NewCondition",
+          "seller": { "@id": "{{ shop.url }}/#organization" },
+          "shippingDetails": { "@id": "{{ shop.url }}/#shipping" },
+          "hasMerchantReturnPolicy": { "@id": "{{ shop.url }}/#returnpolicy" },
+          "acceptedPaymentMethod": "https://schema.org/CreditCard"
+        }
+        {%- endif -%}
+      },
+      {%- if is_castlefit -%}
+      {
+        "@type": "SoftwareApplication",
+        "name": "CastleFIT",
+        "operatingSystem": "Android, iOS, Web",
+        "applicationCategory": "HealthApplication",
+        "description": "100+ stretching and recovery classes led by certified instructors. Stream on any device.",
+        "offers": {
+          "@type": "Offer",
+          "price": "99.00",
+          "priceCurrency": "USD"
+        },
+        "author": { "@id": "{{ shop.url }}/#organization" },
+        "downloadUrl": [
+          "https://play.google.com/store/apps/details?id=com.castlefit",
+          "https://apps.apple.com/app/castlefit"
+        ],
+        "screenshot": "https://castleflexx.com/cdn/shop/files/CastleFIT_Screenshot.jpg"
+      },
+      {%- endif -%}
+      {%- if is_flagship -%}
+      {
+        "@type": "HowTo",
+        "name": "How to Use the CastleFlexx Stretching Device",
+        "description": "Step-by-step guide to using your CastleFlexx for maximum stretching benefit",
+        "totalTime": "PT10M",
+        "tool": [
+          { "@type": "HowToTool", "name": "CastleFlexx Device" },
+          { "@type": "HowToTool", "name": "FlexxBar (optional, for added resistance)" }
+        ],
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Place Foot in Hammock", "text": "Sit on the floor and place your foot in the patented velcro-free foot hammock, ensuring a secure and comfortable fit." },
+          { "@type": "HowToStep", "position": 2, "name": "Grip the Cork Handles", "text": "Hold both eco-friendly cork handles firmly with each hand for a comfortable, non-slip grip." },
+          { "@type": "HowToStep", "position": 3, "name": "Extend and Stretch", "text": "Gently extend your leg and pull back on the handles to stretch your calves, hamstrings, and plantar fascia. Hold for 30 seconds." },
+          { "@type": "HowToStep", "position": 4, "name": "Add FlexxBar Resistance", "text": "Optionally attach the 2lb magnetic FlexxBar for added resistance to strengthen while stretching." }
+        ]
+      },
+      {%- endif -%}
+      {
+        "@type": "MerchantReturnPolicy",
+        "@id": "{{ shop.url }}/#returnpolicy",
+        "name": "CastleFlexx Return Policy",
+        "url": "{{ shop.url }}/pages/return-policy",
+        "applicableCountry": ["US","CA"],
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": "30",
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn",
+        "returnPolicySeasonalOverride": {
+          "@type": "MerchantReturnPolicySeasonalOverride",
+          "merchantReturnDays": "60",
+          "startDate": "2025-11-01",
+          "endDate": "2026-01-31"
+        }
+      },
+      {
+        "@type": "OfferShippingDetails",
+        "@id": "{{ shop.url }}/#shipping",
+        "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" },
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": { "@type": "QuantitativeValue", "minValue": "1", "maxValue": "2", "unitCode": "d" },
+          "transitTime":  { "@type": "QuantitativeValue", "minValue": "3", "maxValue": "7", "unitCode": "d" }
+        }
+      }
+      {%- endif -%}
+
+    {%- elsif template.name == 'collection' -%}
+      {
+        "@type": ["CollectionPage","WebPage"],
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "name": {{ seo_title | default: collection.title | json }},
+        "description": {{ seo_desc | default: collection.description | strip_html | truncatewords: 40 | json }},
+        "isPartOf": { "@id": "{{ shop.url }}/#website" },
+        "about": { "@id": "{{ shop.url }}/#organization" },
+        "inLanguage": "en-US",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" },
+            { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": "{{ shop.url }}{{ collection.url }}" }
+          ]
+        }
+      },
+      {%- assign catalog_name = collection.title -%}
+      {%- if collection.handle == 'all' or collection.handle == 'all-products' -%}
+        {%- assign catalog_name = 'CastleFlexx Product Collection' -%}
+      {%- else -%}
+        {%- assign catalog_name = catalog_name | append: ' - CastleFlexx Product Collection' -%}
+      {%- endif -%}
+      {
+        "@type": "OfferCatalog",
+        "name": {{ catalog_name | json }},
+        "description": {{ collection.description | strip_html | default: 'Complete catalog of CastleFlexx stretching devices, accessories, and services.' | json }},
+        "url": "{{ shop.url }}{{ collection.url }}",
+        "numberOfItems": {{ collection.products_count }},
+        "itemListElement": [
+          {%- for p in collection.products limit: 12 -%}
+            {
+              "@type": "Product",
+              "name": {{ p.title | json }},
+              "sku": {{ p.selected_or_first_available_variant.sku | default: p.handle | json }},
+              "url": "{{ shop.url }}{{ p.url }}",
+              "image": "https:{{ p.featured_image | image_url: width: 1200 }}",
+              "description": {{ p.description | strip_html | truncatewords: 30 | json }},
+              "brand": { "@id": "{{ shop.url }}/#brand" },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": {{ cart.currency.iso_code | json }},
+                "price": {{ p.price | money_without_currency | remove: ',' | json }},
+                "availability": "{% if p.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+                "itemCondition": "https://schema.org/NewCondition"
+              }
+            }{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      }
+
+    {%- elsif template.name == 'page' and page.handle == 'about-us' -%}
+      {
+        "@type": ["AboutPage","WebPage"],
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "name": "About CastleFlexx - Our Story | Founded by Dan Castle",
+        "description": "Learn about CastleFlexx, founded by Dan Castle, former Managing Director of Martha Stewart. Discover how chronic pain led to the invention of the world's best stretching device with 3 USPTO patents.",
+        "isPartOf": { "@id": "{{ shop.url }}/#website" },
+        "about": { "@id": "{{ shop.url }}/#organization" },
+        "mainEntity": { "@id": "{{ shop.url }}/#organization" },
+        "inLanguage": "en-US",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" },
+            { "@type": "ListItem", "position": 2, "name": "About Us", "item": "{{ shop.url }}/pages/about-us" }
+          ]
+        },
+        "significantLink": [
+          "{{ shop.url }}/products/castle-flexx?variant=43836511092927",
+          "{{ shop.url }}/pages/testimonials"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "{{ shop.url }}/#founder",
+        "name": "Dan Castle",
+        "jobTitle": "Founder & CEO",
+        "description": "Dan Castle is the founder and CEO of CastleFlexx. A former Managing Director of Martha Stewart, Dan left the corporate world after experiencing chronic pain firsthand. Determined to find a solution, he invented the CastleFlexx stretching device, which now holds 3 USPTO patents and is trusted by over 80,000 customers worldwide.",
+        "worksFor": { "@id": "{{ shop.url }}/#organization" },
+        "alumniOf": {
+          "@type": "Organization",
+          "name": "Martha Stewart Living Omnimedia",
+          "url": "https://www.marthastewart.com",
+          "description": "Dan Castle served as Managing Director"
+        },
+        "knowsAbout": [
+          "Stretching and flexibility",
+          "Product design",
+          "Chronic pain management",
+          "Business leadership"
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "The CastleFlexx Story",
+        "description": "How former Martha Stewart executive Dan Castle invented the world's best stretching device after battling chronic pain.",
+        "author": { "@id": "{{ shop.url }}/#organization" },
+        "publisher": { "@id": "{{ shop.url }}/#organization" },
+        "mainEntityOfPage": "{{ shop.url }}/pages/about-us",
+        "about": [
+          { "@id": "{{ shop.url }}/#founder" },
+          { "@id": "{{ shop.url }}/#organization" }
+        ]
+      }
+
+    {%- elsif template.name == 'page' and is_contact_page -%}
+      {
+        "@type": ["ContactPage","WebPage"],
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "name": "Contact CastleFlexx - Customer Support | info@castleflexx.com",
+        "description": "Contact the CastleFlexx team at info@castleflexx.com. We respond within 24-48 hours. Questions about orders, products, stretching guidance, and more.",
+        "isPartOf": { "@id": "{{ shop.url }}/#website" },
+        "about": { "@id": "{{ shop.url }}/#organization" },
+        "inLanguage": "en-US",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" },
+            { "@type": "ListItem", "position": 2, "name": "Contact", "item": "{{ shop.url }}/pages/contact" }
+          ]
+        },
+        "mainEntity": {
+          "@type": "Organization",
+          "@id": "{{ shop.url }}/#organization",
+          "name": "CastleFlexx",
+          "url": "{{ shop.url }}",
+          "email": "info@castleflexx.com",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "email": "info@castleflexx.com",
+            "availableLanguage": "English",
+            "hoursAvailable": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+              "opens": "09:00",
+              "closes": "17:00"
+            },
+            "description": "Response time: 24-48 hours"
+          }
+        }
+      }
+
+    {%- elsif template.name == 'page' and is_faq_page -%}
+      {
+        "@type": ["FAQPage","WebPage"],
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "name": "Frequently Asked Questions - CastleFlexx",
+        "description": "Find answers to common questions about CastleFlexx: stretching device features, return policy, HSA/FSA eligibility, TSA approval, professional athletes who use it, patents, and more.",
+        "isPartOf": { "@id": "{{ shop.url }}/#website" },
+        "about": { "@id": "{{ shop.url }}/#organization" },
+        "inLanguage": "en-US",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" },
+            { "@type": "ListItem", "position": 2, "name": "FAQ", "item": "{{ shop.url }}/pages/faq" }
+          ]
+        },
+        "mainEntity": [
+          { "@type": "Question", "name": "How is CastleFlexx different from regular stretch straps?",
+            "acceptedAnswer": { "@type": "Answer", "text": "CastleFlexx features a patented velcro-free foot hammock design, eco-friendly cork handles, and premium aluminum construction. Unlike basic stretch straps, it provides a secure, comfortable, and consistent stretch targeting calves, hamstrings, and plantar fascia. It holds 3 USPTO patents for its unique design." } },
+          { "@type": "Question", "name": "Can people over 65 use CastleFlexx?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Absolutely! CastleFlexx is designed for all ages and fitness levels. Many of our 80,000+ customers are seniors who use it daily for improved mobility, flexibility, and pain relief. The ergonomic cork handles provide a comfortable, non-slip grip." } },
+          { "@type": "Question", "name": "How is CastleFlexx better than using a towel to stretch?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A towel provides inconsistent, uneven stretching with no proper grip. CastleFlexx's patented foot hammock secures your foot at the optimal angle, while the cork handles ensure a comfortable, ergonomic grip. This provides a deeper, more effective, and safer stretch every time." } },
+          { "@type": "Question", "name": "What is the return policy?",
+            "acceptedAnswer": { "@type": "Answer", "text": "CastleFlexx offers a 30-day money-back guarantee with free returns. We're so confident you'll love it — our return rate is less than 1%. During the holiday season (November through January), we extend our return window to 60 days." } },
+          { "@type": "Question", "name": "Why should I avoid stretch devices with velcro?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Velcro-based stretch devices can cause skin irritation, collect debris, wear out quickly, and provide an inconsistent stretch. CastleFlexx's patented velcro-free foot hammock is more comfortable, durable, hygienic, and provides a superior stretch." } },
+          { "@type": "Question", "name": "What professional athletes use CastleFlexx?",
+            "acceptedAnswer": { "@type": "Answer", "text": "CastleFlexx is trusted by top professional athletes including Phil Heath (7x Mr. Olympia), Ronald Acuna Jr. (2023 NL MVP, Atlanta Braves), Harrison Bader (New York Mets), Dominic Calvert-Lewin (Everton FC), Taylor Twellman (former MLS star), and many more. It's also endorsed by Martha Stewart." } },
+          { "@type": "Question", "name": "Is CastleFlexx HSA/FSA eligible?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes! CastleFlexx is HSA/FSA eligible through our partnership with Redo. You can use your pre-tax health savings to purchase your CastleFlexx device at checkout." } },
+          { "@type": "Question", "name": "Is CastleFlexx TSA approved for travel?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, CastleFlexx is TSA approved and travel-friendly. It's compact and lightweight, making it perfect for stretching on the go. Many of our professional athlete customers travel with it regularly." } },
+          { "@type": "Question", "name": "How do I learn to use CastleFlexx?",
+            "acceptedAnswer": { "@type": "Answer", "text": "CastleFlexx offers multiple learning options: the CastleFIT app with 100+ guided classes, private one-on-one Zoom training sessions ($160), and instructional videos on our YouTube channel. The device is also intuitive to use right out of the box." } },
+          { "@type": "Question", "name": "Does CastleFlexx have patents?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, CastleFlexx holds 3 USPTO (United States Patent and Trademark Office) patents for its unique stretching device design, including the velcro-free foot hammock and overall construction." } }
+        ]
+      }
+
+    {%- elsif template.name == 'page' and page.handle == 'return-policy' -%}
+      {
+        "@type": "WebPage",
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "name": "Return Policy - CastleFlexx | 30-Day Money Back Guarantee",
+        "description": "CastleFlexx offers a 30-day money-back guarantee with free returns. Less than 1% return rate. Extended 60-day returns during holiday season.",
+        "isPartOf": { "@id": "{{ shop.url }}/#website" },
+        "about": { "@id": "{{ shop.url }}/#organization" },
+        "inLanguage": "en-US",
+        "lastReviewed": "{{ 'now' | date: '%Y' }}-01-01",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" },
+            { "@type": "ListItem", "position": 2, "name": "Return Policy", "item": "{{ shop.url }}/pages/return-policy" }
+          ]
+        },
+        "mainEntity": {
+          "@type": "MerchantReturnPolicy",
+          "@id": "{{ shop.url }}/#returnpolicy",
+          "name": "CastleFlexx Return Policy",
+          "url": "{{ shop.url }}/pages/return-policy",
+          "applicableCountry": ["US","CA"],
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": "30",
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn",
+          "returnPolicySeasonalOverride": {
+            "@type": "MerchantReturnPolicySeasonalOverride",
+            "merchantReturnDays": "60",
+            "startDate": "2025-11-01",
+            "endDate": "2026-01-31"
+          }
+        }
+      }
+
+    {%- elsif template.name == 'page' and page.handle == 'terms-conditions' -%}
+      {
+        "@type": "WebPage",
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "name": "Terms & Conditions - CastleFlexx",
+        "description": "Read the CastleFlexx terms and conditions governing the use of our website, products, and services.",
+        "isPartOf": { "@id": "{{ shop.url }}/#website" },
+        "about": { "@id": "{{ shop.url }}/#organization" },
+        "inLanguage": "en-US",
+        "lastReviewed": "{{ 'now' | date: '%Y' }}-01-01",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" },
+            { "@type": "ListItem", "position": 2, "name": "Terms & Conditions", "item": "{{ shop.url }}/pages/terms-conditions" }
+          ]
+        }
+      }
+
+    {%- elsif template.name == 'page' and page.handle == 'testimonials' -%}
+      {
+        "@type": "WebPage",
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "name": {{ seo_title | default: page.title | json }},
+        "description": {{ seo_desc | default: 'Customer testimonials and professional reviews of the CastleFlexx stretching device from celebrities, doctors, and athletes.' | json }},
+        "isPartOf": { "@id": "{{ shop.url }}/#website" },
+        "inLanguage": "en-US",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" },
+            { "@type": "ListItem", "position": 2, "name": "Testimonials", "item": "{{ shop.url }}/pages/testimonials" }
+          ]
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "{{ shop.url }}/#flagship-product",
+        "name": "CastleFlexx",
+        "image": "https:{{ flagship_product.featured_image | image_url: width: 1200 }}",
+        "description": "Patented stretching and recovery device trusted by professional athletes, physicians, and 80,000+ customers.",
+        "brand": { "@id": "{{ shop.url }}/#organization" }
+      }
+
+    {%- elsif template contains 'article' -%}
+      {
+        "@type": ["Article","WebPage"],
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "headline": {{ article.title | json }},
+        "name": {{ seo_title | default: article.title | json }},
+        "description": {{ seo_desc | default: article.excerpt_or_content | strip_html | truncatewords: 40 | json }},
+        "isPartOf": { "@id": "{{ shop.url }}/#website" },
+        "inLanguage": "en-US",
+        "datePublished": "{{ article.published_at | date: '%Y-%m-%d' }}",
+        "dateModified": "{{ article.updated_at | date: '%Y-%m-%d' }}",
+        "author": {
+          "@type": "Person",
+          "name": {{ article.author | default: 'CastleFlexx' | json }}
+        },
+        "publisher": { "@id": "{{ shop.url }}/#organization" },
+        {%- if article.image -%}
+        "image": "https:{{ article.image | image_url: width: 1200 }}",
+        {%- endif -%}
+        "mainEntityOfPage": "{{ canonical }}",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" },
+            { "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": "{{ shop.url }}{{ blog.url }}" },
+            { "@type": "ListItem", "position": 3, "name": {{ article.title | json }}, "item": "{{ canonical }}" }
+          ]
+        }
+      }
+
+    {%- elsif template contains 'blog' -%}
+      {
+        "@type": ["Blog","WebPage"],
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "name": {{ seo_title | default: blog.title | json }},
+        "description": {{ seo_desc | default: 'Stretching, mobility and recovery articles from CastleFlexx.' | json }},
+        "isPartOf": { "@id": "{{ shop.url }}/#website" },
+        "publisher": { "@id": "{{ shop.url }}/#organization" },
+        "inLanguage": "en-US",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}" },
+            { "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": "{{ shop.url }}{{ blog.url }}" }
+          ]
+        }
+      }
+
+    {%- else -%}
+      {
+        "@type": "WebPage",
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "name": {{ seo_title | default: shop.name | json }},
+        "description": {{ seo_desc | default: shop.description | json }},
+        "isPartOf": { "@id": "{{ shop.url }}/#website" },
+        "inLanguage": "en-US"
+      }
+    {%- endif -%}
+  ]
+}
+</script>

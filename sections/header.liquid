@@ -867,6 +867,8 @@
   <div id="x-cart-drawer-container" class="z-[70]{% if settings.cart_type == 'popup' %} fixed md:sticky{% if section.settings.sticky_header_type == 'on-scroll-up' %} scroll-sticky-popup-cart{% endif %}{% else %} fixed{% endif %}" @init-run.window="$store.xHeaderMenu.renderAjax($el, 'cart-drawer', '#ajax-loading-cart');"></div>
 {%- endunless -%}
 <script src="{{ 'search-prompts.js' | asset_url }}" defer></script>                   
+{%- comment -%} Organization and WebSite JSON-LD come from snippets/seo-schema.liquid. {%- endcomment -%}
+{%- comment -%}
 <script type="application/ld+json">
   {
     "@context": "http://schema.org",
@@ -905,6 +907,7 @@
     }
   </script>
 {%- endif -%}
+{%- endcomment -%}
 <script src="{{ 'store-selector.js' | asset_url }}" defer="defer"></script>
 {% schema %}
 {
