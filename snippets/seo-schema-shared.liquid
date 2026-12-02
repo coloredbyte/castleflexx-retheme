@@ -87,17 +87,24 @@
     {
       "@type": "SiteNavigationElement",
       "name": "Shop",
-      "url": "{{ shop.url }}/collections/all",
+      "url": "{{ shop.url }}/collections/shop-all",
       "hasPart": [
-        { "@type": "SiteNavigationElement", "name": "CastleFlexx Luxury", "url": "{{ shop.url }}/products/castle-flexx" },
-        { "@type": "SiteNavigationElement", "name": "Hot/Cold Packs", "url": "{{ shop.url }}/products/ice-pack" },
-        { "@type": "SiteNavigationElement", "name": "CastleFIT Membership", "url": "{{ shop.url }}/products/castlefit" },
-        { "@type": "SiteNavigationElement", "name": "Private Zoom Lessons", "url": "{{ shop.url }}/products/castleflexx-training-session" }
+        {%- for link in linklists['cb-shop-menu'].links -%}
+          { "@type": "SiteNavigationElement", "name": {{ link.title | json }}, "url": "{{ shop.url }}{{ link.url }}" }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "name": "CastleFit",
+      "url": "{{ shop.url }}/products/castlefit",
+      "hasPart": [
+        {%- for link in linklists['cb-castlefit-menu'].links -%}
+          { "@type": "SiteNavigationElement", "name": {{ link.title | json }}, "url": "{{ shop.url }}{{ link.url }}" }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
       ]
     },
     { "@type": "SiteNavigationElement", "name": "About Us", "url": "{{ shop.url }}/pages/about-us" },
-    { "@type": "SiteNavigationElement", "name": "Testimonials", "url": "{{ shop.url }}/pages/testimonials" },
-    { "@type": "SiteNavigationElement", "name": "FAQ", "url": "{{ shop.url }}/pages/faq" },
-    { "@type": "SiteNavigationElement", "name": "Contact", "url": "{{ shop.url }}/pages/contact" }
+    { "@type": "SiteNavigationElement", "name": "Find Your Device", "url": "{{ shop.url }}/pages/find-your-device" }
   ]
 }
