@@ -349,5 +349,8 @@
         });
       </script>
     </div>
+    {%- if template.name == 'product' -%}
+      <script src="{{ 'appikon-notify.js' | asset_url }}" defer></script>
+    {%- endif -%}
   </body>
 </html>
