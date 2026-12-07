@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "heading": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Track your order",
+            "highlight_type": "underline",
+            "heading_size": 130,
+            "heading_tag": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading"
+      ],
+      "settings": {
+        "content_alignment": "center",
+        "show_section_divider": false,
+        "make_full_page_width": false,
+        "padding_top": 60,
+        "padding_bottom": 0,
+        "content_alignment_mobile": "center",
+        "show_section_divider_mobile": false,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 0,
+        "section_scheme": "store"
+      }
+    },
+    "main": {
+      "type": "apps",
+      "blocks": {
+        "wonderment": {
+          "type": "shopify://apps/track-by-loop/blocks/wonderBlock/89d63369-6ee7-4097-ac41-8229c6f90001",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "wonderment"
+      ],
+      "custom_css": [
+        ".tp-form-header.tp-search-header {display: none !important;}",
+        ".tp-search-input {border: 1px solid #dedede !important; padding: 10px 12px !important;}",
+        ".tp-search-button {background: #000 !important; color: #fff !important; min-height: 44px; margin-top: 12px; border-radius: 999px;}"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "heading",
+    "main"
+  ]
+}
