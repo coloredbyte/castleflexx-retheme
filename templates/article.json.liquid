@@ -1,0 +1,19 @@
+{% layout none %}
+
+{% assign video = article.metafields.custom.castlefit_video.value.media.value %}
+{% assign duration_in_seconds = video.duration | divided_by: 1000 %}
+{% assign minutes = duration_in_seconds | divided_by: 60 | floor %}
+{% assign seconds = duration_in_seconds | modulo: 60 | floor %}
+
+{
+  "content": "{{ article.content | strip_html | truncatewords: 30 }}",
+  "equipment_needed": "{{ article.metafields.custom.castlefit_video.value.equipment_needed.value }}",
+  "handle": "{{ article.handle }}",
+  "url": "{{ article.url }}",
+  "id": "{{ article.id }}",
+  "image": "{{ article.image | image_url }}",
+  "duration": "{{ minutes }}:{% if seconds < 10 %}0{% endif %}{{ seconds }} {{ text }}",
+  "title": "{{ article.title }}",
+  "videoId": "video-{{ article.id }}",
+  "videoURL": "{{ article.metafields.custom.castlefit_video.value.media | file_url }}"
+}
