@@ -208,7 +208,6 @@
         {%- elsif use_inline_background -%}
           style="background: {{ swatch_value }}; background-repeat: no-repeat; background-size: cover;"
         {%- endif -%}
-        tabindex="0"
       >
         <span class="h-full w-full color-watches-disable"></span>
         <div x-cloak x-show="loadingEls === '{{ input_id }}'" class="w-full h-full flex items-center justify-center rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[rgba(var(--colors-background))]">

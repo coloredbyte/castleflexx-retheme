@@ -1768,12 +1768,17 @@ requestAnimationFrame(() => {
       listeners: {},
       windowWidth: window.xViewport.innerWidth,
       trapFocus(container, elementFocus) {
-        if ( this.windowWidth < 1025 ) return;
+        // Live width: the cached windowWidth was read before the ResizeObserver
+        // set it, so it stayed 0 and trapping never ran.
+        if ( window.xViewport.innerWidth < 1025 ) return;
 
         let c = document.getElementById(container);
         let e = document.getElementById(elementFocus);
         this.listeners = this.listeners || {};
-        const elements = Array.from(c.querySelectorAll(this.focusableElements));
+        // Visible elements only, so first/last are the real ends of the dialog
+        // and Tab wraps (hidden upsell/template buttons broke the wrap).
+        const elements = Array.from(c.querySelectorAll(this.focusableElements))
+          .filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
         var first = elements[0];
         var last = elements[elements.length - 1];
         
