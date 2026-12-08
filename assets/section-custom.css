@@ -93,3 +93,10 @@
   border: 1px solid #191919;
   border-radius: 8px;
 }
+
+/* Colour swatches: the hidden radio takes keyboard focus (Tab in, arrows
+   to change), so show its focus ring on the visible swatch label. */
+.input-radio:focus-visible + label.color-watches {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
