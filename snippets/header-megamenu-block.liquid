@@ -54,6 +54,7 @@
 {%- endstyle -%}
 <nav {% if enable_hamburger %}:class="$store.xHeaderMenu.openHamburgerMenu ? 'opacity-100' : 'opacity-0'"{% endif %}
   x-on:click.away="$store.xHeaderMenu.closeMenu()"
+  @keydown.escape="if ($store.xHeaderMenu.show) { $event.target.closest('ul.list-menu > li')?.querySelector('a, button')?.focus(); $store.xHeaderMenu.closeMenu(); }"
   class="x-container-header-nav [grid-area:navigation] w-full order-3 hidden header__inline-menu lg:flex items-center
     {%- unless enable_hamburger %} pb-header{% else %} pb-6 transition-all ease-in duration-100 delay-200{% endunless -%}
     {%- if logo_above %} lg:[grid-area:navigation] mt-4{% else %}{% unless logo_center %} lg:[grid-area:auto]{% endunless %}{% endif -%}

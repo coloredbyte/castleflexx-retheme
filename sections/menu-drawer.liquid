@@ -146,6 +146,7 @@
   <div
     id="menu-drawer"
     :class="{ 'menu-opening': $store.xMenuDrawer.show }" 
+    :inert="!$store.xMenuDrawer.show"
     class="{% render 'scheme-class', scheme: section.settings.section_scheme %} scheme-header-roles menu-drawer fixed z-[70] top-0 bottom-0 w-full max-w-[480px] motion-reduce overflow-hidden{% if is_rtl %} rtl{% else %} ltr{% endif %}{% if section.settings.drawer_position == 'right' %} right-0 translate-x-full{% else %} left-0 -translate-x-full{% endif %}"
   >
     <div class="x-container-draw-menu background-header gradient menu-drawer duration-300 ease-in-out overflow-hidden h-full flex flex-col">
