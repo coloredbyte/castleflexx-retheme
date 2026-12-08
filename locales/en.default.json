@@ -219,7 +219,7 @@
       "description_default": "This area is used to describe your product’s details. Tell customers about the look, feel, and style of your product. Add details on color, materials used, sizing, and where it was made.",
       "name_vendor": "Vendor name",
       "quick_view_label": "Quick view",
-      "button_quickview": "Button quickview",
+      "button_quickview": "Quick view",
       "done": "Done",
       "add_to_cart": "Add to cart",
       "added_n_to_cart": "Added {{ quantity }} products to cart",
