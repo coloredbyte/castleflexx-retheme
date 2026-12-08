@@ -1931,7 +1931,7 @@
                               {%- if block.settings.select_page.title != blank and block.settings.select_image == blank -%}
                                 <h3 class="p-break-words flex-1 line-clamp-2 heading-text-base-h3">{{ block.settings.select_page.title | escape }}</h3>
                               {%- endif -%}
-                              <button id="CloseSizeChart" @click="sizeChartRemoveFocus();" class="cursor-pointer icon-close-container w-fit rounded-full group-close-btn">
+                              <button id="CloseSizeChart" @click="sizeChartRemoveFocus();" aria-label="{{ 'accessibility.close' | t }}" class="cursor-pointer icon-close-container w-fit rounded-full group-close-btn">
                                 {%- render 'icon-alls', icon: 'icon-close', animation_class: 'icon-close-animation' -%}
                               </button>
                             </div>
