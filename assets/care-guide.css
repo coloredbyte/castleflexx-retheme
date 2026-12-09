@@ -1,0 +1,122 @@
+/* Care guide section (sections/care-guide.liquid).
+   Colors and sizes come from section settings as --care-* variables. */
+
+.cf-care {
+  --care-radius: 20px;
+  --care-gap: 24px;
+  --care-image-max: 460px;
+
+  background: rgb(var(--care-ground));
+  color: rgb(var(--care-ink));
+}
+
+.cf-care-head {
+  margin-bottom: 40px;
+}
+
+/* Eyebrow with a short accent rule after it. */
+.cf-care-kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 12px;
+  font-size: var(--care-text);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.cf-care-kicker::after {
+  content: "";
+  width: 88px;
+  height: 3px;
+  background: rgb(var(--care-accent));
+}
+
+.cf-care-title {
+  margin: 0;
+  font-size: var(--care-heading);
+  font-weight: 800;
+  line-height: 1.05;
+  color: inherit;
+}
+
+.cf-care-body {
+  display: grid;
+  gap: var(--care-gap);
+}
+
+.cf-care-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--care-radius);
+}
+
+.cf-care-list {
+  display: grid;
+  gap: var(--care-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cf-care-card {
+  margin: 0;
+  padding: 28px 32px;
+  background: rgb(var(--care-card));
+  border-radius: var(--care-radius);
+}
+
+/* Gold rule under each card title, like the approved art. */
+.cf-care-card-title {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgb(var(--care-accent));
+  font-size: calc(var(--care-text) * 1.15);
+  font-weight: 800;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.cf-care-card-text {
+  font-size: var(--care-text);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.cf-care-card-text p {
+  margin: 0 0 12px;
+}
+
+.cf-care-card-text p:last-child {
+  margin-bottom: 0;
+}
+
+.cf-care-card-note {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 2px solid rgb(var(--care-accent));
+  font-size: var(--care-text);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+@media (min-width: 990px) {
+  .cf-care-with-image .cf-care-body {
+    grid-template-columns: minmax(0, var(--care-image-max)) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  /* No image: the cards share the row. */
+  .cf-care-cards-only .cf-care-list {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+  }
+}
+
+@media (max-width: 989px) {
+  .cf-care-card {
+    padding: 24px;
+  }
+}
