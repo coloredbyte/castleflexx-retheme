@@ -103,7 +103,7 @@
     {%- if block.settings.menu.links or image_count > 0 -%}
       <template x-if="!$store.xInit.runDispatch">
         <div 
-          :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ index }}, 'active': $store.xHeaderMenu.initIndex.has({{ index }}) }" 
+          :inert="$store.xHeaderMenu.show !== {{ index }}" :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ index }}, 'active': $store.xHeaderMenu.initIndex.has({{ index }}) }" 
           id="menu-{{ index }}" 
           class="{% render 'scheme-class', scheme: block.settings.block_scheme, is_block: true %}{% unless block.settings.block_scheme == 'section' or block.settings.block_scheme == blank %} scheme-header-roles{% endunless %} toggle-menu top-full background-header is-focus:text-[rgba(var(--colors-text))] text-[rgba(var(--colors-text))] absolute w-full background-header left-0 z-50 shadow-md ltr
           {%- if quick_access_count == 0 or total_block == 0 %} mega-menu-{{ block.settings.tab_style }}{% endif -%}
@@ -1100,7 +1100,7 @@
     </template>
   {%- when 'banner_menu' -%}
     <template x-if="!$store.xInit.runDispatch">
-      <div :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ index }}, 'active': $store.xHeaderMenu.initIndex.has({{ index }}) }" id="menu-{{ index }}" class="{% render 'scheme-class', scheme: block.settings.block_scheme, is_block: true %}{% unless block.settings.block_scheme == 'section' or block.settings.block_scheme == blank %} scheme-header-roles{% endunless %} toggle-menu top-full banner-menu-container max-h-[calc(90vh-var(--height-header))] is-focus:text-[rgba(var(--colors-text))] absolute w-full background-header left-0 z-50 shadow-md overflow-x-hidden scrollbar-body overflow-y-auto">     
+      <div :inert="$store.xHeaderMenu.show !== {{ index }}" :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ index }}, 'active': $store.xHeaderMenu.initIndex.has({{ index }}) }" id="menu-{{ index }}" class="{% render 'scheme-class', scheme: block.settings.block_scheme, is_block: true %}{% unless block.settings.block_scheme == 'section' or block.settings.block_scheme == blank %} scheme-header-roles{% endunless %} toggle-menu top-full banner-menu-container max-h-[calc(90vh-var(--height-header))] is-focus:text-[rgba(var(--colors-text))] absolute w-full background-header left-0 z-50 shadow-md overflow-x-hidden scrollbar-body overflow-y-auto">     
         <div class="toggle-menu-child grid gap-grid-{{ block.id }} grid-cols-{{ block.settings.banner_columns }}{% unless block.settings.full_width %} mr-auto ml-auto x-pgw page-width pb-5{% endunless %} pt-8 pb-8"> 
           {%- if block.settings.image_1 != blank -%}
             <div class="mega-menu-card group section--{{ section.id }} w-full flex relative overflow-hidden {% if block.settings.enable_content_overlay %}h-[{{ block.settings.desktop_height }}]{% else %}flex-col{% endif %}">
@@ -1345,7 +1345,7 @@
     %}
     <template x-if="!$store.xInit.runDispatch">
       <div 
-        :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ index }}, 'active': $store.xHeaderMenu.initIndex.has({{ index }}) }" 
+        :inert="$store.xHeaderMenu.show !== {{ index }}" :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ index }}, 'active': $store.xHeaderMenu.initIndex.has({{ index }}) }" 
         id="menu-{{ index }}" 
         class="{% render 'scheme-class', scheme: block.settings.block_scheme, is_block: true %}{% unless block.settings.block_scheme == 'section' or block.settings.block_scheme == blank %} scheme-header-roles{% endunless %} toggle-menu top-full background-header text-[rgba(var(--colors-text))] mega-menu-{{ block.settings.tab_style }} is-focus:text-[rgba(var(--colors-text))] absolute w-full background-header left-0 rtl:left-auto rtl:right-0 z-50 shadow-md"
       >
@@ -2034,7 +2034,7 @@
     <template x-if="!$store.xInit.runDispatch"> 
       <div 
         id="menu-{{ index }}" 
-        :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ index }}, 'active': $store.xHeaderMenu.initIndex.has({{ index }}) }" 
+        :inert="$store.xHeaderMenu.show !== {{ index }}" :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ index }}, 'active': $store.xHeaderMenu.initIndex.has({{ index }}) }" 
         class="{% render 'scheme-class', scheme: block.settings.block_scheme, is_block: true %}{% unless block.settings.block_scheme == 'section' or block.settings.block_scheme == blank %} scheme-header-roles{% endunless %} toggle-menu top-full text-[rgba(var(--colors-text))] mega-menu-horizontal{% if image_count > 0 %} main-nav-child-{{ promotion_position }}{% endif %} is-focus:text-[rgba(var(--colors-text))] absolute w-full background-header left-0 z-50 shadow-md ltr"
       >
         <div class="toggle-menu-child x-pgw page-width mr-auto ml-auto{% if image_count > 0 %} flex promotion-{{ block.settings.promotion_layout }} image-count-{{ total_block }}{% else %} mega-menu-container{% endif %}{% if quick_access_count > 0 %} flex gap-5 xl:gap-8{% endif %}">
@@ -2452,7 +2452,7 @@
     </template>
   {%- when 'blog_menu' -%}
     <template x-if="!$store.xInit.runDispatch">
-      <div :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ index }}, 'active': $store.xHeaderMenu.initIndex.has({{ index }}) }" id="menu-{{ index }}" class="{% render 'scheme-class', scheme: block.settings.block_scheme, is_block: true %}{% unless block.settings.block_scheme == 'section' or block.settings.block_scheme == blank %} scheme-header-roles{% endunless %} toggle-menu top-full is-focus:text-[rgba(var(--colors-text))] absolute w-full background-header text-[rgba(var(--colors-text))] left-0 z-50 shadow-md overflow-hidden">
+      <div :inert="$store.xHeaderMenu.show !== {{ index }}" :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ index }}, 'active': $store.xHeaderMenu.initIndex.has({{ index }}) }" id="menu-{{ index }}" class="{% render 'scheme-class', scheme: block.settings.block_scheme, is_block: true %}{% unless block.settings.block_scheme == 'section' or block.settings.block_scheme == blank %} scheme-header-roles{% endunless %} toggle-menu top-full is-focus:text-[rgba(var(--colors-text))] absolute w-full background-header text-[rgba(var(--colors-text))] left-0 z-50 shadow-md overflow-hidden">
         <div class="toggle-menu-child x-pgw page-width mr-auto ml-auto ltr{% if blog and blog.articles_count > 0 or is_link %} flex gap-x-3{% endif -%}
           {%- if is_rtl %}{% if block.settings.position == 'left' %} blog-position-right{% else %} blog-position-left{% endif %}{% else %} blog-position-{{ block.settings.position }}{% endif %}"
         >
@@ -2585,7 +2585,7 @@
     </template>
   {%- when 'contact_menu' -%}
     <template x-if="!$store.xInit.runDispatch">
-      <div :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ index }}, 'active': $store.xHeaderMenu.initIndex.has({{ index }}) }" id="menu-{{ index }}" class="{% render 'scheme-class', scheme: block.settings.block_scheme, is_block: true %}{% unless block.settings.block_scheme == 'section' or block.settings.block_scheme == blank %} scheme-header-roles{% endunless %} toggle-menu top-full is-focus:text-[rgba(var(--colors-text))] text-[rgba(var(--colors-text))] absolute w-full background-header left-0 z-50 shadow-md overflow-hidden">
+      <div :inert="$store.xHeaderMenu.show !== {{ index }}" :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ index }}, 'active': $store.xHeaderMenu.initIndex.has({{ index }}) }" id="menu-{{ index }}" class="{% render 'scheme-class', scheme: block.settings.block_scheme, is_block: true %}{% unless block.settings.block_scheme == 'section' or block.settings.block_scheme == blank %} scheme-header-roles{% endunless %} toggle-menu top-full is-focus:text-[rgba(var(--colors-text))] text-[rgba(var(--colors-text))] absolute w-full background-header left-0 z-50 shadow-md overflow-hidden">
         <div class="toggle-menu-child flex mr-auto ml-auto x-pgw page-width gap-x-7 pt-8 pb-11">
           <div class="overflow-hidden {{ class_map }}{% if settings.edges_type == 'rounded_corners' %} rounded-[10px]{% endif %}">
             {%- if block.settings.image != blank -%}

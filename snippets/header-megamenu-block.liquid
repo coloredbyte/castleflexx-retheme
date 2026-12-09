@@ -234,7 +234,7 @@
             </div>
             {%- if is_link -%}
               <template x-if="!$store.xInit.runDispatch">
-                <div :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ forloop.index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ forloop.index }}, 'active': $store.xHeaderMenu.initIndex.has({{ forloop.index }}) }" class="toggle-menu text-[rgba(var(--colors-text))] absolute z-50 background-header top-full w-48 xl:w-[222px] shadow-md is-focus:text-[rgba(var(--colors-text))] duration-300">
+                <div :inert="$store.xHeaderMenu.show !== {{ forloop.index }}" :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ forloop.index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ forloop.index }}, 'active': $store.xHeaderMenu.initIndex.has({{ forloop.index }}) }" class="toggle-menu text-[rgba(var(--colors-text))] absolute z-50 background-header top-full w-48 xl:w-[222px] shadow-md is-focus:text-[rgba(var(--colors-text))] duration-300">
                   <ul class="tree-menu-nav tree-menu-scroll scrollbar-body pt-5 pb-5 max-h-[calc(80vh-var(--height-header))]" x-init="$store.xHeaderMenu.initTreeScroll($el)">
                     {% assign level = 0 %}
                     {%- for link in link.links -%}
@@ -589,7 +589,7 @@
                 {%- endif -%} 
               </div>
               {%- if is_link -%}
-                <div :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ forloop.index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ forloop.index }}, 'active': $store.xHeaderMenu.initIndex.has({{ forloop.index }}) }" class="{% render 'scheme-class', scheme: block.settings.block_scheme, is_block: true %}{% unless block.settings.block_scheme == 'section' or block.settings.block_scheme == blank %} scheme-header-roles{% endunless %} toggle-menu text-[rgba(var(--colors-text))] absolute z-50 background-header top-full w-48 xl:w-[222px] shadow-md is-focus:text-[rgba(var(--colors-text))]" >
+                <div :inert="$store.xHeaderMenu.show !== {{ forloop.index }}" :class="{ 'toggle-menu-hidden': $store.xHeaderMenu.show !== {{ forloop.index }}, 'toggle-menu-show': $store.xHeaderMenu.show === {{ forloop.index }}, 'active': $store.xHeaderMenu.initIndex.has({{ forloop.index }}) }" class="{% render 'scheme-class', scheme: block.settings.block_scheme, is_block: true %}{% unless block.settings.block_scheme == 'section' or block.settings.block_scheme == blank %} scheme-header-roles{% endunless %} toggle-menu text-[rgba(var(--colors-text))] absolute z-50 background-header top-full w-48 xl:w-[222px] shadow-md is-focus:text-[rgba(var(--colors-text))]" >
                   <div class="tree-menu-nav" id="menu-{{ forloop.index }}">
                     {%- render 'header-block-item', type_menu: block.type, block: block, class_image_ratio: class_image_ratio, select_motion: select_motion -%}                    
                     {% assign level_menu = 0 %} 
