@@ -264,9 +264,6 @@
           direction: ltr;
         }
       .oke-w-recommendsModule{display:flex;align-items:center}
-      /* Star filter rows and the sort select were 20px and 22px tall; WCAG 2.2 wants 24px. */
-      .oke-w-breakdownModule-distribution-highlight.oke-is-clickable,
-      .oke-sortSelect-sort{min-height:24px}
     /* end Okendo */
   {% endif %}
   {%- if settings.product_reviews_app == 'trustoo' -%}
@@ -412,4 +409,8 @@
       width: 100%;
     }
   {%- endif -%}
+  /* Okendo app block: star filter rows and the sort select were 20px and 22px tall;
+     WCAG 2.2 wants 24px. Okendo has no setting for it. */
+  .oke-w-breakdownModule-distribution-highlight.oke-is-clickable,
+  .oke-sortSelect-sort{min-height:24px}
 {% endstyle %}
