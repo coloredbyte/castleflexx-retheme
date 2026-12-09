@@ -7,23 +7,21 @@
     | CARE INSTRUCTIONS ----                     |
     | Cleaning your CastleFlexx                  |
     |                                            |
-    |  [ optional image ]  +------------------+  |
-    |                      | Care item        |  |
-    |                      +------------------+  |
-    |                      | Care item        |  |
-    |                      +------------------+  |
-    |  (no image: cards sit side by side)        |
+    |  +---------+   +----------------------+    |
+    |  |         |   | Care item            |    |
+    |  |  image  |   +----------------------+    |
+    |  |         |   | Care item            |    |
+    |  +---------+   +----------------------+    |
     +--------------------------------------------+
 
   Styles: assets/care-guide.css
 {%- endcomment -%}
 {%- liquid
-  # Layout switches on whether an image was picked.
+  # The approved art shows until a final image is picked in the editor.
+  # Its text is baked in, so the cards stay as the readable copy.
   assign image_width = 900
-  assign layout = 'cf-care-cards-only'
-  if section.settings.image != blank
-    assign layout = 'cf-care-with-image'
-  endif
+  assign layout = 'cf-care-with-image'
+  assign placeholder_alt = 'CastleFlexx care guide for the brushed aluminum FlexxBar, RPET stretch sleeve and cork handles'
 -%}
 
 {{ 'care-guide.css' | asset_url | stylesheet_tag }}
@@ -42,8 +40,8 @@
       </header>
 
       <div class="cf-care-body">
-        {%- if section.settings.image != blank -%}
-          <div class="cf-care-image">
+        <div class="cf-care-image">
+          {%- if section.settings.image != blank -%}
             <img
               src="{{ section.settings.image | image_url: width: image_width }}"
               alt="{{ section.settings.image.alt | escape }}"
@@ -51,8 +49,16 @@
               height="{{ section.settings.image.height }}"
               loading="lazy"
             >
-          </div>
-        {%- endif -%}
+          {%- else -%}
+            <img
+              src="{{ 'care-guide-placeholder.webp' | asset_url }}"
+              alt="{{ placeholder_alt }}"
+              width="1122"
+              height="1402"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
 
         <ul class="cf-care-list">
           {%- for block in section.blocks -%}
@@ -123,7 +129,7 @@
       "type": "image_picker",
       "id": "image",
       "label": "Product image",
-      "info": "Optional. Add alt text in the file settings. Without an image, the cards sit side by side."
+      "info": "Placeholder art shows until you pick one. Replace it with the original product photography. Add alt text in the file settings."
     },
     {
       "type": "header",
