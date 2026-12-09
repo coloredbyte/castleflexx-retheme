@@ -200,7 +200,7 @@
               data-media-id="{{ section.id }}-{{ first_media.id }}"
               class="x-thumbnail media-thumbnail x-thumbnail-{{ section.id }}-{{ first_media.id }}{% if product.featured_media.id == first_media.id %} featured-image{% endif %} relative select-none {% if rounded_corner_image %} {% unless mobile_media_full %} rounded-[10px]{% endunless %} md:rounded-[10px] overflow-hidden{% endif %} {% if section.settings.enable_thumbnail_overlay %}opacity-30 quickview-border{% endif %}{% if section.settings.thumbnail_position == "horizontal" %} min-w-[50px] md:min-w-[65px] lg:min-w-[85px]{% endif %}"
             >
-              <button class="relative block w-full h-full pb-[100%]{% if rounded_corner_image %} {% unless mobile_media_full %} rounded-[10px]{% endunless %} md:rounded-[10px] overflow-hidden{% endif %}" aria-label="{{ 'accessibility.view_image' | t }}">
+              <button{% if quick_view %} tabindex="-1"{% endif %} class="relative block w-full h-full pb-[100%]{% if rounded_corner_image %} {% unless mobile_media_full %} rounded-[10px]{% endunless %} md:rounded-[10px] overflow-hidden{% endif %}" aria-label="{{ 'accessibility.view_image' | t }}">
                 {% # theme-check-disable ImgLazyLoading %}
                 <img
                   src="{{ first_media.preview_image | image_url: width: 150 }}"
@@ -260,7 +260,7 @@
                 data-media-id="{{ section.id }}-{{ media.id }}"
                 class="x-thumbnail media-thumbnail x-thumbnail-{{ section.id }}-{{ media.id }}{% if product.featured_media.id == media.id %} featured-image{% endif %} relative select-none {% if rounded_corner_image %} {% unless mobile_media_full %} rounded-[10px]{% endunless %} md:rounded-[10px] overflow-hidden{% endif %} {% if section.settings.enable_thumbnail_overlay %}opacity-30{% endif %}{% if section.settings.thumbnail_position == "horizontal" %} min-w-[50px] md:min-w-[65px] lg:min-w-[85px]{% endif %}"
               >
-                <button class="relative block w-full h-full pb-[100%]{% if rounded_corner_image %} {% unless mobile_media_full %} rounded-[10px]{% endunless %} md:rounded-[10px] overflow-hidden{% endif %}" aria-label="{{ 'accessibility.view_image' | t }}">
+                <button{% if quick_view %} tabindex="-1"{% endif %} class="relative block w-full h-full pb-[100%]{% if rounded_corner_image %} {% unless mobile_media_full %} rounded-[10px]{% endunless %} md:rounded-[10px] overflow-hidden{% endif %}" aria-label="{{ 'accessibility.view_image' | t }}">
                   {% # theme-check-disable ImgLazyLoading %}
                   <img
                     src="{{ media.preview_image | image_url: width: 150 }}"
@@ -1474,7 +1474,7 @@
                                 data-media-id="zoom-{{ section.id }}-{{ first_media.id }}"
                                 class="x-thumbnail media-thumbnail x-thumbnail-{{ section.id }}-{{ first_media.id }}{% if product.featured_media.id == first_media.id %} featured-image{% endif %} relative select-none opacity-30 w-14 md:w-24 h-full"
                               >
-                                <button class="relative block w-14 md:w-24 h-full{% if rounded_corner_image %}{% unless mobile_media_full %} rounded-[10px]{% endunless %} md:rounded-[10px] overflow-hidden{% endif %}" aria-label="{{ 'accessibility.view_image' | t }}">
+                                <button{% if quick_view %} tabindex="-1"{% endif %} class="relative block w-14 md:w-24 h-full{% if rounded_corner_image %}{% unless mobile_media_full %} rounded-[10px]{% endunless %} md:rounded-[10px] overflow-hidden{% endif %}" aria-label="{{ 'accessibility.view_image' | t }}">
                                   {% # theme-check-disable ImgLazyLoading %}
                                   <img
                                     src="{{ first_media.preview_image | image_url: width: 150 }}"
@@ -1535,7 +1535,7 @@
                                   data-media-id="zoom-{{ section.id }}-{{ media.id }}"
                                   class="x-thumbnail media-thumbnail x-thumbnail-{{ section.id }}-{{ media.id }}{% if product.featured_media.id == media.id %} featured-image{% endif %} relative select-none opacity-30 w-14 md:w-24 h-full"
                                 >
-                                  <button class="relative block w-14 md:w-24 h-full{% if rounded_corner_image %}{% unless mobile_media_full %} rounded-[10px]{% endunless %} md:rounded-[10px] overflow-hidden{% endif %}" aria-label="{{ 'accessibility.view_image' | t }}">
+                                  <button{% if quick_view %} tabindex="-1"{% endif %} class="relative block w-14 md:w-24 h-full{% if rounded_corner_image %}{% unless mobile_media_full %} rounded-[10px]{% endunless %} md:rounded-[10px] overflow-hidden{% endif %}" aria-label="{{ 'accessibility.view_image' | t }}">
                                     {% # theme-check-disable ImgLazyLoading %}
                                     <img
                                       src="{{ media.preview_image | image_url: width: 150 }}"

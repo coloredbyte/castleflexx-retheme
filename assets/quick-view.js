@@ -271,6 +271,7 @@ requestAnimationFrame(() => {
         document.dispatchEvent(new CustomEvent("eurus:quickview:open"));
       },
       close() {
+        const opener = this.buttonQuickView;
         this.show = false;
         this.buttonQuickView = '';
         clearTimeout(this.resetOptionsTimeout);
@@ -286,6 +287,10 @@ requestAnimationFrame(() => {
         }, 500);
         if(!Alpine.store('xMiniCart').open) {
           Alpine.store('xPopup').close();
+        }
+        // Keyboard users resume where they left off, on the card's button.
+        if (opener && opener.isConnected && !Alpine.store('xMiniCart').open) {
+          opener.focus();
         }
       },
       focusQuickView(quickView, btnClose) {
