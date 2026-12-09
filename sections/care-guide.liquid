@@ -1,0 +1,243 @@
+{%- comment -%}
+  Care guide: how to clean each part of the device, as live text so it is
+  readable by screen readers and sized for senior customers. Each Care
+  item block is one card.
+
+    +--------------------------------------------+
+    | CARE INSTRUCTIONS ----                     |
+    | Cleaning your CastleFlexx                  |
+    |                                            |
+    |  +---------+   +----------------------+    |
+    |  |         |   | Care item            |    |
+    |  |  image  |   +----------------------+    |
+    |  |         |   | Care item            |    |
+    |  +---------+   +----------------------+    |
+    +--------------------------------------------+
+
+  Styles: assets/care-guide.css
+{%- endcomment -%}
+{%- liquid
+  # The approved art shows until a final image is picked in the editor.
+  # Its text is baked in, so the cards stay as the readable copy.
+  assign image_width = 900
+  assign layout = 'cf-care-with-image'
+  assign placeholder_alt = 'CastleFlexx care guide for the brushed aluminum FlexxBar, RPET stretch sleeve and cork handles'
+-%}
+
+{{ 'care-guide.css' | asset_url | stylesheet_tag }}
+
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="cf-care {{ layout }}"
+    style="--care-ground: {{ section.settings.color_ground.rgb }}; --care-card: {{ section.settings.color_card.rgb }}; --care-ink: {{ section.settings.color_ink.rgb }}; --care-accent: {{ section.settings.color_accent.rgb }}; --care-heading: {{ section.settings.heading_size }}px; --care-text: {{ section.settings.text_size }}px; padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="page-width">
+      <header class="cf-care-head">
+        {%- if section.settings.kicker != blank -%}
+          <p class="cf-care-kicker">{{ section.settings.kicker | escape }}</p>
+        {%- endif -%}
+        <h2 class="cf-care-title">{{ section.settings.heading | escape }}</h2>
+      </header>
+
+      <div class="cf-care-body">
+        <div class="cf-care-image">
+          {%- if section.settings.image != blank -%}
+            <img
+              src="{{ section.settings.image | image_url: width: image_width }}"
+              alt="{{ section.settings.image.alt | escape }}"
+              width="{{ section.settings.image.width }}"
+              height="{{ section.settings.image.height }}"
+              loading="lazy"
+            >
+          {%- else -%}
+            <img
+              src="{{ 'care-guide-placeholder.webp' | asset_url }}"
+              alt="{{ placeholder_alt }}"
+              width="1122"
+              height="1402"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+
+        <ul class="cf-care-list">
+          {%- for block in section.blocks -%}
+            <li class="cf-care-card" {{ block.shopify_attributes }}>
+              <h3 class="cf-care-card-title">{{ block.settings.title | escape }}</h3>
+              <div class="cf-care-card-text">{{ block.settings.instructions }}</div>
+              {%- if block.settings.note != blank -%}
+                <p class="cf-care-card-note">{{ block.settings.note | escape }}</p>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Care guide",
+  "tag": "section",
+  "class": "section-care-guide",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow",
+      "default": "Care instructions"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Cleaning your CastleFlexx"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 32,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Instruction text size",
+      "info": "Keep at 22px or larger. Customers are mostly seniors.",
+      "min": 20,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Product image",
+      "info": "Placeholder art shows until you pick one. Replace it with the original product photography. Add alt text in the file settings."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_ground",
+      "label": "Background",
+      "default": "#f6efe9"
+    },
+    {
+      "type": "color",
+      "id": "color_card",
+      "label": "Card",
+      "default": "#fbf7f2"
+    },
+    {
+      "type": "color",
+      "id": "color_ink",
+      "label": "Text",
+      "default": "#1c1a17"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Accent line",
+      "default": "#f2b705"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "care_item",
+      "name": "Care item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Part and material",
+          "default": "FlexxBar | Brushed Aluminum"
+        },
+        {
+          "type": "richtext",
+          "id": "instructions",
+          "label": "Instructions",
+          "default": "<p>Use a lens cloth to wipe clean between uses.</p>"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Highlight (optional)",
+          "info": "Shown under the instructions, e.g. a test result."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Care guide",
+      "blocks": [
+        {
+          "type": "care_item",
+          "settings": {
+            "title": "FlexxBar | Brushed Aluminum",
+            "instructions": "<p>Use a lens cloth to wipe clean between uses.</p>"
+          }
+        },
+        {
+          "type": "care_item",
+          "settings": {
+            "title": "Stretch Sleeve | RPET Fabric",
+            "instructions": "<p>A tiny drop of dish soap on a warm towel. Rub gently.</p>",
+            "note": "PFAS Tested & Passed"
+          }
+        },
+        {
+          "type": "care_item",
+          "settings": {
+            "title": "Cork Handles",
+            "instructions": "<p>No liquids or extreme temperatures.</p><p>Replace handles every two years.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

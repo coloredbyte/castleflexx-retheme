@@ -1067,6 +1067,39 @@
         "background_color_dark": "rgba(0,0,0,0)"
       }
     },
+    "care_guide": {
+      "type": "care-guide",
+      "blocks": {
+        "care_bar": {
+          "type": "care_item",
+          "settings": {
+            "title": "FlexxBar | Brushed Aluminum",
+            "instructions": "<p>Use a lens cloth to wipe clean between uses.</p>"
+          }
+        },
+        "care_sleeve": {
+          "type": "care_item",
+          "settings": {
+            "title": "Stretch Sleeve | RPET Fabric",
+            "instructions": "<p>A tiny drop of dish soap on a warm towel. Rub gently.</p>",
+            "note": "PFAS Tested & Passed"
+          }
+        },
+        "care_cork": {
+          "type": "care_item",
+          "settings": {
+            "title": "Cork Handles",
+            "instructions": "<p>No liquids or extreme temperatures.</p><p>Replace handles every two years.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "care_bar",
+        "care_sleeve",
+        "care_cork"
+      ],
+      "settings": {}
+    },
     "faq_hgd9PK": {
       "type": "faq",
       "blocks": {
@@ -1302,6 +1335,7 @@
     "multicolumn_iF4zjY",
     "rich_text_BcNEkV",
     "image_with_text_RBtGLj",
+    "care_guide",
     "faq_hgd9PK",
     "rich_text_iMMFgV",
     "1795131199bdc934dd",
