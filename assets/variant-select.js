@@ -659,6 +659,9 @@ if (!window.Eurus.loadedScript.has('variant-select.js')) {
         _updateOptionValues(html) {
           const variantSelects = html.querySelector('.variant-selects-main');
           if (variantSelects) {
+            // The re-render below replaces the focused option, so remember it
+            // and refocus the new copy. Otherwise keyboard focus drops to <body>.
+            const focusedId = element.contains(document.activeElement) ? document.activeElement.id : '';
             element.innerHTML = variantSelects.innerHTML;
             const inputs = element.querySelectorAll('input');
             Array.from(inputs).forEach(input => {
@@ -678,6 +681,9 @@ if (!window.Eurus.loadedScript.has('variant-select.js')) {
                 }, 0)
               });
             });
+            if (focusedId) {
+              element.querySelector('#' + CSS.escape(focusedId))?.focus();
+            }
           }
         },
         _getVariantData(inputId) {
