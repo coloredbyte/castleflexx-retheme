@@ -1768,10 +1768,6 @@ requestAnimationFrame(() => {
       listeners: {},
       windowWidth: window.xViewport.innerWidth,
       trapFocus(container, elementFocus) {
-        // Live width: the cached windowWidth was read before the ResizeObserver
-        // set it, so it stayed 0 and trapping never ran.
-        if ( window.xViewport.innerWidth < 1025 ) return;
-
         let c = document.getElementById(container);
         let e = document.getElementById(elementFocus);
         this.listeners = this.listeners || {};
@@ -1819,8 +1815,6 @@ requestAnimationFrame(() => {
         });
       },
       removeTrapFocus(elementToFocus = null) {
-        if ( window.xViewport.innerWidth < 1025 ) return;
-
         document.removeEventListener('focusin', ()=>{
           document.addEventListener('keydown', this.listeners.focusin);
         });
