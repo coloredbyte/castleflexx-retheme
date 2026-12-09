@@ -152,7 +152,7 @@
     data-media-with-variant-selected="true"
   {% endif %}
 >
-  <a href="#ProductInfo-{{ section.id }}" class="skip-to-content not-icon absolute -z-10 mt-0.5 ml-0.5 hidden lg:block button button-solid pt-2.5 pb-2.5 pl-6 pr-6 lg:pt-3 lg:pb-3 leading-normal justify-center cursor-pointer focus-visible:z-20">
+  <a href="#ProductInfo-{{ section.id }}" class="skip-to-content not-icon absolute -z-10 mt-0.5 ml-0.5 block button button-solid pt-2.5 pb-2.5 pl-6 pr-6 lg:pt-3 lg:pb-3 leading-normal justify-center cursor-pointer focus-visible:z-20">
     {{ 'accessibility.skip_to_product_info' | t }}
   </a>
   <div class="splide-image flex{% if section.settings.thumbnail_position == "horizontal" %} flex-col-reverse{% elsif section.settings.desktop_layout == "right" %} md:flex-row-reverse{% endif %}">
