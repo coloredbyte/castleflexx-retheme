@@ -18,11 +18,15 @@
         "okendo_star_rating",
         "redo_hsa"
       ],
-      "settings": {}
+      "settings": {
+        "show_offer": true
+      }
     },
     "below": {
       "type": "luxury-live-below",
-      "settings": {}
+      "settings": {
+        "refund_label": "60 Day Full Refund"
+      }
     },
     "reviews": {
       "type": "apps",

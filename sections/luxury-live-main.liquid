@@ -90,7 +90,9 @@
             <div class="product-description text-[14px] lg:text-[18px] font-normal leading-[150%] font-sans text-[#191919]">{{ product.description }}</div>
           </div>
 
+          {%- if section.settings.show_offer -%}
           <div style="margin-top:16px"><div style="background:#e3effc;border-radius:12px;padding:12px 16px;text-align:left;color:#191919;line-height:1.35"><p style="margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;color:#003da5">HOLIDAY OFFER</p><p style="margin:4px 0 0;font-size:18px;font-weight:700">$30 off Luxury. Buy two, save $65.</p><p style="margin:4px 0 0;font-size:14px">Applied at checkout. No code needed.</p></div></div>
+          {%- endif -%}
 
           {%- comment -%} Variant picker {%- endcomment -%}
           <div class="lx-variant-button" id="product-options" data-lx-options>
@@ -123,11 +125,12 @@
                         </label>
                       {%- else -%}
                         <label class="button-primary button-swatch mr-3" for="{{ value_id }}">{{ value }}
-                          {%- assign value_key = value | downcase -%}
+                          {%- assign value_key = value | handleize -%}
                           {%- case value_key -%}
-                            {%- when 'standard', 'regular' %} <span class="size-text">5'0 - 5'8</span>
-                            {%- when 'large' %} <span class="size-text">5'9 – 6'2</span>
-                            {%- when 'x-large' %} <span class="size-text">6'3 – 6'9</span>
+                            {%- when 'standard', 'regular', 'adult-size-regular' %} <span class="size-text">5'0 - 5'8</span>
+                            {%- when 'large', 'adult-size-large' %} <span class="size-text">5'9 – 6'2</span>
+                            {%- when 'x-large', 'adult-size-xl' %} <span class="size-text">6'3 – 6'9</span>
+                            {%- when 'youth', 'youth-size' %} <span class="size-text">Kids Only: 4'0-4'11</span>
                             {%- when 'xx-large' %} <span class="size-text">6'7 and up</span>
                           {%- endcase -%}
                         </label>
@@ -178,7 +181,9 @@
           {%- endif -%}
 
           <div class="policy-col"> <div class="cut_off_text"> <p>30 Day Return Policy</p> </div> <div class="USA"> <p>USA Owned </p> </div> </div>
+          {%- if section.settings.show_offer -%}
           <div class="flex items-center mt-4 buy-bfcm-msg"> <div class="bfcm-design sm:mx-auto font-semibold px-3 py-1 z-10 flex gap-1 items-center">Buy 2 and Save $65</div> </div>
+          {%- endif -%}
 
           {%- comment -%} Quantity + add to cart {%- endcomment -%}
           <div class="flex items-center mt-8">
@@ -219,6 +224,12 @@
   </div>
 </div>
 
+<style>
+  /* Policy pills: live rules that the CSS extraction missed. */
+  .luxury-live .policy-col { display: flex !important; justify-content: space-between !important; gap: 41px !important; margin-top: 15px !important; }
+  .luxury-live .cut_off_text { border: .8px solid #23846a !important; border-radius: 50px !important; padding: 3px 10px !important; font-size: 14px !important; }
+  .luxury-live .cut_off_text p, .luxury-live .USA p { margin: 0 !important; }
+</style>
 {%- comment -%} Size guide drawer: opened by the Size Guide button in the picker. {%- endcomment -%}
 <style>
   .lx-size-guide { position: fixed; inset: 0; z-index: 99999999; display: none; }
@@ -269,6 +280,13 @@
 {
   "name": "Luxury live copy: main",
   "blocks": [{ "type": "@app" }],
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_offer",
+      "label": "Show holiday offer card and \"Buy 2\" message",
+      "default": false
+    }
+  ]
 }
 {% endschema %}
