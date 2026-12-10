@@ -1,3 +1,7 @@
+<style>
+  /* Live .image-hotspots display:none loses to Tailwind .block there; extraction lost the order. */
+  .luxury-live .image-hotspots.block { display: block !important; }
+</style>
 {%- comment -%}
   Luxury live copy, below the fold. Static copy of the live Luxury page
   sections (hotspots, accordions, why choose, CastleFit results,
@@ -7,64 +11,64 @@
 <link rel="stylesheet" href="{{ 'luxury-live.css' | asset_url }}">
 <div class="luxury-live">
 <!-- hotspots -->
-<div class="luxury-live-hotspots-wrap" id="luxury-live-hotspots">
+<div class="luxury-live-hotspots-wrap">
 <image-hotspots class="image-hotspots block overflow-hidden relative bg-[#191A1B] py-20 lg:py-0" id="luxury-live-hotspots">
-<img alt="" class="hidden lg:block w-full" height="0" src="/cdn/shop/files/Chronic_Pain.png?v=1716985389" width="1441"/>
+<img alt="" class="hidden lg:block w-full" src="/cdn/shop/files/Chronic_Pain.png?v=1716985389" width="1441"/>
 <div class="lg:absolute w-full lg:top-[40px] lg:left-0 z-2 transition-all duration-500 opacity-0 max-lg:opacity-100 px-4">
 <h2 class="text-center text-white text-[32px] lg:text-[40px] font-interRegular font-medium leading-[120%] max-lg:max-w-[325px] m-auto">Relieve tension across your body</h2>
 <div class="lg:max-w-[653px] m-auto text-white text-center text-[14px] lg:text-base font-interRegular leading-[150%] mt-4">CastleFlexx® is the first device ever to use a dual purpose mobility bar allowing the user to get a full body workout while also using the bar to create a balanced and stress free experience while stretching.</div>
 </div>
 <span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 29%; left: 59%">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Plantar_Fasciitis.svg?v=1718893414&amp;width=50" width="512"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Plantar_Fasciitis.svg?v=1718893414&amp;width=50" width="512"/>
 <span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap left-[40px]">
 <span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="6"></span>
                 Plantar Fasciitis
             </span>
 </span>
 <span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 33%; left: 47%">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/High_Blood_Pressure.svg?v=1718893435&amp;width=50" width="60"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/High_Blood_Pressure.svg?v=1718893435&amp;width=50" width="60"/>
 <span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap flex-row-reverse right-[40px]">
 <span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="11"></span>
                 High Blood Pressure
             </span>
 </span>
 <span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 47%; left: 43%">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Circulation_Issues.svg?v=1718893450&amp;width=50" width="512"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Circulation_Issues.svg?v=1718893450&amp;width=50" width="512"/>
 <span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap flex-row-reverse right-[40px]">
 <span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="14"></span>
                 Circulation Issues
             </span>
 </span>
 <span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 49%; left: 57%">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Tight_Calves.svg?v=1718893462&amp;width=50" width="512"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Tight_Calves.svg?v=1718893462&amp;width=50" width="512"/>
 <span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap left-[40px]">
 <span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="14"></span>
                 Tight Calfs
             </span>
 </span>
 <span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 59%; left: 35%">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Shoulder_Impingement.svg?v=1718893473&amp;width=50" width="512"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Shoulder_Impingement.svg?v=1718893473&amp;width=50" width="512"/>
 <span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap flex-row-reverse right-[40px]">
 <span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="8"></span>
                 Shoulder Impingement
             </span>
 </span>
 <span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 64%; left: 59%">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Sciatica_Herniated_Discs.svg?v=1718893486&amp;width=50" width="512"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Sciatica_Herniated_Discs.svg?v=1718893486&amp;width=50" width="512"/>
 <span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap left-[40px]">
 <span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="7"></span>
                 Sciatica / Back Pain
             </span>
 </span>
 <span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 79%; left: 39%">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Tennis_Elbow.svg?v=1718893497&amp;width=50" width="64"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Tennis_Elbow.svg?v=1718893497&amp;width=50" width="64"/>
 <span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap flex-row-reverse right-[40px]">
 <span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="18"></span>
                 Tennis Elbow
             </span>
 </span>
 <span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 75%; left: 48%">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Hip_Pain.svg?v=1718893509&amp;width=50" width="287"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Hip_Pain.svg?v=1718893509&amp;width=50" width="287"/>
 <span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap left-[40px]">
 <span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="31"></span>
                 Hip Pain
@@ -74,7 +78,7 @@
 <div class="logo-marquee-left flex-shrink-0 flex items-center justify-around">
 <div class="image-hotspots--wrapper flex items-center">
 <div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/High_Blood_Pressure.svg?v=1718893435&amp;width=50" width="60"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/High_Blood_Pressure.svg?v=1718893435&amp;width=50" width="60"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             High Blood Pressure
@@ -82,7 +86,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Circulation_Issues.svg?v=1718893450&amp;width=50" width="512"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Circulation_Issues.svg?v=1718893450&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Circulation Issues
@@ -90,7 +94,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Shoulder_Impingement.svg?v=1718893473&amp;width=50" width="512"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Shoulder_Impingement.svg?v=1718893473&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Shoulder Impingement
@@ -98,7 +102,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Tennis_Elbow.svg?v=1718893497&amp;width=50" width="64"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Tennis_Elbow.svg?v=1718893497&amp;width=50" width="64"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Tennis Elbow
@@ -108,7 +112,7 @@
 <div class="logo-marquee-left flex-shrink-0 flex items-center justify-around">
 <div class="image-hotspots--wrapper flex items-center">
 <div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/High_Blood_Pressure.svg?v=1718893435&amp;width=50" width="60"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/High_Blood_Pressure.svg?v=1718893435&amp;width=50" width="60"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             High Blood Pressure
@@ -116,7 +120,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Circulation_Issues.svg?v=1718893450&amp;width=50" width="512"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Circulation_Issues.svg?v=1718893450&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Circulation Issues
@@ -124,7 +128,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Shoulder_Impingement.svg?v=1718893473&amp;width=50" width="512"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Shoulder_Impingement.svg?v=1718893473&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Shoulder Impingement
@@ -132,7 +136,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Tennis_Elbow.svg?v=1718893497&amp;width=50" width="64"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Tennis_Elbow.svg?v=1718893497&amp;width=50" width="64"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Tennis Elbow
@@ -142,7 +146,7 @@
 <div class="logo-marquee-left flex-shrink-0 flex items-center justify-around">
 <div class="image-hotspots--wrapper flex items-center">
 <div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/High_Blood_Pressure.svg?v=1718893435&amp;width=50" width="60"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/High_Blood_Pressure.svg?v=1718893435&amp;width=50" width="60"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             High Blood Pressure
@@ -150,7 +154,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Circulation_Issues.svg?v=1718893450&amp;width=50" width="512"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Circulation_Issues.svg?v=1718893450&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Circulation Issues
@@ -158,7 +162,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Shoulder_Impingement.svg?v=1718893473&amp;width=50" width="512"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Shoulder_Impingement.svg?v=1718893473&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Shoulder Impingement
@@ -166,7 +170,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="image-hotspots--icon w-[25px]" height="0" src="/cdn/shop/files/Tennis_Elbow.svg?v=1718893497&amp;width=50" width="64"/>
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Tennis_Elbow.svg?v=1718893497&amp;width=50" width="64"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Tennis Elbow
@@ -178,7 +182,7 @@
 <div class="logo-marquee-right flex-shrink-0 flex items-center justify-around">
 <div class="image-hotspots--wrapper flex items-center">
 <div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="w-[25px]" height="0" src="/cdn/shop/files/Plantar_Fasciitis.svg?v=1718893414&amp;width=50" width="512"/>
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Plantar_Fasciitis.svg?v=1718893414&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Plantar Fasciitis
@@ -186,7 +190,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="w-[25px]" height="0" src="/cdn/shop/files/Tight_Calves.svg?v=1718893462&amp;width=50" width="512"/>
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Tight_Calves.svg?v=1718893462&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Tight Calfs
@@ -194,7 +198,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="w-[25px]" height="0" src="/cdn/shop/files/Sciatica_Herniated_Discs.svg?v=1718893486&amp;width=50" width="512"/>
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Sciatica_Herniated_Discs.svg?v=1718893486&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Sciatica / Back Pain
@@ -202,7 +206,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="w-[25px]" height="0" src="/cdn/shop/files/Hip_Pain.svg?v=1718893509&amp;width=50" width="287"/>
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Hip_Pain.svg?v=1718893509&amp;width=50" width="287"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Hip Pain
@@ -212,7 +216,7 @@
 <div class="logo-marquee-right flex-shrink-0 flex items-center justify-around">
 <div class="image-hotspots--wrapper flex items-center">
 <div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="w-[25px]" height="0" src="/cdn/shop/files/Plantar_Fasciitis.svg?v=1718893414&amp;width=50" width="512"/>
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Plantar_Fasciitis.svg?v=1718893414&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Plantar Fasciitis
@@ -220,7 +224,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="w-[25px]" height="0" src="/cdn/shop/files/Tight_Calves.svg?v=1718893462&amp;width=50" width="512"/>
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Tight_Calves.svg?v=1718893462&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Tight Calfs
@@ -228,7 +232,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="w-[25px]" height="0" src="/cdn/shop/files/Sciatica_Herniated_Discs.svg?v=1718893486&amp;width=50" width="512"/>
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Sciatica_Herniated_Discs.svg?v=1718893486&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Sciatica / Back Pain
@@ -236,7 +240,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="w-[25px]" height="0" src="/cdn/shop/files/Hip_Pain.svg?v=1718893509&amp;width=50" width="287"/>
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Hip_Pain.svg?v=1718893509&amp;width=50" width="287"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Hip Pain
@@ -246,7 +250,7 @@
 <div class="logo-marquee-right flex-shrink-0 flex items-center justify-around">
 <div class="image-hotspots--wrapper flex items-center">
 <div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="w-[25px]" height="0" src="/cdn/shop/files/Plantar_Fasciitis.svg?v=1718893414&amp;width=50" width="512"/>
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Plantar_Fasciitis.svg?v=1718893414&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Plantar Fasciitis
@@ -254,7 +258,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="w-[25px]" height="0" src="/cdn/shop/files/Tight_Calves.svg?v=1718893462&amp;width=50" width="512"/>
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Tight_Calves.svg?v=1718893462&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Tight Calfs
@@ -262,7 +266,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="w-[25px]" height="0" src="/cdn/shop/files/Sciatica_Herniated_Discs.svg?v=1718893486&amp;width=50" width="512"/>
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Sciatica_Herniated_Discs.svg?v=1718893486&amp;width=50" width="512"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Sciatica / Back Pain
@@ -270,7 +274,7 @@
 </div>
 <div class="image-hotspots--wrapper flex items-center">
 <div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
-<img alt="" class="w-[25px]" height="0" src="/cdn/shop/files/Hip_Pain.svg?v=1718893509&amp;width=50" width="287"/>
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Hip_Pain.svg?v=1718893509&amp;width=50" width="287"/>
 </div>
 <span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
                             Hip Pain
@@ -305,6 +309,8 @@
 </style>
 </div>
 <!-- accordions -->
+{%- comment -%} Live renders the accordions for Luxury only. {%- endcomment -%}
+{%- if product.handle == 'castle-flexx' -%}
 <div class="luxury-live-accordions-wrap" id="luxury-live-accordions">
 <section class="castleflexx-section py-[56px] lg:py-20 px-4 lg:px-10 bg-[#191A1B]">
 <div class="castleflexx-section-inner flex flex-col lg:flex-row justify-between items-start gap-8">
@@ -473,6 +479,7 @@ Move Better.
   </style>
 </div>
 <!-- why -->
+{%- endif -%}
 <div class="luxury-live-why-wrap" id="luxury-live-why">
 <text-grid class="block relative bg-[#F7F8F6] py-10 px-4 lg:py-20 lg:px-10 overflow-hidden">
 <div class="flex justify-between mb-10 lg:mb-20">
@@ -568,7 +575,7 @@ gym.</div>
 </section>
 </section>
 <!-- membership -->
-<div class="luxury-live-membership-wrap" id="luxury-live-membership">
+<div class="luxury-live-membership-wrap">
 <style>
 	#luxury-live-membership {
 		padding-top:40px;
