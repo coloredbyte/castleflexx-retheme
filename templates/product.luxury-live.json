@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "main": {
+      "type": "luxury-live-main",
+      "blocks": {
+        "okendo_star_rating": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "redo_hsa": {
+          "type": "shopify://apps/redo/blocks/hsa-pdp-block/c613644b-6df4-4d11-b336-43a5c06745a1",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "okendo_star_rating",
+        "redo_hsa"
+      ],
+      "settings": {
+        "show_offer": true
+      }
+    },
+    "below": {
+      "type": "luxury-live-below",
+      "settings": {
+        "refund_label": "60 Day Full Refund"
+      }
+    },
+    "reviews": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "below",
+    "reviews"
+  ]
+}

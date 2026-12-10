@@ -1,0 +1,818 @@
+<style>
+  /* Live .image-hotspots display:none loses to Tailwind .block there; extraction lost the order. */
+  .luxury-live .image-hotspots.block { display: block !important; }
+</style>
+{%- comment -%}
+  Luxury live copy, below the fold. Static copy of the live Luxury page
+  sections (hotspots, accordions, why choose, CastleFit results,
+  membership, FAQ). Hardcoded on purpose: this template is a stopgap that
+  will be phased out. Styles in luxury-live.css, behaviour in luxury-live.js.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 'luxury-live.css' | asset_url }}">
+<div class="luxury-live">
+<!-- hotspots -->
+<div class="luxury-live-hotspots-wrap">
+<image-hotspots class="image-hotspots block overflow-hidden relative bg-[#191A1B] py-20 lg:py-0" id="luxury-live-hotspots">
+<img alt="" class="hidden lg:block w-full" src="/cdn/shop/files/Chronic_Pain.png?v=1716985389" width="1441"/>
+<div class="lg:absolute w-full lg:top-[40px] lg:left-0 z-2 transition-all duration-500 opacity-0 max-lg:opacity-100 px-4">
+<h2 class="text-center text-white text-[32px] lg:text-[40px] font-interRegular font-medium leading-[120%] max-lg:max-w-[325px] m-auto">Relieve tension across your body</h2>
+<div class="lg:max-w-[653px] m-auto text-white text-center text-[14px] lg:text-base font-interRegular leading-[150%] mt-4">CastleFlexx® is the first device ever to use a dual purpose mobility bar allowing the user to get a full body workout while also using the bar to create a balanced and stress free experience while stretching.</div>
+</div>
+<span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 29%; left: 59%">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Plantar_Fasciitis.svg?v=1718893414&amp;width=50" width="512"/>
+<span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap left-[40px]">
+<span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="6"></span>
+                Plantar Fasciitis
+            </span>
+</span>
+<span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 33%; left: 47%">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/High_Blood_Pressure.svg?v=1718893435&amp;width=50" width="60"/>
+<span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap flex-row-reverse right-[40px]">
+<span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="11"></span>
+                High Blood Pressure
+            </span>
+</span>
+<span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 47%; left: 43%">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Circulation_Issues.svg?v=1718893450&amp;width=50" width="512"/>
+<span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap flex-row-reverse right-[40px]">
+<span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="14"></span>
+                Circulation Issues
+            </span>
+</span>
+<span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 49%; left: 57%">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Tight_Calves.svg?v=1718893462&amp;width=50" width="512"/>
+<span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap left-[40px]">
+<span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="14"></span>
+                Tight Calfs
+            </span>
+</span>
+<span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 59%; left: 35%">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Shoulder_Impingement.svg?v=1718893473&amp;width=50" width="512"/>
+<span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap flex-row-reverse right-[40px]">
+<span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="8"></span>
+                Shoulder Impingement
+            </span>
+</span>
+<span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 64%; left: 59%">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Sciatica_Herniated_Discs.svg?v=1718893486&amp;width=50" width="512"/>
+<span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap left-[40px]">
+<span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="7"></span>
+                Sciatica / Back Pain
+            </span>
+</span>
+<span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 79%; left: 39%">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Tennis_Elbow.svg?v=1718893497&amp;width=50" width="64"/>
+<span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap flex-row-reverse right-[40px]">
+<span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="18"></span>
+                Tennis Elbow
+            </span>
+</span>
+<span class="image-hotspots--wrapper absolute hidden bg-white rounded-full w-[40px] h-[40px] lg:flex justify-center items-center transition-all duration-500 opacity-0" style="top: 75%; left: 48%">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Hip_Pain.svg?v=1718893509&amp;width=50" width="287"/>
+<span class="image-hotspots--text-wrapper absolute flex items-center text-white font-interRegular font-medium text-base leading-[150%] transition-all duration-500 !opacity-0 whitespace-nowrap left-[40px]">
+<span class="image-hotspots--text hotspot-lines h-[1px] bg-white mx-1 transition-all duration-500 !w-0" data-width="31"></span>
+                Hip Pain
+            </span>
+</span>
+<div class="flex lg:hidden mt-[40px]">
+<div class="logo-marquee-left flex-shrink-0 flex items-center justify-around">
+<div class="image-hotspots--wrapper flex items-center">
+<div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/High_Blood_Pressure.svg?v=1718893435&amp;width=50" width="60"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            High Blood Pressure
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Circulation_Issues.svg?v=1718893450&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Circulation Issues
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Shoulder_Impingement.svg?v=1718893473&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Shoulder Impingement
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Tennis_Elbow.svg?v=1718893497&amp;width=50" width="64"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Tennis Elbow
+                        </span>
+</div>
+</div>
+<div class="logo-marquee-left flex-shrink-0 flex items-center justify-around">
+<div class="image-hotspots--wrapper flex items-center">
+<div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/High_Blood_Pressure.svg?v=1718893435&amp;width=50" width="60"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            High Blood Pressure
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Circulation_Issues.svg?v=1718893450&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Circulation Issues
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Shoulder_Impingement.svg?v=1718893473&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Shoulder Impingement
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Tennis_Elbow.svg?v=1718893497&amp;width=50" width="64"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Tennis Elbow
+                        </span>
+</div>
+</div>
+<div class="logo-marquee-left flex-shrink-0 flex items-center justify-around">
+<div class="image-hotspots--wrapper flex items-center">
+<div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/High_Blood_Pressure.svg?v=1718893435&amp;width=50" width="60"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            High Blood Pressure
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Circulation_Issues.svg?v=1718893450&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Circulation Issues
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Shoulder_Impingement.svg?v=1718893473&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Shoulder Impingement
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="image-hotspots--icon w-[25px]" src="/cdn/shop/files/Tennis_Elbow.svg?v=1718893497&amp;width=50" width="64"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Tennis Elbow
+                        </span>
+</div>
+</div>
+</div>
+<div class="flex lg:hidden mt-4">
+<div class="logo-marquee-right flex-shrink-0 flex items-center justify-around">
+<div class="image-hotspots--wrapper flex items-center">
+<div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Plantar_Fasciitis.svg?v=1718893414&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Plantar Fasciitis
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Tight_Calves.svg?v=1718893462&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Tight Calfs
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Sciatica_Herniated_Discs.svg?v=1718893486&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Sciatica / Back Pain
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Hip_Pain.svg?v=1718893509&amp;width=50" width="287"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Hip Pain
+                        </span>
+</div>
+</div>
+<div class="logo-marquee-right flex-shrink-0 flex items-center justify-around">
+<div class="image-hotspots--wrapper flex items-center">
+<div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Plantar_Fasciitis.svg?v=1718893414&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Plantar Fasciitis
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Tight_Calves.svg?v=1718893462&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Tight Calfs
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Sciatica_Herniated_Discs.svg?v=1718893486&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Sciatica / Back Pain
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Hip_Pain.svg?v=1718893509&amp;width=50" width="287"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Hip Pain
+                        </span>
+</div>
+</div>
+<div class="logo-marquee-right flex-shrink-0 flex items-center justify-around">
+<div class="image-hotspots--wrapper flex items-center">
+<div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Plantar_Fasciitis.svg?v=1718893414&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Plantar Fasciitis
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Tight_Calves.svg?v=1718893462&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Tight Calfs
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Sciatica_Herniated_Discs.svg?v=1718893486&amp;width=50" width="512"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Sciatica / Back Pain
+                        </span>
+</div>
+<div class="image-hotspots--wrapper flex items-center">
+<div class="image-hotspots--icon bg-white rounded-full w-[40px] h-[40px] flex justify-center items-center">
+<img alt="" class="w-[25px]" src="/cdn/shop/files/Hip_Pain.svg?v=1718893509&amp;width=50" width="287"/>
+</div>
+<span class="image-hotspots--text text-white ml-2 mr-4 font-interRegular font-medium text-[14px] leading-[150%] whitespace-nowrap">
+                            Hip Pain
+                        </span>
+</div>
+</div>
+</div>
+</image-hotspots>
+<style>
+    @keyframes scroll-left {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-100%);
+        }
+    }
+    @keyframes scroll-right {
+        0% {
+            transform: translateX(-100%);
+        }
+        100% {
+            transform: translateX(0);
+        }
+    }
+    #luxury-live-hotspots .logo-marquee-left{
+        animation: scroll-left 25s linear infinite;
+    }
+    #luxury-live-hotspots .logo-marquee-right{
+        animation: scroll-right 25s linear infinite;
+    }
+</style>
+</div>
+<!-- accordions -->
+{%- comment -%} Live renders the accordions for Luxury only. {%- endcomment -%}
+{%- if product.handle == 'castle-flexx' -%}
+<div class="luxury-live-accordions-wrap" id="luxury-live-accordions">
+<section class="castleflexx-section py-[56px] lg:py-20 px-4 lg:px-10 bg-[#191A1B]">
+<div class="castleflexx-section-inner flex flex-col lg:flex-row justify-between items-start gap-8">
+<div class="castleflexx-left">
+<h2 class="castleflex-heading mt-1 mb-5 text-center text-white font-medium leading-[120%] font-interRegular">
+          10 minutes daily.<br/>
+Move Better.
+        </h2>
+<div class="video-wrapper">
+<video autoplay="" class="w-full rounded-xl" loop="" muted="" playsinline="" src="https://cdn.shopify.com/videos/c/o/v/7ea0dc2e688140299122ed9b008a0370.mp4">
+</video>
+</div>
+</div>
+<div class="castleflexx-right">
+<div class="accordion-item border border-gray-300 rounded-xl mb-3 overflow-hidden bg-[#F7F8F6]" data-index="0">
+<div class="accordion-header flex justify-between items-center px-8 py-3 cursor-pointer select-none">
+<div class="flex items-center gap-3">
+<span class="accordion-icon">
+<img alt="Back Pain" src="/cdn/shop/files/image_90.png?v=1762336928&amp;width=80"/>
+</span>
+<span class="accordion-title font-semibold">
+                  Back Pain
+                </span>
+</div>
+<span class="accordion-toggle text-2xl leading-none">+</span>
+</div>
+<div class="accordion-content px-4 pb-4 hidden">
+<p>Back tightness often shows up when hips, hamstrings, and glutes get stiff or weak. Dan Castle went from level 10 pain in his lower back FOR TWO DECADES to being pain free after CastleFlexxing daily for 10-20 minutes (with mri results to prove it). CastleFlexx helps you stretch the entire posterior chain using active and passive stretching so you can build strength and flexibility at the same time.</p>
+</div>
+</div>
+<div class="accordion-item border border-gray-300 rounded-xl mb-3 overflow-hidden bg-[#F7F8F6]" data-index="1">
+<div class="accordion-header flex justify-between items-center px-8 py-3 cursor-pointer select-none">
+<div class="flex items-center gap-3">
+<span class="accordion-icon">
+<img alt="Hip Pain" src="/cdn/shop/files/image_93.png?v=1762336927&amp;width=80"/>
+</span>
+<span class="accordion-title font-semibold">
+                  Hip Pain
+                </span>
+</div>
+<span class="accordion-toggle text-2xl leading-none">+</span>
+</div>
+<div class="accordion-content px-4 pb-4 hidden">
+<p>Sitting can leave hip flexors and tissue feeling shortened and stuck. CastleFlexx gives you a stable way to work hip flexors, hamstrings, and glutes without cranking on your back or hands, making it easier to stay consistent and feel looser again.</p>
+</div>
+</div>
+<div class="accordion-item border border-gray-300 rounded-xl mb-3 overflow-hidden bg-[#F7F8F6]" data-index="2">
+<div class="accordion-header flex justify-between items-center px-8 py-3 cursor-pointer select-none">
+<div class="flex items-center gap-3">
+<span class="accordion-icon">
+<img alt="Plantar Fasciitis" src="/cdn/shop/files/image_91.png?v=1762336928&amp;width=80"/>
+</span>
+<span class="accordion-title font-semibold">
+                  Plantar Fasciitis
+                </span>
+</div>
+<span class="accordion-toggle text-2xl leading-none">+</span>
+</div>
+<div class="accordion-content px-4 pb-4 hidden">
+<p>Some CastleFlexx users reported online that this device fixed their PF in days to weeks. While results will vary, CastleFlexx's foot hammock lets you pull into a controlled dorsiflexion and toe-extension stretch comfortably, without awkward straps or slipping, building flexibility and resilience with short, consistent sessions. Strengthening that tight band under your foot can make all the difference.</p>
+</div>
+</div>
+<div class="accordion-item border border-gray-300 rounded-xl mb-3 overflow-hidden bg-[#F7F8F6]" data-index="3">
+<div class="accordion-header flex justify-between items-center px-8 py-3 cursor-pointer select-none">
+<div class="flex items-center gap-3">
+<span class="accordion-icon">
+<img alt="Shoulder Pain" src="/cdn/shop/files/image_92.png?v=1762336927&amp;width=80"/>
+</span>
+<span class="accordion-title font-semibold">
+                  Shoulder Pain
+                </span>
+</div>
+<span class="accordion-toggle text-2xl leading-none">+</span>
+</div>
+<div class="accordion-content px-4 pb-4 hidden">
+<p>CastleFlexx helps open the chest and train shoulder mobility with controlled tension, so reaching overhead and moving through workouts feels more comfortable. Place your elbow into the hammock design. Subscribe to CastleFIT classes to learn upper body recovery and pain relief routines.</p>
+</div>
+</div>
+<div class="accordion-item border border-gray-300 rounded-xl mb-3 overflow-hidden bg-[#F7F8F6]" data-index="4">
+<div class="accordion-header flex justify-between items-center px-8 py-3 cursor-pointer select-none">
+<div class="flex items-center gap-3">
+<span class="accordion-icon">
+<img alt="High Blood Pressure" src="/cdn/shop/files/image_97.png?v=1762336927&amp;width=80"/>
+</span>
+<span class="accordion-title font-semibold">
+                  High Blood Pressure
+                </span>
+</div>
+<span class="accordion-toggle text-2xl leading-none">+</span>
+</div>
+<div class="accordion-content px-4 pb-4 hidden">
+<p>Stretching has been proven to lower blood pressure more effectively that brisk walking<br/>according to recent Europe studies published in 2022. A CastleFlexx session pairs well with slow breathing and a nightly wind-down routine, while you follow your clinician's plan daily.</p>
+</div>
+</div>
+<div class="accordion-item border border-gray-300 rounded-xl mb-3 overflow-hidden bg-[#F7F8F6]" data-index="5">
+<div class="accordion-header flex justify-between items-center px-8 py-3 cursor-pointer select-none">
+<div class="flex items-center gap-3">
+<span class="accordion-icon">
+<img alt="Knee Pain" src="/cdn/shop/files/image_90.png?v=1762336928&amp;width=80"/>
+</span>
+<span class="accordion-title font-semibold">
+                  Knee Pain
+                </span>
+</div>
+<span class="accordion-toggle text-2xl leading-none">+</span>
+</div>
+<div class="accordion-content px-4 pb-4 hidden">
+<p>Knees don't work in isolation: ankles, calves, quads, hamstrings, and hips all influence how the joint tracks and loads. CastleFlexx lets you improve lower-body flexibility with steady, repeatable tension, helping you address tightness above and below the knee where movement issues often start. Great for runners, lifters, and long desk days. If pain is sharp or persistent, get it checked. Need HEAT for your knee? Check out the Heat Edition.</p>
+</div>
+</div>
+<div class="accordion-item border border-gray-300 rounded-xl mb-3 overflow-hidden bg-[#F7F8F6]" data-index="6">
+<div class="accordion-header flex justify-between items-center px-8 py-3 cursor-pointer select-none">
+<div class="flex items-center gap-3">
+<span class="accordion-icon">
+<img alt="Tight Calves" src="/cdn/shop/files/image_94.png?v=1762336927&amp;width=80"/>
+</span>
+<span class="accordion-title font-semibold">
+                  Tight Calves
+                </span>
+</div>
+<span class="accordion-toggle text-2xl leading-none">+</span>
+</div>
+<div class="accordion-content px-4 pb-4 hidden">
+<p>You must treat your calves as part of the posterior chain, a calf stepper wont work because our muscles all connect and shouldn’t be treated in isolation in Dan Castle’s opinion. CastleFlexx elongates the muscles and tendons around, above and below the calf- that’s why so many consider it the best calf stretch they’ve ever experienced.</p>
+</div>
+</div>
+<div class="accordion-item border border-gray-300 rounded-xl mb-3 overflow-hidden bg-[#F7F8F6]" data-index="7">
+<div class="accordion-header flex justify-between items-center px-8 py-3 cursor-pointer select-none">
+<div class="flex items-center gap-3">
+<span class="accordion-icon">
+<img alt="Circulation Issues" src="/cdn/shop/files/image_96.png?v=1762336927&amp;width=80"/>
+</span>
+<span class="accordion-title font-semibold">
+                  Circulation Issues
+                </span>
+</div>
+<span class="accordion-toggle text-2xl leading-none">+</span>
+</div>
+<div class="accordion-content px-4 pb-4 hidden">
+<p>Long periods of sitting can make legs feel heavy and stiff. Gentle stretching and movement can help you feel mobile and refreshed. CastleFlexx makes it easy to work calves, hamstrings, and hips in a seated position, so your body feels better after long days.</p>
+</div>
+</div>
+<div class="accordion-item border border-gray-300 rounded-xl mb-3 overflow-hidden bg-[#F7F8F6]" data-index="8">
+<div class="accordion-header flex justify-between items-center px-8 py-3 cursor-pointer select-none">
+<div class="flex items-center gap-3">
+<span class="accordion-icon">
+<img alt="Tennis Elbow" src="/cdn/shop/files/image_95.png?v=1762336927&amp;width=80"/>
+</span>
+<span class="accordion-title font-semibold">
+                  Tennis Elbow
+                </span>
+</div>
+<span class="accordion-toggle text-2xl leading-none">+</span>
+</div>
+<div class="accordion-content px-4 pb-4 hidden">
+<p>Elbow flare-ups are often tied to overloaded forearms and gripping, not just the spot that hurts. CastleFlexx ( insert elbow into hammock) helps you lengthen the forearm-wrist chain and open the shoulders with less strain on your grip, so your body feels looser overall.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<style>
+    .image-hotspots {
+      display: none;
+  }
+  </style>
+</div>
+<!-- why -->
+{%- endif -%}
+<div class="luxury-live-why-wrap" id="luxury-live-why">
+<text-grid class="block relative bg-[#F7F8F6] py-10 px-4 lg:py-20 lg:px-10 overflow-hidden">
+<div class="flex justify-between mb-10 lg:mb-20">
+<h2 class="font-medium leading-[120%] text-[32px] lg:text-[40px] font-interRegular">
+            Why choose CastleFlexx Luxury?
+        </h2>
+<div class="hidden lg:flex items-center">
+<span aria-label="next slide" class="text-grid-prev cursor-pointer p-3" role="button" tabindex="0">
+<svg fill="none" height="19" viewbox="0 0 19 19" width="19" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 14.2773L6.75 9.02734L12 3.77734" stroke="#191919" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</span>
+<span aria-label="previous slide" class="text-grid-next cursor-pointer p-3" role="button" tabindex="0">
+<svg fill="none" height="19" viewbox="0 0 19 19" width="19" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.5 3.77734L12.75 9.02734L7.5 14.2773" stroke="#191919" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</span>
+</div>
+</div>
+<div class="swiper-wrapper">
+<div class="swiper-slide !flex items-start">
+<img alt="" class="w-[32px]" src="/cdn/shop/files/Icon.svg?v=1716554952"/>
+<div class="ml-2">
+<div class="font-bold font-interBold text-[16px] lg:text-[18px]">Patented Technology</div>
+<div class="mt-[10px] font-normal text-[14px] lg:text-base leading-[150%] text-[#191A1B] font-interRegular">CastleFlexx uses a patented design focused on comfort, control, and
+durability. Our design is backed by 3 USPTO patents and crafted from
+eco-friendly materials.</div>
+</div>
+</div>
+<div class="swiper-slide !flex items-start">
+<img alt="" class="w-[32px]" src="/cdn/shop/files/Icon_8b67edb5-0e4b-461f-8818-66405ea9b534.svg?v=1716554963"/>
+<div class="ml-2">
+<div class="font-bold font-interBold text-[16px] lg:text-[18px]">Full Body Stretching and Strengthening</div>
+<div class="mt-[10px] font-normal text-[14px] lg:text-base leading-[150%] text-[#191A1B] font-interRegular">Whether you're looking for stretching exercise equipment or a comprehensive stretch gym equipment, CastleFlexx offers full body stretching and strengthening capabilities. It's an ideal exercise equipment for stretching every part of your body.</div>
+</div>
+</div>
+<div class="swiper-slide !flex items-start">
+<img alt="" class="w-[32px]" src="/cdn/shop/files/Icon_77f37c9b-2411-42e4-bdfd-4d702a2e24b7.svg?v=1716554981"/>
+<div class="ml-2">
+<div class="font-bold font-interBold text-[16px] lg:text-[18px]">Customized Sizes for Perfect Fit</div>
+<div class="mt-[10px] font-normal text-[14px] lg:text-base leading-[150%] text-[#191A1B] font-interRegular">Understanding that one size doesn't fit all in stretching aids, we offer CastleFlexx stretching devices in Standard, Large, and XLarge sizes to cater to everyone's needs.</div>
+</div>
+</div>
+<div class="swiper-slide !flex items-start">
+<img alt="" class="w-[32px]" src="/cdn/shop/files/trophy-icon.svg?v=1717673402"/>
+<div class="ml-2">
+<div class="font-bold font-interBold text-[16px] lg:text-[18px]">Comfortable, Controlled Design</div>
+<div class="mt-[10px] font-normal text-[14px] lg:text-base leading-[150%] text-[#191A1B] font-interRegular">Designed to provide a more comfortable and controlled stretching
+experience.</div>
+</div>
+</div>
+<div class="swiper-slide !flex items-start">
+<img alt="" class="w-[32px]" src="/cdn/shop/files/yoga-icon.svg?v=1717673401"/>
+<div class="ml-2">
+<div class="font-bold font-interBold text-[16px] lg:text-[18px]">Versatile Design</div>
+<div class="mt-[10px] font-normal text-[14px] lg:text-base leading-[150%] text-[#191A1B] font-interRegular">Built for full-body stretching and strengthening routines at home or in the
+gym.</div>
+</div>
+</div>
+</div>
+<div class="swiper-pagination !relative lg:!hidden"></div>
+</text-grid>
+</div>
+<!-- results -->
+<section class="luxury-live-results-wrap" id="luxury-live-results">
+<section aria-label="CastleFit Membership" class="castlefit-results-section" style="
+    --cf-pt: 64px;
+    --cf-pb: 64px;
+    --cf-pt-m: 56px;
+    --cf-pb-m: 56px;
+  ">
+<div class="castlefit-inner container"><div class="castlefit-eyebrow">CastleFit Membership</div><h3 class="castlefit-heading">Start Your Recovery Today with CastleFIT</h3><p class="castlefit-subhead">Guided classes by pain area, age, and flexibility level help you know exactly where to start — and keep you using your device consistently.</p><div class="castlefit-cards"><div class="castlefit-card"><img alt="Woman using a resistance band for exercise" class="castlefit-card-img" height="800" loading="lazy" src="/cdn/shop/files/Frame_26_1.webp?v=1778783087&amp;width=800" srcset="/cdn/shop/files/Frame_26_1.webp?v=1778783087&amp;width=320 320w, /cdn/shop/files/Frame_26_1.webp?v=1778783087&amp;width=480 480w, /cdn/shop/files/Frame_26_1.webp?v=1778783087&amp;width=640 640w, /cdn/shop/files/Frame_26_1.webp?v=1778783087&amp;width=800 800w" style="object-position:43.164% 23.828%;" width="800"/>
+<div class="castlefit-card-body">
+<div class="castlefit-card-head">
+<div class="castlefit-card-num">1</div><h3 class="castlefit-card-title">Start with the routine that fits you</h3></div><p class="castlefit-card-text">Choose classes by pain area, age 65+, or flexibility level so you can begin with a plan that feels right from day one.</p></div>
+</div><div class="castlefit-card"><img alt="Illustration showing areas of the body affected by back pain, tight calves, and plantar fasciitis." class="castlefit-card-img" height="800" loading="lazy" src="/cdn/shop/files/Gemini_Generated_Image_kok5k5kok5k5kok5.webp?v=1778760212&amp;width=800" srcset="/cdn/shop/files/Gemini_Generated_Image_kok5k5kok5k5kok5.webp?v=1778760212&amp;width=320 320w, /cdn/shop/files/Gemini_Generated_Image_kok5k5kok5k5kok5.webp?v=1778760212&amp;width=480 480w, /cdn/shop/files/Gemini_Generated_Image_kok5k5kok5k5kok5.webp?v=1778760212&amp;width=640 640w, /cdn/shop/files/Gemini_Generated_Image_kok5k5kok5k5kok5.webp?v=1778760212&amp;width=800 800w" style="object-position:18.848% 61.23%;" width="800"/>
+<div class="castlefit-card-body">
+<div class="castlefit-card-head">
+<div class="castlefit-card-num">2</div><h3 class="castlefit-card-title">Classes for the pain areas people actually need help with</h3></div><p class="castlefit-card-text">Targeted routines for back pain, tight calves, and plantar fasciitis — so you can choose the area that matters most and start with the right class.</p></div>
+</div><div class="castlefit-card"><img alt="Women exercising on pilates equipment with CasteFlexx" class="castlefit-card-img" height="800" loading="lazy" src="/cdn/shop/files/Frame_25.webp?v=1778760212&amp;width=800" srcset="/cdn/shop/files/Frame_25.webp?v=1778760212&amp;width=320 320w, /cdn/shop/files/Frame_25.webp?v=1778760212&amp;width=480 480w, /cdn/shop/files/Frame_25.webp?v=1778760212&amp;width=640 640w, /cdn/shop/files/Frame_25.webp?v=1778760212&amp;width=800 800w" style="object-position:0.928% 51.709%;" width="800"/>
+<div class="castlefit-card-body">
+<div class="castlefit-card-head">
+<div class="castlefit-card-num">3</div><h3 class="castlefit-card-title">Built for beginners, 65+, and real life</h3></div><p class="castlefit-card-text">From gentle seated flows to targeted routines, CastleFIT helps more people feel comfortable using their CastleFlexx.</p></div>
+</div></div><div class="castlefit-trust"><div class="castlefit-trust-item"><svg aria-hidden="true" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.2 4.3 12.3l.7-4.1-3-2.9 4.2-.7L8 1z" fill="currentColor"></path></svg><span>100+ guided classes</span>
+</div><div class="castlefit-trust-item"><svg aria-hidden="true" fill="none" height="16" viewbox="0 0 16 16" width="16"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 4.5v4l2.5 1.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"></path></svg><span>65+ routines</span>
+</div><div class="castlefit-trust-item"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg><span>Targeted by pain area</span>
+</div><div class="castlefit-trust-item"><svg aria-hidden="true" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="M2.5 8.5l3.5 3.5 7.5-7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg><span>{{ section.settings.refund_label }}</span>
+</div></div><div class="castlefit-cta-wrap">
+<a class="font-semibold tracking-normal px-3 py-1 z-10 flex gap-1 items-center button-light-blue text-base h-[3rem] hover:border hover:border-solid hover:border-lightBlue400 hover:transition-all transition-all relative mx-auto" href="/products/castlefit">
+          Add CastleFit to Your Order
+        </a>
+</div></div>
+</section>
+</section>
+<!-- membership -->
+<div class="luxury-live-membership-wrap">
+<style>
+	#luxury-live-membership {
+		padding-top:40px;
+		padding-bottom: 80px
+	}
+
+  #luxury-live-membership .cta-wrapper {
+		margin-top:32px;
+  }
+
+	@media screen and (min-width: 768px) {
+		#luxury-live-membership {
+			padding-top:24px;
+			padding-bottom: 80px
+		}
+
+		#luxury-live-membership .cta-wrapper {
+		  margin-top:32px;
+	  }
+	}
+</style>
+<section class="px-4 lg:px-20" id="luxury-live-membership" style="background-color: #bacadd;">
+<div class="lg:max-w-[666px] m-auto">
+<div class="text-center uppercase text-[10px] lg:text-[12px] font-medium text-[#191A1B]">Take Our CastleFlexx Quiz</div>
+<h2 class="text-[#191A1B] text-[32px] font-medium lg:text-[40px] text-center leading-[120%]">Find Your Device</h2>
+<div class="mt-4 text-center text-[14px] lg:text-[16px] font-normal leading-[150%] text-steelGrey500">Need help finding which CastleFlexx device is right for you? Take our brief quiz to learn which device is best designed to address your specific wants and needs</div>
+<div class="cta-wrapper flex justify-center space-x-4">
+<a aria-label="Learn more about training" class="button-primary min-w-[125px] items-center tracking-[0.7px] lg:tracking-[0.8px] !inline-flex justify-center" href="/pages/find-your-device">Take Quiz</a>
+</div>
+</div>
+</section>
+</div>
+<!-- faq -->
+<section class="luxury-live-faq-wrap" id="luxury-live-faq">
+<section>
+<div class="faq-sec pt-[30px] pb-20 px-4 lg:p-20">
+<div class="mb-10">
+</div>
+<div class="accordion-container-js grid gap-4 lg:max-w-[896px] lg:mx-auto">
+<accordion-component class="accordion-component bg-netural200 rounded-[4px] px-4 cursor-pointer">
+<div aria-controls="accordion-content-how-is-this-better-than-typical-stretch-straps" aria-expanded="false" class="accordion-component__title relative flex justify-between items-center py-2" role="button" tabindex="0">
+<h2 class="text-[18px] font-medium leading-[150%] steelGrey500">
+        How is this better than typical stretch straps?
+      </h2>
+<span class="accordion-component__plus">
+<svg fill="none" height="25" viewbox="0 0 25 25" width="25" xmlns="http://www.w3.org/2000/svg">
+<g id="plus-sm">
+<path d="M12.0371 6.5V12.5M12.0371 12.5V18.5M12.0371 12.5H18.0371M12.0371 12.5L6.03711 12.5" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</g>
+</svg>
+</span>
+<span class="accordion-component__minus hidden">
+<svg fill="none" height="33" viewbox="0 0 32 33" width="32" xmlns="http://www.w3.org/2000/svg">
+<g id="minus-sm">
+<path d="M24 16.5H8" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+</svg>
+</span>
+</div>
+<div class="accordion-component__content h-0 overflow-hidden transition-all duration-300" id="accordion-content-how-is-this-better-than-typical-stretch-straps">
+<div class="accordion-component__content-inner text-[16px] font-normal leading-[150%] steelGrey500 pt-1 pb-3 pr-8">
+<p>CastleFlexx combines a patented foot hammock with a weighted mobility bar for a more comfortable, controlled stretching experience.</p>
+</div>
+</div>
+</accordion-component>
+<accordion-component class="accordion-component bg-netural200 rounded-[4px] px-4 cursor-pointer">
+<div aria-controls="accordion-content-i-have-limited-hand-strength-will-this-work-better-for-me-than-a-stretch-band" aria-expanded="false" class="accordion-component__title relative flex justify-between items-center py-2" role="button" tabindex="0">
+<h2 class="text-[18px] font-medium leading-[150%] steelGrey500">
+        I have limited hand strength; will this work better for me than a stretch band?
+      </h2>
+<span class="accordion-component__plus">
+<svg fill="none" height="25" viewbox="0 0 25 25" width="25" xmlns="http://www.w3.org/2000/svg">
+<g id="plus-sm">
+<path d="M12.0371 6.5V12.5M12.0371 12.5V18.5M12.0371 12.5H18.0371M12.0371 12.5L6.03711 12.5" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</g>
+</svg>
+</span>
+<span class="accordion-component__minus hidden">
+<svg fill="none" height="33" viewbox="0 0 32 33" width="32" xmlns="http://www.w3.org/2000/svg">
+<g id="minus-sm">
+<path d="M24 16.5H8" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+</svg>
+</span>
+</div>
+<div class="accordion-component__content h-0 overflow-hidden transition-all duration-300" id="accordion-content-i-have-limited-hand-strength-will-this-work-better-for-me-than-a-stretch-band">
+<div class="accordion-component__content-inner text-[16px] font-normal leading-[150%] steelGrey500 pt-1 pb-3 pr-8">
+<p>Many customers find the bar easier and more comfortable to hold than rope-style straps, and the device can also be used in a seated position.</p>
+</div>
+</div>
+</accordion-component>
+<accordion-component class="accordion-component bg-netural200 rounded-[4px] px-4 cursor-pointer">
+<div aria-controls="accordion-content-ok-i-get-that-so-cant-i-just-use-a-towel" aria-expanded="false" class="accordion-component__title relative flex justify-between items-center py-2" role="button" tabindex="0">
+<h2 class="text-[18px] font-medium leading-[150%] steelGrey500">
+        Ok, I get that, so can't I just use a towel?
+      </h2>
+<span class="accordion-component__plus">
+<svg fill="none" height="25" viewbox="0 0 25 25" width="25" xmlns="http://www.w3.org/2000/svg">
+<g id="plus-sm">
+<path d="M12.0371 6.5V12.5M12.0371 12.5V18.5M12.0371 12.5H18.0371M12.0371 12.5L6.03711 12.5" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</g>
+</svg>
+</span>
+<span class="accordion-component__minus hidden">
+<svg fill="none" height="33" viewbox="0 0 32 33" width="32" xmlns="http://www.w3.org/2000/svg">
+<g id="minus-sm">
+<path d="M24 16.5H8" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+</svg>
+</span>
+</div>
+<div class="accordion-component__content h-0 overflow-hidden transition-all duration-300" id="accordion-content-ok-i-get-that-so-cant-i-just-use-a-towel">
+<div class="accordion-component__content-inner text-[16px] font-normal leading-[150%] steelGrey500 pt-1 pb-3 pr-8">
+<p>The use of a towel is simply not effective because the anchor point at the heel is poor and the foot (and therefore the leg) is not secured properly. The CastleFlexx has comfortable handles that provide a secure grip for a steady pull; a towel offers nothing more than an inconsistent amount of material which can be difficult to hold and maintain. Try stretching your hips, hamstrings or lats with a towel, and we are sure you will agree that the CastleFlexx is the most fun and effective stretch you’ve ever experienced!</p>
+</div>
+</div>
+</accordion-component>
+<accordion-component class="accordion-component bg-netural200 rounded-[4px] px-4 cursor-pointer">
+<div aria-controls="accordion-content-will-i-like-castleflexx-and-if-not-can-i-send-it-back" aria-expanded="false" class="accordion-component__title relative flex justify-between items-center py-2" role="button" tabindex="0">
+<h2 class="text-[18px] font-medium leading-[150%] steelGrey500">
+        Will I like CastleFlexx and if not, can I send it back?
+      </h2>
+<span class="accordion-component__plus">
+<svg fill="none" height="25" viewbox="0 0 25 25" width="25" xmlns="http://www.w3.org/2000/svg">
+<g id="plus-sm">
+<path d="M12.0371 6.5V12.5M12.0371 12.5V18.5M12.0371 12.5H18.0371M12.0371 12.5L6.03711 12.5" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</g>
+</svg>
+</span>
+<span class="accordion-component__minus hidden">
+<svg fill="none" height="33" viewbox="0 0 32 33" width="32" xmlns="http://www.w3.org/2000/svg">
+<g id="minus-sm">
+<path d="M24 16.5H8" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+</svg>
+</span>
+</div>
+<div class="accordion-component__content h-0 overflow-hidden transition-all duration-300" id="accordion-content-will-i-like-castleflexx-and-if-not-can-i-send-it-back">
+<div class="accordion-component__content-inner text-[16px] font-normal leading-[150%] steelGrey500 pt-1 pb-3 pr-8">
+<p>Yes (USA) and No: UK, EU and Canada) You have 30 days to notify us that you would like return your device. With Redo insurance included in your purchase you are allowed free returns and size exchanges with instant refunds. <br/><br/>If you used hsa/fsa funds , refunds take slightly longer (approx 7 business days). With a less than half percent return rate.</p>
+</div>
+</div>
+</accordion-component>
+<accordion-component class="accordion-component bg-netural200 rounded-[4px] px-4 cursor-pointer">
+<div aria-controls="accordion-content-what-is-the-difference-between-the-luxury-vs-sport" aria-expanded="false" class="accordion-component__title relative flex justify-between items-center py-2" role="button" tabindex="0">
+<h2 class="text-[18px] font-medium leading-[150%] steelGrey500">
+        What is the difference between the Luxury Vs Sport?
+      </h2>
+<span class="accordion-component__plus">
+<svg fill="none" height="25" viewbox="0 0 25 25" width="25" xmlns="http://www.w3.org/2000/svg">
+<g id="plus-sm">
+<path d="M12.0371 6.5V12.5M12.0371 12.5V18.5M12.0371 12.5H18.0371M12.0371 12.5L6.03711 12.5" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</g>
+</svg>
+</span>
+<span class="accordion-component__minus hidden">
+<svg fill="none" height="33" viewbox="0 0 32 33" width="32" xmlns="http://www.w3.org/2000/svg">
+<g id="minus-sm">
+<path d="M24 16.5H8" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+</svg>
+</span>
+</div>
+<div class="accordion-component__content h-0 overflow-hidden transition-all duration-300" id="accordion-content-what-is-the-difference-between-the-luxury-vs-sport">
+<div class="accordion-component__content-inner text-[16px] font-normal leading-[150%] steelGrey500 pt-1 pb-3 pr-8">
+<p>Both are globally patented and allow for full body passive stretching. The Sport is lighter and more durable.<br/><br/>The Luxury allows for passive and active stretching and has cork handles with a removable 2lb magnetic weight system which allows you to not have to pull at all.</p>
+</div>
+</div>
+</accordion-component>
+<accordion-component class="accordion-component bg-netural200 rounded-[4px] px-4 cursor-pointer">
+<div aria-controls="accordion-content-why-is-the-castleflexx-better-than-traditional-red-and-black-colored-stretching-devices-that-use-velcro-strap-enclosures" aria-expanded="false" class="accordion-component__title relative flex justify-between items-center py-2" role="button" tabindex="0">
+<h2 class="text-[18px] font-medium leading-[150%] steelGrey500">
+        Why is the CastleFlexx better than traditional red and black colored stretching devices that use velcro strap enclosures?
+      </h2>
+<span class="accordion-component__plus">
+<svg fill="none" height="25" viewbox="0 0 25 25" width="25" xmlns="http://www.w3.org/2000/svg">
+<g id="plus-sm">
+<path d="M12.0371 6.5V12.5M12.0371 12.5V18.5M12.0371 12.5H18.0371M12.0371 12.5L6.03711 12.5" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</g>
+</svg>
+</span>
+<span class="accordion-component__minus hidden">
+<svg fill="none" height="33" viewbox="0 0 32 33" width="32" xmlns="http://www.w3.org/2000/svg">
+<g id="minus-sm">
+<path d="M24 16.5H8" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+</svg>
+</span>
+</div>
+<div class="accordion-component__content h-0 overflow-hidden transition-all duration-300" id="accordion-content-why-is-the-castleflexx-better-than-traditional-red-and-black-colored-stretching-devices-that-use-velcro-strap-enclosures">
+<div class="accordion-component__content-inner text-[16px] font-normal leading-[150%] steelGrey500 pt-1 pb-3 pr-8">
+<p>CastleFlexx is velcro-free and does not require any strapping in or out.<br/><br/>CastleFlexx has a patented handlebar with optional magnetic weights that provides a controlled comfortable stretch and it wont slip out of your hands like rope straps can. CastleFlexx can be used sitting, standing, or laying down. CastleFlexx is designed to focus on BOTH mobility and flexibility AND you will ALSO get a natural bicep workout while using the device while gripping the bar on both sides.</p>
+</div>
+</div>
+</accordion-component>
+<accordion-component class="accordion-component bg-netural200 rounded-[4px] px-4 cursor-pointer">
+<div aria-controls="accordion-content-why-is-castleflexx-used-by-pro-athletes-and-what-makes-it-so-unique" aria-expanded="false" class="accordion-component__title relative flex justify-between items-center py-2" role="button" tabindex="0">
+<h2 class="text-[18px] font-medium leading-[150%] steelGrey500">
+        Why is CastleFlexx used by pro athletes and what makes it so unique?
+      </h2>
+<span class="accordion-component__plus">
+<svg fill="none" height="25" viewbox="0 0 25 25" width="25" xmlns="http://www.w3.org/2000/svg">
+<g id="plus-sm">
+<path d="M12.0371 6.5V12.5M12.0371 12.5V18.5M12.0371 12.5H18.0371M12.0371 12.5L6.03711 12.5" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</g>
+</svg>
+</span>
+<span class="accordion-component__minus hidden">
+<svg fill="none" height="33" viewbox="0 0 32 33" width="32" xmlns="http://www.w3.org/2000/svg">
+<g id="minus-sm">
+<path d="M24 16.5H8" id="Icon" stroke="rgba(62, 64, 68, 1)" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+</svg>
+</span>
+</div>
+<div class="accordion-component__content h-0 overflow-hidden transition-all duration-300" id="accordion-content-why-is-castleflexx-used-by-pro-athletes-and-what-makes-it-so-unique">
+<div class="accordion-component__content-inner text-[16px] font-normal leading-[150%] steelGrey500 pt-1 pb-3 pr-8">
+<p>CastleFlexx is used by athletes across many sports because it supports consistent mobility and flexibility work.</p>
+</div>
+</div>
+</accordion-component>
+</div>
+</div>
+</section>
+</section>
+</div>
+<script src="{{ 'luxury-live.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Luxury live: below fold",
+  "settings": [
+    {
+      "type": "text",
+      "id": "refund_label",
+      "label": "Refund label (CastleFit results strip)",
+      "default": "60 Day Full Refund"
+    }
+  ]
+}
+{% endschema %}
