@@ -240,216 +240,6 @@
         "section_scheme": "store"
       }
     },
-    "scrolling_banner_7wCdcp": {
-      "type": "scrolling-banner",
-      "blocks": {
-        "icon_HdrAAr": {
-          "type": "icon",
-          "settings": {
-            "icon": "another_icon",
-            "another_icon": "sulfate free",
-            "custom_icon": "",
-            "height_icon": 35,
-            "spacing_left": 0,
-            "spacing_right": 0,
-            "spacing_left_mobile": 0,
-            "spacing_right_mobile": 0
-          }
-        },
-        "button_HPjB9F": {
-          "type": "button",
-          "settings": {
-            "button_label": "Lab Tested",
-            "button_link": "shopify://pages/lab-results",
-            "open_new_window": false,
-            "show_button_style": "text-link",
-            "spacing_left": 0,
-            "spacing_right": 0,
-            "spacing_left_mobile": 0,
-            "spacing_right_mobile": 0,
-            "block_scheme": "section",
-            "color_button": "rgba(0,0,0,0)",
-            "color_text_button": "rgba(0,0,0,0)",
-            "color_button_hover": "rgba(0,0,0,0)",
-            "color_text_button_hover": "rgba(0,0,0,0)",
-            "color_button_secondary": "rgba(0,0,0,0)",
-            "secondary_button_text": "rgba(0,0,0,0)",
-            "colors_text_link": "#191A1B",
-            "color_button_dark": "rgba(0,0,0,0)",
-            "color_text_button_dark": "rgba(0,0,0,0)",
-            "color_button_hover_dark": "rgba(0,0,0,0)",
-            "color_text_button_hover_dark": "rgba(0,0,0,0)",
-            "color_button_secondary_dark": "rgba(0,0,0,0)",
-            "secondary_button_text_dark": "rgba(0,0,0,0)",
-            "colors_text_link_dark": "rgba(0,0,0,0)"
-          }
-        },
-        "text_UxHFF6": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "Lab Tested",
-            "highlight_type": "underline",
-            "text_size": 140,
-            "text_color": "primary",
-            "spacing_left": 0,
-            "spacing_right": 0,
-            "spacing_left_mobile": 0,
-            "spacing_right_mobile": 0
-          }
-        },
-        "icon_GyQFen": {
-          "type": "icon",
-          "settings": {
-            "icon": "star",
-            "another_icon": "",
-            "custom_icon": "",
-            "height_icon": 35,
-            "spacing_left": 0,
-            "spacing_right": 0,
-            "spacing_left_mobile": 0,
-            "spacing_right_mobile": 0
-          }
-        },
-        "text_efQKTw": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "Patented Innovation",
-            "highlight_type": "underline",
-            "text_size": 140,
-            "text_color": "primary",
-            "spacing_left": 0,
-            "spacing_right": 0,
-            "spacing_left_mobile": 0,
-            "spacing_right_mobile": 0
-          }
-        },
-        "button_ANWrFV": {
-          "type": "button",
-          "settings": {
-            "button_label": "Patented Innovation",
-            "button_link": "shopify://pages/patents",
-            "open_new_window": false,
-            "show_button_style": "text-link",
-            "spacing_left": 0,
-            "spacing_right": 0,
-            "spacing_left_mobile": 0,
-            "spacing_right_mobile": 0,
-            "block_scheme": "section",
-            "color_button": "rgba(0,0,0,0)",
-            "color_text_button": "rgba(0,0,0,0)",
-            "color_button_hover": "rgba(0,0,0,0)",
-            "color_text_button_hover": "rgba(0,0,0,0)",
-            "color_button_secondary": "rgba(0,0,0,0)",
-            "secondary_button_text": "rgba(0,0,0,0)",
-            "colors_text_link": "#191A1B",
-            "color_button_dark": "rgba(0,0,0,0)",
-            "color_text_button_dark": "rgba(0,0,0,0)",
-            "color_button_hover_dark": "rgba(0,0,0,0)",
-            "color_text_button_hover_dark": "rgba(0,0,0,0)",
-            "color_button_secondary_dark": "rgba(0,0,0,0)",
-            "secondary_button_text_dark": "rgba(0,0,0,0)",
-            "colors_text_link_dark": "rgba(0,0,0,0)"
-          }
-        },
-        "icon_NK6maN": {
-          "type": "icon",
-          "settings": {
-            "icon": "another_icon",
-            "another_icon": "certificates of authenticity",
-            "custom_icon": "",
-            "height_icon": 35,
-            "spacing_left": 0,
-            "spacing_right": 0,
-            "spacing_left_mobile": 0,
-            "spacing_right_mobile": 0
-          }
-        },
-        "button_MNETzg": {
-          "type": "button",
-          "settings": {
-            "button_label": "Award Winning",
-            "button_link": "shopify://pages/about-us",
-            "open_new_window": false,
-            "show_button_style": "text-link",
-            "spacing_left": 0,
-            "spacing_right": 0,
-            "spacing_left_mobile": 0,
-            "spacing_right_mobile": 0,
-            "block_scheme": "section",
-            "color_button": "rgba(0,0,0,0)",
-            "color_text_button": "rgba(0,0,0,0)",
-            "color_button_hover": "rgba(0,0,0,0)",
-            "color_text_button_hover": "rgba(0,0,0,0)",
-            "color_button_secondary": "rgba(0,0,0,0)",
-            "secondary_button_text": "rgba(0,0,0,0)",
-            "colors_text_link": "#191A1B",
-            "color_button_dark": "rgba(0,0,0,0)",
-            "color_text_button_dark": "rgba(0,0,0,0)",
-            "color_button_hover_dark": "rgba(0,0,0,0)",
-            "color_text_button_hover_dark": "rgba(0,0,0,0)",
-            "color_button_secondary_dark": "rgba(0,0,0,0)",
-            "secondary_button_text_dark": "rgba(0,0,0,0)",
-            "colors_text_link_dark": "rgba(0,0,0,0)"
-          }
-        },
-        "text_6BdP3d": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "Award Winning",
-            "highlight_type": "underline",
-            "text_size": 140,
-            "text_color": "primary",
-            "spacing_left": 0,
-            "spacing_right": 0,
-            "spacing_left_mobile": 0,
-            "spacing_right_mobile": 0
-          }
-        }
-      },
-      "block_order": [
-        "icon_HdrAAr",
-        "button_HPjB9F",
-        "text_UxHFF6",
-        "icon_GyQFen",
-        "text_efQKTw",
-        "button_ANWrFV",
-        "icon_NK6maN",
-        "button_MNETzg",
-        "text_6BdP3d"
-      ],
-      "custom_css": [
-        ".button-text {font-size: 18px;}"
-      ],
-      "name": "t:sections.scrolling_promotion.name",
-      "settings": {
-        "show_border": false,
-        "speed": 20,
-        "direction": "right",
-        "pause_hover": true,
-        "enable_rotating_effect": false,
-        "overlay_opacity": 0,
-        "space_block": 70,
-        "desktop_height": "750px",
-        "padding_top": 16,
-        "padding_bottom": 24,
-        "space_block_mobile": 40,
-        "mobile_height": "500px",
-        "padding_top_mobile": 12,
-        "padding_bottom_mobile": 20,
-        "section_scheme": "store",
-        "bg_light": "#f7f8f6",
-        "color_text_light": "rgba(0,0,0,0)",
-        "color_text_light_2": "rgba(0,0,0,0)",
-        "color_heading_highlight_light": "rgba(0,0,0,0)",
-        "bg_dark": "rgba(0,0,0,0)",
-        "color_text_dark": "rgba(0,0,0,0)",
-        "color_text_dark_2": "rgba(0,0,0,0)",
-        "color_heading_highlight_dark": "rgba(0,0,0,0)"
-      }
-    },
     "slideshow_9P86A8": {
       "type": "slideshow",
       "blocks": {
@@ -930,7 +720,7 @@
         "padding_full_width": false,
         "edge_style": "square",
         "padding_top": 0,
-        "padding_bottom": 0,
+        "padding_bottom": 60,
         "min_columns_mobile": "1",
         "spacing_mobile": 2,
         "height_mobile": 400,
@@ -938,7 +728,7 @@
         "full_width_mobile": true,
         "edge_style_mobile": "square",
         "padding_top_mobile": 0,
-        "padding_bottom_mobile": 0,
+        "padding_bottom_mobile": 40,
         "section_scheme": "store",
         "background_color_light": "rgba(0,0,0,0)",
         "heading_color_light": "rgba(0,0,0,0)",
@@ -948,6 +738,216 @@
         "heading_color_dark": "rgba(0,0,0,0)",
         "heading_highlight_color_dark": "rgba(0,0,0,0)",
         "text_color_dark": "rgba(0,0,0,0)"
+      }
+    },
+    "scrolling_banner_7wCdcp": {
+      "type": "scrolling-banner",
+      "blocks": {
+        "icon_HdrAAr": {
+          "type": "icon",
+          "settings": {
+            "icon": "another_icon",
+            "another_icon": "sulfate free",
+            "custom_icon": "",
+            "height_icon": 35,
+            "spacing_left": 0,
+            "spacing_right": 0,
+            "spacing_left_mobile": 0,
+            "spacing_right_mobile": 0
+          }
+        },
+        "button_HPjB9F": {
+          "type": "button",
+          "settings": {
+            "button_label": "Lab Tested",
+            "button_link": "shopify://pages/lab-results",
+            "open_new_window": false,
+            "show_button_style": "text-link",
+            "spacing_left": 0,
+            "spacing_right": 0,
+            "spacing_left_mobile": 0,
+            "spacing_right_mobile": 0,
+            "block_scheme": "section",
+            "color_button": "rgba(0,0,0,0)",
+            "color_text_button": "rgba(0,0,0,0)",
+            "color_button_hover": "rgba(0,0,0,0)",
+            "color_text_button_hover": "rgba(0,0,0,0)",
+            "color_button_secondary": "rgba(0,0,0,0)",
+            "secondary_button_text": "rgba(0,0,0,0)",
+            "colors_text_link": "#191A1B",
+            "color_button_dark": "rgba(0,0,0,0)",
+            "color_text_button_dark": "rgba(0,0,0,0)",
+            "color_button_hover_dark": "rgba(0,0,0,0)",
+            "color_text_button_hover_dark": "rgba(0,0,0,0)",
+            "color_button_secondary_dark": "rgba(0,0,0,0)",
+            "secondary_button_text_dark": "rgba(0,0,0,0)",
+            "colors_text_link_dark": "rgba(0,0,0,0)"
+          }
+        },
+        "text_UxHFF6": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Lab Tested",
+            "highlight_type": "underline",
+            "text_size": 140,
+            "text_color": "primary",
+            "spacing_left": 0,
+            "spacing_right": 0,
+            "spacing_left_mobile": 0,
+            "spacing_right_mobile": 0
+          }
+        },
+        "icon_GyQFen": {
+          "type": "icon",
+          "settings": {
+            "icon": "star",
+            "another_icon": "",
+            "custom_icon": "",
+            "height_icon": 35,
+            "spacing_left": 0,
+            "spacing_right": 0,
+            "spacing_left_mobile": 0,
+            "spacing_right_mobile": 0
+          }
+        },
+        "text_efQKTw": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Patented Innovation",
+            "highlight_type": "underline",
+            "text_size": 140,
+            "text_color": "primary",
+            "spacing_left": 0,
+            "spacing_right": 0,
+            "spacing_left_mobile": 0,
+            "spacing_right_mobile": 0
+          }
+        },
+        "button_ANWrFV": {
+          "type": "button",
+          "settings": {
+            "button_label": "Patented Innovation",
+            "button_link": "shopify://pages/patents",
+            "open_new_window": false,
+            "show_button_style": "text-link",
+            "spacing_left": 0,
+            "spacing_right": 0,
+            "spacing_left_mobile": 0,
+            "spacing_right_mobile": 0,
+            "block_scheme": "section",
+            "color_button": "rgba(0,0,0,0)",
+            "color_text_button": "rgba(0,0,0,0)",
+            "color_button_hover": "rgba(0,0,0,0)",
+            "color_text_button_hover": "rgba(0,0,0,0)",
+            "color_button_secondary": "rgba(0,0,0,0)",
+            "secondary_button_text": "rgba(0,0,0,0)",
+            "colors_text_link": "#191A1B",
+            "color_button_dark": "rgba(0,0,0,0)",
+            "color_text_button_dark": "rgba(0,0,0,0)",
+            "color_button_hover_dark": "rgba(0,0,0,0)",
+            "color_text_button_hover_dark": "rgba(0,0,0,0)",
+            "color_button_secondary_dark": "rgba(0,0,0,0)",
+            "secondary_button_text_dark": "rgba(0,0,0,0)",
+            "colors_text_link_dark": "rgba(0,0,0,0)"
+          }
+        },
+        "icon_NK6maN": {
+          "type": "icon",
+          "settings": {
+            "icon": "another_icon",
+            "another_icon": "certificates of authenticity",
+            "custom_icon": "",
+            "height_icon": 35,
+            "spacing_left": 0,
+            "spacing_right": 0,
+            "spacing_left_mobile": 0,
+            "spacing_right_mobile": 0
+          }
+        },
+        "button_MNETzg": {
+          "type": "button",
+          "settings": {
+            "button_label": "Award Winning",
+            "button_link": "shopify://pages/about-us",
+            "open_new_window": false,
+            "show_button_style": "text-link",
+            "spacing_left": 0,
+            "spacing_right": 0,
+            "spacing_left_mobile": 0,
+            "spacing_right_mobile": 0,
+            "block_scheme": "section",
+            "color_button": "rgba(0,0,0,0)",
+            "color_text_button": "rgba(0,0,0,0)",
+            "color_button_hover": "rgba(0,0,0,0)",
+            "color_text_button_hover": "rgba(0,0,0,0)",
+            "color_button_secondary": "rgba(0,0,0,0)",
+            "secondary_button_text": "rgba(0,0,0,0)",
+            "colors_text_link": "#191A1B",
+            "color_button_dark": "rgba(0,0,0,0)",
+            "color_text_button_dark": "rgba(0,0,0,0)",
+            "color_button_hover_dark": "rgba(0,0,0,0)",
+            "color_text_button_hover_dark": "rgba(0,0,0,0)",
+            "color_button_secondary_dark": "rgba(0,0,0,0)",
+            "secondary_button_text_dark": "rgba(0,0,0,0)",
+            "colors_text_link_dark": "rgba(0,0,0,0)"
+          }
+        },
+        "text_6BdP3d": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Award Winning",
+            "highlight_type": "underline",
+            "text_size": 140,
+            "text_color": "primary",
+            "spacing_left": 0,
+            "spacing_right": 0,
+            "spacing_left_mobile": 0,
+            "spacing_right_mobile": 0
+          }
+        }
+      },
+      "block_order": [
+        "icon_HdrAAr",
+        "button_HPjB9F",
+        "text_UxHFF6",
+        "icon_GyQFen",
+        "text_efQKTw",
+        "button_ANWrFV",
+        "icon_NK6maN",
+        "button_MNETzg",
+        "text_6BdP3d"
+      ],
+      "custom_css": [
+        ".button-text {font-size: 18px;}"
+      ],
+      "name": "t:sections.scrolling_promotion.name",
+      "settings": {
+        "show_border": false,
+        "speed": 20,
+        "direction": "right",
+        "pause_hover": true,
+        "enable_rotating_effect": false,
+        "overlay_opacity": 0,
+        "space_block": 70,
+        "desktop_height": "750px",
+        "padding_top": 16,
+        "padding_bottom": 24,
+        "space_block_mobile": 40,
+        "mobile_height": "500px",
+        "padding_top_mobile": 12,
+        "padding_bottom_mobile": 20,
+        "section_scheme": "store",
+        "bg_light": "#f7f8f6",
+        "color_text_light": "rgba(0,0,0,0)",
+        "color_text_light_2": "rgba(0,0,0,0)",
+        "color_heading_highlight_light": "rgba(0,0,0,0)",
+        "bg_dark": "rgba(0,0,0,0)",
+        "color_text_dark": "rgba(0,0,0,0)",
+        "color_text_dark_2": "rgba(0,0,0,0)",
+        "color_heading_highlight_dark": "rgba(0,0,0,0)"
       }
     },
     "rich_text_N6F4mN": {
@@ -984,11 +984,11 @@
         "content_alignment": "center",
         "show_section_divider": false,
         "make_full_page_width": false,
-        "padding_top": 80,
+        "padding_top": 60,
         "padding_bottom": 0,
         "content_alignment_mobile": "center",
         "show_section_divider_mobile": false,
-        "padding_top_mobile": 60,
+        "padding_top_mobile": 40,
         "padding_bottom_mobile": 20,
         "section_scheme": "store",
         "heading_light": "rgba(0,0,0,0)",
@@ -2117,10 +2117,10 @@
   "order": [
     "4c9e1af5-c4c0-48cf-b771-49029eedd24f",
     "featured_collection_zz4qgi",
-    "scrolling_banner_7wCdcp",
     "slideshow_9P86A8",
     "rich_text_yCPb8t",
     "media_gallery_B3NkJH",
+    "scrolling_banner_7wCdcp",
     "rich_text_N6F4mN",
     "multicolumn_rxMYDJ",
     "image_hotspot_q6W8qx",
