@@ -121,6 +121,55 @@
         "section_scheme": "store"
       }
     },
+    "choose_your_device_7MQkQX": {
+      "type": "choose-your-device",
+      "blocks": {
+        "device_QaKGhY": {
+          "type": "device",
+          "settings": {
+            "product": "heat",
+            "hide_icons": false
+          }
+        },
+        "device_Qap3ML": {
+          "type": "device",
+          "settings": {
+            "product": "castle-flexx",
+            "hide_icons": false
+          }
+        },
+        "device_FChQfJ": {
+          "type": "device",
+          "settings": {
+            "product": "castleflexx-sport",
+            "hide_icons": false
+          }
+        }
+      },
+      "block_order": [
+        "device_QaKGhY",
+        "device_Qap3ML",
+        "device_FChQfJ"
+      ],
+      "custom_css": [
+        "h2 {font-weight: 500;}",
+        "p {color: #191a1b;}"
+      ],
+      "name": "Choose your device",
+      "settings": {
+        "heading": "Choose Your Device",
+        "heading_level": "h2",
+        "subheading": "Three ways to experience the CastleFlexx difference. Choose the design that matches the way you stretch, train, and recover.",
+        "mobile_layout": "stacked",
+        "enable_card_link": true,
+        "button_label_single": "Add to Cart",
+        "button_label_multi": "Add to Cart",
+        "desktop_padding_top": 80,
+        "desktop_padding_bottom": 80,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40
+      }
+    },
     "featured_collection_zz4qgi": {
       "type": "featured-collection",
       "blocks": {
@@ -189,6 +238,7 @@
       "block_order": [
         "collection_zUXtpp"
       ],
+      "disabled": true,
       "name": "t:sections.featured-collection.name",
       "settings": {
         "title": "Best Sellers",
@@ -2116,6 +2166,7 @@
   },
   "order": [
     "4c9e1af5-c4c0-48cf-b771-49029eedd24f",
+    "choose_your_device_7MQkQX",
     "featured_collection_zz4qgi",
     "slideshow_9P86A8",
     "rich_text_yCPb8t",
