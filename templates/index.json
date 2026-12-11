@@ -225,7 +225,7 @@
       ],
       "custom_css": [
         ".font-medium {font-weight: 300;}",
-        "@media screen and (max-width: 1024px) {h2 {font-size: 32px; } .font-medium {padding-top: 12px; }}"
+        "@media screen and (max-width: 1024px) {h2 {font-size: 30px; } .font-medium {padding-top: 12px; }}"
       ],
       "name": "t:sections.image-with-text.name",
       "settings": {
