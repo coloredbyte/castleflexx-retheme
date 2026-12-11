@@ -937,7 +937,7 @@
         "padding_bottom": 24,
         "space_block_mobile": 40,
         "mobile_height": "500px",
-        "padding_top_mobile": 12,
+        "padding_top_mobile": 8,
         "padding_bottom_mobile": 20,
         "section_scheme": "store",
         "bg_light": "#f7f8f6",
