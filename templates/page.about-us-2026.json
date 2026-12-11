@@ -896,7 +896,7 @@
         "color_background": "rgba(0,0,0,0)",
         "color_text": "rgba(0,0,0,0)",
         "color_background_secondary": "rgba(0,0,0,0)",
-        "color_text_secondary": "rgba(0,0,0,0)",
+        "color_text_secondary": "#191A1B",
         "color_background_hover": "rgba(0,0,0,0)",
         "color_text_hover": "rgba(0,0,0,0)",
         "color_background_dark": "rgba(0,0,0,0)",
