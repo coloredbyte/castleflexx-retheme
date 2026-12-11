@@ -820,7 +820,7 @@
             "read_more_label": "Read more",
             "see_less_label": "See less",
             "show_vendor": false,
-            "show_rating": false,
+            "show_rating": true,
             "show_highlighted_features": false,
             "show_highlighted_attributes": false,
             "show_quickview": true,
