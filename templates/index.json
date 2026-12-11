@@ -1913,7 +1913,7 @@
       "name": "t:sections.image-with-text.name",
       "settings": {
         "show_hero": false,
-        "image": "shopify://shop_images/dan_castle_about.png",
+        "image": "shopify://shop_images/img_5.png",
         "desktop_height": "550px",
         "mobile_height": "400px",
         "desktop_image_width": "medium",
