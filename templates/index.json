@@ -799,7 +799,7 @@
             "icon": "another_icon",
             "another_icon": "sulfate free",
             "custom_icon": "",
-            "height_icon": 35,
+            "height_icon": 30,
             "spacing_left": 0,
             "spacing_right": 0,
             "spacing_left_mobile": 0,
@@ -854,7 +854,7 @@
             "icon": "star",
             "another_icon": "",
             "custom_icon": "",
-            "height_icon": 35,
+            "height_icon": 30,
             "spacing_left": 0,
             "spacing_right": 0,
             "spacing_left_mobile": 0,
@@ -909,7 +909,7 @@
             "icon": "another_icon",
             "another_icon": "certificates of authenticity",
             "custom_icon": "",
-            "height_icon": 35,
+            "height_icon": 30,
             "spacing_left": 0,
             "spacing_right": 0,
             "spacing_left_mobile": 0,
@@ -970,9 +970,7 @@
         "button_MNETzg",
         "text_6BdP3d"
       ],
-      "custom_css": [
-        ".button-text {font-size: 18px;}"
-      ],
+      "custom_css": [],
       "name": "t:sections.scrolling_promotion.name",
       "settings": {
         "show_border": false,
@@ -983,7 +981,7 @@
         "overlay_opacity": 0,
         "space_block": 70,
         "desktop_height": "750px",
-        "padding_top": 16,
+        "padding_top": 24,
         "padding_bottom": 24,
         "space_block_mobile": 40,
         "mobile_height": "500px",
