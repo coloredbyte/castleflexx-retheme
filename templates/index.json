@@ -2178,14 +2178,14 @@
         "social_post_QyRHLF": {
           "type": "social-post",
           "settings": {
-            "social_post_image": "shopify://shop_images/instagram_feed_4.png",
+            "social_post_image": "shopify://shop_images/8FED0E03-3EDF-4DCB-A2BA-93019A90D32F.jpg",
             "enable_video_autoplay": true,
             "show_sound_control": false,
             "social_post_content": "<p>Only YOU decide the ways you want to utilize this miracle worker. 🪄 Sitting, Standing, Lying down …. Doesnt matter to us as long as youre doing 12 minutes a day.</p>",
             "number_of_lines_shown": "none",
             "read_more_label": "Read more",
             "see_less_label": "See less",
-            "social_post_link": "https://www.instagram.com/p/DMd2wx8MrKb/?img_index=1",
+            "social_post_link": "",
             "open_new_window_button": true,
             "integrated_social_media": "adapt",
             "account_username": "castleflexx",
@@ -2203,7 +2203,6 @@
         "social_post_rfzkfd",
         "social_post_QyRHLF"
       ],
-      "disabled": true,
       "custom_css": [],
       "name": "t:sections.social-feeds.name",
       "settings": {
