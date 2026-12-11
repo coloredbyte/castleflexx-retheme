@@ -227,8 +227,8 @@
       "settings": {
         "show_hero": false,
         "image": "shopify://shop_images/heat_product_page_image_1.jpg",
-        "desktop_height": "550px",
-        "mobile_height": "400px",
+        "desktop_height": "450px",
+        "mobile_height": "250px",
         "desktop_image_width": "large",
         "image_layout": "normal",
         "adapt_radius": true,
@@ -236,7 +236,7 @@
         "show_sound_control": false,
         "video_alt_text": "",
         "enable_video_autoplay": false,
-        "content_layout": "overlap",
+        "content_layout": "no-overlap",
         "spacing_image": false,
         "text_position": "center",
         "text_alignment": "start",
@@ -468,6 +468,7 @@
       "block_order": [
         "slide_fYH3xg"
       ],
+      "disabled": true,
       "custom_css": [
         "p {font-size: 16px;}",
         ".animate_transition_slide__box {padding-top: 32px; padding-bottom: 32px;}",
