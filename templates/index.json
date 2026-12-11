@@ -1587,11 +1587,10 @@
         "column_7GYxQa": {
           "type": "column",
           "settings": {
-            "icon": "star",
+            "icon": "calendar",
             "another_icon": "",
-            "custom_image": "shopify://shop_images/iconstack.io_-_Star.svg",
             "custom_icon": "",
-            "title": "200+ Guided Classes",
+            "title": "60 Day Full Refund",
             "highlight_type": "underline",
             "title_link": "",
             "open_new_window": false,
@@ -1619,7 +1618,7 @@
           "settings": {
             "icon": "star",
             "another_icon": "",
-            "custom_image": "shopify://shop_images/iconstack.io_-_Target.svg",
+            "custom_image": "shopify://shop_images/iconstack.io_-_Star.svg",
             "custom_icon": "",
             "title": "Targeted by Pain Area",
             "highlight_type": "underline",
