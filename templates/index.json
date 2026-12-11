@@ -1591,12 +1591,11 @@
         "testimonial_7DtMxH": {
           "type": "testimonial",
           "settings": {
-            "cards_image": "shopify://shop_images/IMG_9438.heic",
+            "cards_image": "shopify://shop_images/martha-img.webp",
             "icon_star": "quote",
             "custom_icon": "",
             "title": "Absolutely incredible!",
             "text": "<p>“It is well designed and comes in beautiful colors too.”</p>",
-            "author_image": "shopify://shop_images/martha-img.webp",
             "show_author_image": false,
             "author": "Martha Stewart",
             "author_note": "<p>Businesswoman & Writer</p>",
