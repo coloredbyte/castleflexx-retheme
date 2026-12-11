@@ -87,7 +87,7 @@
       ],
       "custom_css": [
         "p {font-weight: 700; font-size: 14px;}",
-        "@media screen and (max-width: 1024px) {p {font-size: 12px; } .h-auto {padding-top: 8px; padding-bottom: 8px;}}"
+        "@media screen and (max-width: 1024px) {p {font-size: 12px; } .h-auto {padding-top: 8px; padding-bottom: 8px; }}"
       ],
       "settings": {
         "enable": true,
