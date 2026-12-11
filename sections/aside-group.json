@@ -425,54 +425,6 @@
         "text_color_dark": "rgba(0,0,0,0)"
       }
     },
-    "popup-age-verification": {
-      "type": "popup-age-verification",
-      "blocks": {
-        "content-0": {
-          "type": "content",
-          "settings": {
-            "heading": "Confirm your age",
-            "text": "<p>Please verify that you are 18 years of age or older to enter this site.</p>",
-            "block_scheme": "section",
-            "heading_color": "rgba(0,0,0,0)",
-            "text_color_light": "rgba(0,0,0,0)",
-            "heading_color_dark": "rgba(0,0,0,0)",
-            "text_color_dark": "rgba(0,0,0,0)"
-          }
-        },
-        "buttons-0": {
-          "type": "buttons",
-          "settings": {
-            "decline_button_label": "Disagree",
-            "decline_button_link": "",
-            "open_new_window": false,
-            "accept_button_label": "Agree",
-            "block_scheme": "section",
-            "accept_button_background": "rgba(0,0,0,0)",
-            "accept_button_text": "rgba(0,0,0,0)",
-            "accept_button_hover": "rgba(0,0,0,0)",
-            "accept_button_text_hover": "rgba(0,0,0,0)",
-            "accept_button_background_dark": "rgba(0,0,0,0)",
-            "accept_button_text_dark": "rgba(0,0,0,0)",
-            "accept_button_hover_dark": "rgba(0,0,0,0)",
-            "accept_button_text_hover_dark": "rgba(0,0,0,0)"
-          }
-        }
-      },
-      "block_order": [
-        "content-0",
-        "buttons-0"
-      ],
-      "disabled": true,
-      "settings": {
-        "overlay_opacity": 80,
-        "content_alignment": "center",
-        "reappear_after": 1,
-        "section_scheme": "store",
-        "background_color_light": "rgba(0,0,0,0)",
-        "background_color_dark": "rgba(0,0,0,0)"
-      }
-    },
     "cookie-banner": {
       "type": "cookie-banner",
       "settings": {
@@ -499,7 +451,6 @@
     "product-labels-and-badges",
     "quick-view",
     "popup-promotion",
-    "popup-age-verification",
     "cookie-banner"
   ]
 }
