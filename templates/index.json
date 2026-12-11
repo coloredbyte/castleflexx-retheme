@@ -223,6 +223,9 @@
         "heading_CzkXPK",
         "button_DNCGPC"
       ],
+      "custom_css": [
+        ".font-medium {font-weight: 300; padding-top: 12px;}"
+      ],
       "name": "t:sections.image-with-text.name",
       "settings": {
         "show_hero": false,
