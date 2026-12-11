@@ -1647,7 +1647,7 @@
         "heading_alignment": "center",
         "secondary_background": "none",
         "border_column": "none",
-        "column_content_alignment": "center",
+        "column_content_alignment": "start",
         "icon_position": "next",
         "icon_size": 40,
         "enable_desktop_slider": false,
