@@ -144,7 +144,10 @@
         "text_fa7UTa"
       ],
       "custom_css": [
-        ".ml-1 {padding-top: 12px; font-size: 12px;}"
+        ".ml-1 {padding-top: 12px; font-size: 12px;}",
+        " .x-block-text .image-footer-2 {width: 270px !important; max-width: none;}",
+        ".x-block-text .image-footer-2 img {width: 100%; height: auto;}",
+        "@media (max-width: 1024px) {.x-block-text .image-footer-2 {width: 240px !important; max-width: 100%; }}"
       ],
       "settings": {
         "columns_desktop": 5,
