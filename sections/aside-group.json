@@ -430,10 +430,10 @@
       "settings": {
         "cookie_enabled": false,
         "enable_manage_preferences": false,
-        "cookie_notice": "<p>We use cookies and similar technologies to provide the best experience on our website. </p>",
+        "cookie_notice": "<p>We use cookies and similar technologies to provide the best experience on our website.&nbsp;</p>",
         "cookie_delay": 4,
         "content_alignment": "",
-        "button_accept": "Got it!",
+        "button_accept": "Accept All",
         "button_decline": "Decline",
         "section_scheme": "store",
         "background_color_cookie_light": "rgba(0,0,0,0)",
