@@ -170,6 +170,103 @@
         "mobile_padding_bottom": 40
       }
     },
+    "image_with_text_NNjAnH": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_CzkXPK": {
+          "type": "heading",
+          "settings": {
+            "subheading": "CASTLEFLEXX QUIZ",
+            "heading": "Find Your Device",
+            "highlight_type": "underline",
+            "heading_base_size": 110,
+            "heading_tag": "h2",
+            "text": "<p>Need help finding which CastleFlexx device is right for you? Take our brief quiz to learn which device is best designed to address your specific wants and needs.</p>",
+            "number_of_lines_shown": "none",
+            "read_more_label": "Read more",
+            "see_less_label": "See less",
+            "block_scheme": "section",
+            "heading_light": "rgba(0,0,0,0)",
+            "text_light": "#191A1B",
+            "color_heading_highlight_light": "rgba(0,0,0,0)",
+            "heading_dark": "rgba(0,0,0,0)",
+            "text_dark": "rgba(0,0,0,0)",
+            "color_heading_highlight_dark": "rgba(0,0,0,0)"
+          }
+        },
+        "button_DNCGPC": {
+          "type": "button",
+          "settings": {
+            "button_label": "Take Quiz",
+            "button_link": "shopify://pages/find-your-device",
+            "open_new_window": false,
+            "show_button_style": "primary",
+            "block_scheme": "section",
+            "button_light": "rgba(0,0,0,0)",
+            "button_text_light": "rgba(0,0,0,0)",
+            "button_hover_light": "rgba(0,0,0,0)",
+            "button_text_hover_light": "rgba(0,0,0,0)",
+            "secondary_button_light": "rgba(0,0,0,0)",
+            "secondary_button_text_light": "rgba(0,0,0,0)",
+            "colors_text_link": "rgba(0,0,0,0)",
+            "button_dark": "rgba(0,0,0,0)",
+            "button_text_dark": "rgba(0,0,0,0)",
+            "button_hover_dark": "rgba(0,0,0,0)",
+            "button_text_hover_dark": "rgba(0,0,0,0)",
+            "secondary_button_dark": "rgba(0,0,0,0)",
+            "secondary_button_text_dark": "rgba(0,0,0,0)",
+            "colors_text_link_dark": "rgba(0,0,0,0)"
+          }
+        }
+      },
+      "block_order": [
+        "heading_CzkXPK",
+        "button_DNCGPC"
+      ],
+      "name": "t:sections.image-with-text.name",
+      "settings": {
+        "show_hero": false,
+        "desktop_height": "550px",
+        "mobile_height": "400px",
+        "desktop_image_width": "large",
+        "image_layout": "normal",
+        "adapt_radius": true,
+        "image_corner_radius": 0,
+        "show_sound_control": false,
+        "video_alt_text": "",
+        "enable_video_autoplay": false,
+        "content_layout": "overlap",
+        "spacing_image": false,
+        "text_position": "center",
+        "text_alignment": "start",
+        "line_border": "dashed",
+        "icon_position": "col",
+        "icon_size": 45,
+        "alignment": "center",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "heading_color_light": "rgba(0,0,0,0)",
+        "text_color_light": "rgba(0,0,0,0)",
+        "line_border_light": "rgba(0,0,0,0)",
+        "icon_color_light": "rgba(0,0,0,0)",
+        "heading_color_dark": "rgba(0,0,0,0)",
+        "text_color_dark": "rgba(0,0,0,0)",
+        "line_border_dark": "rgba(0,0,0,0)",
+        "icon_color_dark": "rgba(0,0,0,0)",
+        "image_alignment": "left",
+        "full_width": false,
+        "padding_full_width": false,
+        "top_padding": 0,
+        "bottom_padding": 0,
+        "image_alignment_mobile": "left",
+        "full_width_mobile": false,
+        "top_padding_mobile": 0,
+        "bottom_padding_mobile": 0,
+        "section_scheme": "store",
+        "background_color_light": "#F8F8F8",
+        "background_color_dark": "rgba(0,0,0,0)"
+      }
+    },
     "featured_collection_zz4qgi": {
       "type": "featured-collection",
       "blocks": {
@@ -2167,6 +2264,7 @@
   "order": [
     "4c9e1af5-c4c0-48cf-b771-49029eedd24f",
     "choose_your_device_7MQkQX",
+    "image_with_text_NNjAnH",
     "featured_collection_zz4qgi",
     "slideshow_9P86A8",
     "rich_text_yCPb8t",
