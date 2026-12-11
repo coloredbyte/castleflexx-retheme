@@ -249,15 +249,44 @@
             "icon": "another_icon",
             "another_icon": "sulfate free",
             "custom_icon": "",
-            "height_icon": 35,
+            "height_icon": 30,
             "spacing_left": 0,
             "spacing_right": 0,
             "spacing_left_mobile": 0,
             "spacing_right_mobile": 0
           }
         },
+        "button_HPjB9F": {
+          "type": "button",
+          "settings": {
+            "button_label": "Lab Tested",
+            "button_link": "shopify://pages/lab-results",
+            "open_new_window": false,
+            "show_button_style": "text-link",
+            "spacing_left": 0,
+            "spacing_right": 0,
+            "spacing_left_mobile": 0,
+            "spacing_right_mobile": 0,
+            "block_scheme": "section",
+            "color_button": "rgba(0,0,0,0)",
+            "color_text_button": "rgba(0,0,0,0)",
+            "color_button_hover": "rgba(0,0,0,0)",
+            "color_text_button_hover": "rgba(0,0,0,0)",
+            "color_button_secondary": "rgba(0,0,0,0)",
+            "secondary_button_text": "rgba(0,0,0,0)",
+            "colors_text_link": "#191A1B",
+            "color_button_dark": "rgba(0,0,0,0)",
+            "color_text_button_dark": "rgba(0,0,0,0)",
+            "color_button_hover_dark": "rgba(0,0,0,0)",
+            "color_text_button_hover_dark": "rgba(0,0,0,0)",
+            "color_button_secondary_dark": "rgba(0,0,0,0)",
+            "secondary_button_text_dark": "rgba(0,0,0,0)",
+            "colors_text_link_dark": "rgba(0,0,0,0)"
+          }
+        },
         "text_UxHFF6": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "Lab Tested",
             "highlight_type": "underline",
@@ -275,7 +304,7 @@
             "icon": "star",
             "another_icon": "",
             "custom_icon": "",
-            "height_icon": 35,
+            "height_icon": 30,
             "spacing_left": 0,
             "spacing_right": 0,
             "spacing_left_mobile": 0,
@@ -284,6 +313,7 @@
         },
         "text_efQKTw": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "Patented Innovation",
             "highlight_type": "underline",
@@ -295,21 +325,78 @@
             "spacing_right_mobile": 0
           }
         },
+        "button_ANWrFV": {
+          "type": "button",
+          "settings": {
+            "button_label": "Patented Innovation",
+            "button_link": "shopify://pages/patents",
+            "open_new_window": false,
+            "show_button_style": "text-link",
+            "spacing_left": 0,
+            "spacing_right": 0,
+            "spacing_left_mobile": 0,
+            "spacing_right_mobile": 0,
+            "block_scheme": "section",
+            "color_button": "rgba(0,0,0,0)",
+            "color_text_button": "rgba(0,0,0,0)",
+            "color_button_hover": "rgba(0,0,0,0)",
+            "color_text_button_hover": "rgba(0,0,0,0)",
+            "color_button_secondary": "rgba(0,0,0,0)",
+            "secondary_button_text": "rgba(0,0,0,0)",
+            "colors_text_link": "#191A1B",
+            "color_button_dark": "rgba(0,0,0,0)",
+            "color_text_button_dark": "rgba(0,0,0,0)",
+            "color_button_hover_dark": "rgba(0,0,0,0)",
+            "color_text_button_hover_dark": "rgba(0,0,0,0)",
+            "color_button_secondary_dark": "rgba(0,0,0,0)",
+            "secondary_button_text_dark": "rgba(0,0,0,0)",
+            "colors_text_link_dark": "rgba(0,0,0,0)"
+          }
+        },
         "icon_NK6maN": {
           "type": "icon",
           "settings": {
             "icon": "another_icon",
             "another_icon": "certificates of authenticity",
             "custom_icon": "",
-            "height_icon": 35,
+            "height_icon": 30,
             "spacing_left": 0,
             "spacing_right": 0,
             "spacing_left_mobile": 0,
             "spacing_right_mobile": 0
           }
         },
+        "button_MNETzg": {
+          "type": "button",
+          "settings": {
+            "button_label": "Award Winning",
+            "button_link": "shopify://pages/about-us",
+            "open_new_window": false,
+            "show_button_style": "text-link",
+            "spacing_left": 0,
+            "spacing_right": 0,
+            "spacing_left_mobile": 0,
+            "spacing_right_mobile": 0,
+            "block_scheme": "section",
+            "color_button": "rgba(0,0,0,0)",
+            "color_text_button": "rgba(0,0,0,0)",
+            "color_button_hover": "rgba(0,0,0,0)",
+            "color_text_button_hover": "rgba(0,0,0,0)",
+            "color_button_secondary": "rgba(0,0,0,0)",
+            "secondary_button_text": "rgba(0,0,0,0)",
+            "colors_text_link": "#191A1B",
+            "color_button_dark": "rgba(0,0,0,0)",
+            "color_text_button_dark": "rgba(0,0,0,0)",
+            "color_button_hover_dark": "rgba(0,0,0,0)",
+            "color_text_button_hover_dark": "rgba(0,0,0,0)",
+            "color_button_secondary_dark": "rgba(0,0,0,0)",
+            "secondary_button_text_dark": "rgba(0,0,0,0)",
+            "colors_text_link_dark": "rgba(0,0,0,0)"
+          }
+        },
         "text_6BdP3d": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "Award Winning",
             "highlight_type": "underline",
@@ -324,10 +411,13 @@
       },
       "block_order": [
         "icon_HdrAAr",
+        "button_HPjB9F",
         "text_UxHFF6",
         "icon_GyQFen",
         "text_efQKTw",
+        "button_ANWrFV",
         "icon_NK6maN",
+        "button_MNETzg",
         "text_6BdP3d"
       ],
       "name": "t:sections.scrolling_promotion.name",
@@ -338,7 +428,7 @@
         "pause_hover": true,
         "enable_rotating_effect": false,
         "overlay_opacity": 0,
-        "space_block": 80,
+        "space_block": 70,
         "desktop_height": "750px",
         "padding_top": 20,
         "padding_bottom": 20,
