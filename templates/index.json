@@ -2081,7 +2081,7 @@
         "padding_full_width": true,
         "show_section_divider": false,
         "spacing": 8,
-        "padding_top": 80,
+        "padding_top": 60,
         "padding_bottom": 80,
         "columns_mobile": "2",
         "full_width_mobile": false,
