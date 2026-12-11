@@ -1589,6 +1589,7 @@
           "settings": {
             "icon": "calendar",
             "another_icon": "",
+            "custom_image": "shopify://shop_images/refund_credit_card_-_icon_33ca7033-a727-43a3-810a-b6cea54090e0.svg",
             "custom_icon": "",
             "title": "60 Day Full Refund",
             "highlight_type": "underline",
