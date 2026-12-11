@@ -1587,12 +1587,28 @@
             "author_note": "<p>Atlanta | Shooting Guard #7</p>",
             "product": ""
           }
+        },
+        "testimonial_7DtMxH": {
+          "type": "testimonial",
+          "settings": {
+            "cards_image": "shopify://shop_images/IMG_9438.heic",
+            "icon_star": "quote",
+            "custom_icon": "",
+            "title": "Absolutely incredible!",
+            "text": "<p>“It is well designed and comes in beautiful colors too.”</p>",
+            "author_image": "shopify://shop_images/martha-img.webp",
+            "show_author_image": false,
+            "author": "Martha Stewart",
+            "author_note": "<p>Businesswoman & Writer</p>",
+            "product": ""
+          }
         }
       },
       "block_order": [
         "testimonial_RNbdhq",
         "testimonial_hHELEa",
-        "testimonial_EW34nf"
+        "testimonial_EW34nf",
+        "testimonial_7DtMxH"
       ],
       "custom_css": [
         "@media screen and (max-width: 1024px) {h2 {font-size: 28px; }}"
