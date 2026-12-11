@@ -420,6 +420,9 @@
         "button_MNETzg",
         "text_6BdP3d"
       ],
+      "custom_css": [
+        ".button-text {font-size: 20px;}"
+      ],
       "name": "t:sections.scrolling_promotion.name",
       "settings": {
         "show_border": false,
