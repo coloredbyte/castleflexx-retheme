@@ -19,7 +19,7 @@
           "settings": {
             "heading": "Want updates and best tips? Join our email list.",
             "highlight_type": "font_highlight",
-            "heading_size": 90,
+            "heading_size": 100,
             "heading_tag": "h2",
             "text": "<p>Exclusive offers are sent to this email list.</p>",
             "text_size": 100
