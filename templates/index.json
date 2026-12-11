@@ -1573,21 +1573,6 @@
             "product": ""
           }
         },
-        "testimonial_RgEp3i": {
-          "type": "testimonial",
-          "settings": {
-            "cards_image": "shopify://shop_images/Rectangle_2.png",
-            "icon_star": "quote",
-            "custom_icon": "",
-            "title": "The best stretching device on the market",
-            "text": "<p>“ This is the best stretching device on the market. I did a 10 minute review on my youtube page and i cover everything someone who is passionate about getting out of pain needs to know.”</p>",
-            "author_image": "shopify://shop_images/phil_heath_testimonial.avif",
-            "show_author_image": false,
-            "author": "Phil Heath",
-            "author_note": "<p>7x Mr Olympia</p>",
-            "product": ""
-          }
-        },
         "testimonial_EW34nf": {
           "type": "testimonial",
           "settings": {
@@ -1602,45 +1587,12 @@
             "author_note": "<p>Atlanta | Shooting Guard #7</p>",
             "product": ""
           }
-        },
-        "testimonial_gEBd9D": {
-          "type": "testimonial",
-          "disabled": true,
-          "settings": {
-            "icon_star": "quote",
-            "custom_icon": "",
-            "title": "CastleFlexx got me there in 10 minutes",
-            "text": "<p>\"The simplest way to put it was, 10 minutes of doing a simple Pendulum stretch with CastleFlexx, my heart rate went up 20-30 beats and I was in a full body sweat and I remember thinking I've never had this with yoga, pilates, acupuncture, hot/cold baths - CastleFlexx in 10 minutes got me there.\"&nbsp;</p>",
-            "author_image": "shopify://shop_images/taylor_twellman_testimonial.jpg",
-            "show_author_image": true,
-            "author": "Taylor Twellman",
-            "author_note": "<p>Major League Soccer Player</p>",
-            "product": ""
-          }
-        },
-        "testimonial_4hQ7GW": {
-          "type": "testimonial",
-          "disabled": true,
-          "settings": {
-            "icon_star": "quote",
-            "custom_icon": "",
-            "title": "CastleFlexx is a product that I use daily",
-            "text": "<p>\"CastleFlexx is a product that I use daily, nightly, especially with training where my muscles have been killing me, on my hip flexors and lower back - it does tend to make a huge difference.\"</p>",
-            "author_image": "shopify://shop_images/dr_adam_miller_testimonial.png",
-            "show_author_image": true,
-            "author": "Dr. Adam Miller, D.C., CCSP",
-            "author_note": "<p>Chiropractor | New England Revolution</p>",
-            "product": ""
-          }
         }
       },
       "block_order": [
         "testimonial_RNbdhq",
         "testimonial_hHELEa",
-        "testimonial_RgEp3i",
-        "testimonial_EW34nf",
-        "testimonial_gEBd9D",
-        "testimonial_4hQ7GW"
+        "testimonial_EW34nf"
       ],
       "custom_css": [
         "@media screen and (max-width: 1024px) {h2 {font-size: 28px; }}"
