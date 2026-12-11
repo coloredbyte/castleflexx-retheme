@@ -1916,7 +1916,7 @@
       "settings": {
         "show_hero": false,
         "image": "shopify://shop_images/dan_castle_about.png",
-        "desktop_height": "650px",
+        "desktop_height": "550px",
         "mobile_height": "400px",
         "desktop_image_width": "medium",
         "image_layout": "normal",
