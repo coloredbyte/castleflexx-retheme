@@ -2052,6 +2052,7 @@
         "social_post_rfzkfd",
         "social_post_QyRHLF"
       ],
+      "disabled": true,
       "custom_css": [],
       "name": "t:sections.social-feeds.name",
       "settings": {
