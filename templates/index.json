@@ -983,7 +983,7 @@
         "desktop_height": "750px",
         "padding_top": 24,
         "padding_bottom": 24,
-        "space_block_mobile": 40,
+        "space_block_mobile": 35,
         "mobile_height": "500px",
         "padding_top_mobile": 8,
         "padding_bottom_mobile": 20,
