@@ -732,7 +732,7 @@
           "type": "media",
           "settings": {
             "image": "shopify://shop_images/36d1db8c014ab55ec284cb1c762361faf5dabdf6.png",
-            "image_link": "shopify://products/heat",
+            "image_link": "shopify://products/castle-flexx",
             "open_new_window": false,
             "show_sound_control": false,
             "video_url": "",
@@ -787,7 +787,7 @@
           "type": "media",
           "settings": {
             "image": "shopify://shop_images/Ankle_Balance_Strengthening.png",
-            "image_link": "shopify://products/castle-flexx",
+            "image_link": "shopify://products/heat",
             "open_new_window": false,
             "show_sound_control": false,
             "video_url": "",
