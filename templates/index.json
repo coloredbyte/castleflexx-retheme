@@ -1353,7 +1353,7 @@
         "heading_JTNExH": {
           "type": "heading",
           "settings": {
-            "heading": "CastleFit Membership",
+            "heading": "CastleFIT Online Classes",
             "highlight_type": "underline",
             "heading_size": 100,
             "heading_tag": "h2"
@@ -1860,7 +1860,7 @@
         "heading_gFabhd": {
           "type": "heading",
           "settings": {
-            "subheading": "ABOUT US",
+            "subheading": "ABOUT THE INVENTOR",
             "heading": "A New Way of Moving",
             "highlight_type": "font_highlight",
             "heading_base_size": 100,
