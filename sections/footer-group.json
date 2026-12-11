@@ -147,7 +147,7 @@
         ".ml-1 {padding-top: 12px; font-size: 12px;}",
         ".x-block-text .image-footer-2 {width: 270px !important; max-width: none;}",
         ".x-block-text .image-footer-2 img {width: 100%; height: auto;}",
-        "@media (max-width: 1024px) {.x-block-text .image-footer-2 {width: 240px !important; max-width: 100%; align-items: center; } .rte {text-align: center;}}"
+        "@media (max-width: 1024px) {.x-block-text .image-footer-2 {width: 240px !important; max-width: 100%; display: block; margin-left: auto; margin-right: auto; } .rte {text-align: center; }}"
       ],
       "settings": {
         "columns_desktop": 5,
