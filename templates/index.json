@@ -2115,20 +2115,20 @@
         "social_post_HgCTt8": {
           "type": "social-post",
           "settings": {
-            "social_post_image": "shopify://shop_images/instagram_feed_1.png",
+            "social_post_image": "shopify://shop_images/B74106EE-5B89-44C7-AA35-A3F02374A244.png",
             "enable_video_autoplay": true,
             "show_sound_control": false,
-            "social_post_content": "<p>Some things feel better in bed.<br/>✨✨✨<br/>AFTER DARK STRETCH IN BED SERIES<br/><br/><a href=\"https://www.instagram.com/explore/tags/heat/\">#heat</a> <a href=\"https://www.instagram.com/explore/tags/edition/\">#edition</a> <a href=\"https://www.instagram.com/explore/tags/stretch/\">#stretch</a></p>",
+            "social_post_content": "<p>Float your head and release your neck with our CastleAIR device.</p>",
             "number_of_lines_shown": "none",
             "read_more_label": "Read more",
             "see_less_label": "See less",
-            "social_post_link": "https://www.instagram.com/p/DeU7531GWBa/?img_index=1",
+            "social_post_link": "https://www.instagram.com/p/DgA-75LBW_d/",
             "open_new_window_button": true,
             "integrated_social_media": "instagram",
             "account_username": "castleflexx",
             "account_avatar": "shopify://shop_images/castleflexx_instagram_profile_icon_4f63eb61-e1c0-4930-a942-512b67d81126.jpg",
             "list_products": [
-              "heat"
+              "castleair"
             ],
             "show_products_on_image": true
           }
