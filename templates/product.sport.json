@@ -116,7 +116,7 @@
           "type": "upsell",
           "settings": {
             "heading": "",
-            "description": "Full access to 200+ upper and lower body classes by pain area ( Plus gentle classes for Ages 65-95).",
+            "description": "Full access to 200+ upper and lower body classes by pain area (Plus gentle classes for Ages 65-95).",
             "layout": "checkbox",
             "show_image": false,
             "checked_by_default": false,
