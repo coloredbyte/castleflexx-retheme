@@ -44,7 +44,7 @@
             "custom_image": "shopify://shop_images/Full_Body_Icon_de5b48e1-f618-4925-b74c-11c08f9325e4.svg",
             "custom_icon": "",
             "icon_size": 40,
-            "text": "<p><strong>Full Body Stretching</strong></p>",
+            "text": "<p><strong>Upper + Lower Body Active and Passive Stretching</strong></p>",
             "additional_text": "",
             "block_scheme": "section",
             "background_color_light": "rgba(0,0,0,0)",
@@ -61,7 +61,7 @@
             "custom_image": "shopify://shop_images/Removable_2lb_Weight_Icon_cad2451a-dafa-4544-9fcc-2249766a08ce.svg",
             "custom_icon": "",
             "icon_size": 40,
-            "text": "<p><strong>Removable Weight</strong></p>",
+            "text": "<p><strong>Includes 2lb Removable Weight</strong></p>",
             "additional_text": "",
             "block_scheme": "section",
             "background_color_light": "rgba(0,0,0,0)",
@@ -75,10 +75,10 @@
           "settings": {
             "icon": "truck",
             "another_icon": "",
-            "custom_image": "shopify://shop_images/Home_Use_Icon_9cfb664a-c2a4-4272-88e1-2c0f1965d652.svg",
+            "custom_image": "shopify://shop_images/Stretch_Assistance_Icon_cfd157e9-b486-4e45-9782-af45753f3bf3.svg",
             "custom_icon": "",
             "icon_size": 40,
-            "text": "<p><strong>Ideal for Home Use</strong></p>",
+            "text": "<p><strong>Includes Natural Cork Handles</strong></p>",
             "additional_text": "",
             "block_scheme": "section",
             "background_color_light": "rgba(0,0,0,0)",
@@ -1074,7 +1074,8 @@
           "type": "care_item",
           "settings": {
             "title": "FlexxBar | Brushed Aluminum",
-            "instructions": "<p>Use a lens cloth to wipe clean between uses.</p>"
+            "instructions": "<p>Use a lens cloth to wipe clean between uses.</p>",
+            "note": ""
           }
         },
         "care_sleeve": {
@@ -1089,7 +1090,8 @@
           "type": "care_item",
           "settings": {
             "title": "Cork Handles",
-            "instructions": "<p>No liquids or extreme temperatures.</p><p>Replace handles every two years.</p>"
+            "instructions": "<p>No liquids or extreme temperatures.</p><p>Replace handles every two years.</p>",
+            "note": ""
           }
         }
       },
@@ -1098,7 +1100,18 @@
         "care_sleeve",
         "care_cork"
       ],
-      "settings": {}
+      "settings": {
+        "kicker": "Care instructions",
+        "heading": "Cleaning your CastleFlexx",
+        "heading_size": 48,
+        "text_size": 24,
+        "color_ground": "#f6efe9",
+        "color_card": "#fbf7f2",
+        "color_ink": "#1c1a17",
+        "color_accent": "#f2b705",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
     },
     "faq_hgd9PK": {
       "type": "faq",
