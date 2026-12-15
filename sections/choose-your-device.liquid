@@ -91,7 +91,7 @@
             assign surface_fade = 'transparent'
           endif
           assign accent = card.accent_color.value | default: '#191A1B'
-          assign tag_bg = card.tag_background.value | default: accent
+          assign tag_bg = block.settings.tag_background | default: card.tag_background.value | default: accent
           assign tag_fg = card.tag_text_color.value | default: '#FFFFFF'
 
           assign card_image = card.card_image.value | default: p.featured_image
@@ -440,6 +440,12 @@
           "id": "hide_icons",
           "label": "Hide the icon row",
           "default": false
+        },
+        {
+          "type": "color",
+          "id": "tag_background",
+          "label": "Tag background",
+          "info": "Overrides the colour on the product's Device card, in this theme only."
         }
       ]
     }
