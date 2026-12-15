@@ -897,6 +897,106 @@
         "text_color_dark": "rgba(0,0,0,0)"
       }
     },
+    "fixed_bundle_4ReQD9": {
+      "type": "fixed-bundle",
+      "blocks": {
+        "product_jwg3Pz": {
+          "type": "product",
+          "settings": {
+            "product": "heat",
+            "variant_id": "",
+            "quantity": 1,
+            "description": "",
+            "category_label": "",
+            "badge": "",
+            "block_scheme": "section",
+            "badge_color_light": "rgba(0,0,0,0)",
+            "badge_text_color_light": "rgba(0,0,0,0)",
+            "badge_color_dark": "rgba(0,0,0,0)",
+            "badge_text_color_dark": "rgba(0,0,0,0)"
+          }
+        },
+        "product_BbqmEw": {
+          "type": "product",
+          "settings": {
+            "product": "cork-mat",
+            "variant_id": "",
+            "quantity": 1,
+            "description": "",
+            "category_label": "",
+            "badge": "",
+            "block_scheme": "section",
+            "badge_color_light": "rgba(0,0,0,0)",
+            "badge_text_color_light": "rgba(0,0,0,0)",
+            "badge_color_dark": "rgba(0,0,0,0)",
+            "badge_text_color_dark": "rgba(0,0,0,0)"
+          }
+        },
+        "product_fbcVbH": {
+          "type": "product",
+          "settings": {
+            "product": "ice-pack",
+            "variant_id": "",
+            "quantity": 1,
+            "description": "",
+            "category_label": "",
+            "badge": "",
+            "block_scheme": "section",
+            "badge_color_light": "rgba(0,0,0,0)",
+            "badge_text_color_light": "rgba(0,0,0,0)",
+            "badge_color_dark": "rgba(0,0,0,0)",
+            "badge_text_color_dark": "rgba(0,0,0,0)"
+          }
+        }
+      },
+      "block_order": [
+        "product_jwg3Pz",
+        "product_BbqmEw",
+        "product_fbcVbH"
+      ],
+      "name": "t:sections.fixed-bundle.name",
+      "settings": {
+        "layout": "mixed",
+        "subheading": "",
+        "heading": "Heated Bundle",
+        "highlight_type": "underline",
+        "heading_size": 100,
+        "heading_tag": "h2",
+        "text": "<p>The perfect bundle for your recovery routine</p>",
+        "heading_alignment": "center",
+        "overlay_opacity": 0,
+        "atc_label": "Add all to cart",
+        "show_step_number": "show",
+        "oos_behavior": "lock",
+        "discount_amount": "20",
+        "unit": "percentage",
+        "apply_discount_once_per_order": false,
+        "full_width": false,
+        "show_section_divider": false,
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "show_section_divider_mobile": false,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "section_scheme": "store",
+        "background_color_light": "rgba(0,0,0,0)",
+        "heading_color_light": "rgba(0,0,0,0)",
+        "heading_highlight_color_light": "rgba(0,0,0,0)",
+        "text_color_light": "rgba(0,0,0,0)",
+        "button_light": "rgba(0,0,0,0)",
+        "button_text_light": "rgba(0,0,0,0)",
+        "button_hover_light": "rgba(0,0,0,0)",
+        "button_text_hover_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)",
+        "heading_color_dark": "rgba(0,0,0,0)",
+        "heading_highlight_color_dark": "rgba(0,0,0,0)",
+        "text_color_dark": "rgba(0,0,0,0)",
+        "button_dark": "rgba(0,0,0,0)",
+        "button_text_dark": "rgba(0,0,0,0)",
+        "button_hover_dark": "rgba(0,0,0,0)",
+        "button_text_hover_dark": "rgba(0,0,0,0)"
+      }
+    },
     "products_bundle_H39pgA": {
       "type": "products-bundle",
       "name": "t:sections.products-bundle.name",
@@ -2351,6 +2451,7 @@
     "slideshow_9P86A8",
     "rich_text_yCPb8t",
     "media_gallery_B3NkJH",
+    "fixed_bundle_4ReQD9",
     "products_bundle_H39pgA",
     "rich_text_N6F4mN",
     "multicolumn_rxMYDJ",
