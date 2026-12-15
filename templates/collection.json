@@ -1147,7 +1147,7 @@
           "settings": {
             "collection": "shop-all",
             "custom_title": "",
-            "show_description": true,
+            "show_description": false,
             "description": "",
             "number_of_lines_shown": "none",
             "read_more_label": "Read more",
