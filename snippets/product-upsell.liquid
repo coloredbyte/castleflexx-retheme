@@ -87,7 +87,16 @@
         <span class="x-buy-option__text">
           <span class="x-buy-option__title">{{ block.settings.option_device_title | escape }}</span>
           {%- if block.settings.option_device_details != blank -%}
-            <span class="x-buy-option__details">{{ block.settings.option_device_details | escape }}</span>
+            {%- comment -%}
+              Text starting with a bullet is a list: one bullet per line.
+              "• A • B" -> "• A<br>• B". Other text stays inline.
+            {%- endcomment -%}
+            {%- assign device_details = block.settings.option_device_details | escape -%}
+            {%- assign first_char = device_details | slice: 0 -%}
+            {%- if first_char == '•' -%}
+              {%- assign device_details = device_details | replace: ' • ', '<br>• ' -%}
+            {%- endif -%}
+            <span class="x-buy-option__details">{{ device_details }}</span>
           {%- endif -%}
         </span>
         <span class="x-buy-option__price" data-upsell-price="device">{{ device_price | money_without_trailing_zeros }}</span>
@@ -109,7 +118,12 @@
         <span class="x-buy-option__text">
           <span class="x-buy-option__title">{{ block.settings.option_bundle_title | escape }}</span>
           {%- if block.settings.option_bundle_details != blank -%}
-            <span class="x-buy-option__details">{{ block.settings.option_bundle_details | escape }}</span>
+            {%- assign bundle_details = block.settings.option_bundle_details | escape -%}
+            {%- assign first_char = bundle_details | slice: 0 -%}
+            {%- if first_char == '•' -%}
+              {%- assign bundle_details = bundle_details | replace: ' • ', '<br>• ' -%}
+            {%- endif -%}
+            <span class="x-buy-option__details">{{ bundle_details }}</span>
           {%- endif -%}
         </span>
         <span class="x-buy-option__price" data-upsell-price="bundle">{{ device_price | plus: upsell_price | money_without_trailing_zeros }}</span>
