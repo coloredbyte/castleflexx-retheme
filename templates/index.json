@@ -954,6 +954,7 @@
         "product_BbqmEw",
         "product_fbcVbH"
       ],
+      "disabled": true,
       "name": "t:sections.fixed-bundle.name",
       "settings": {
         "layout": "mixed",
@@ -1000,6 +1001,7 @@
     },
     "products_bundle_H39pgA": {
       "type": "products-bundle",
+      "disabled": true,
       "name": "t:sections.products-bundle.name",
       "settings": {
         "heading": "CastleFlexx Bundle",
