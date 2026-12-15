@@ -97,7 +97,7 @@
         "menu": "",
         "menu_position": "right",
         "enable_carousel_on_desktop": true,
-        "auto_switch_bar": true,
+        "auto_switch_bar": false,
         "change_bar_every": 10,
         "show_navigation": true,
         "alignment": "right",
