@@ -20,12 +20,6 @@
 #MainContent:is(.theme-template-suffix-luxury, .theme-template-suffix-sport) [id$="__main"] .w-full .x-block-breadcrumb {margin-bottom: 12px;}
 #MainContent:is(.theme-template-suffix-luxury, .theme-template-suffix-sport) [id$="__main"] .product-form__input:first-of-type {padding-top: 32px;}
 
-@media (min-width: 768px) {
-  #MainContent:is(.theme-template-suffix-luxury, .theme-template-suffix-sport) [id$="__main"] .w-full .x-block-text-icon {width: auto; flex: 1 1 0; min-width: 0; display: flex; align-items: flex-start; gap: 16px; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important;}
-  /* Top-align icon with text so icons share one line when text wraps. */
-  #MainContent:is(.theme-template-suffix-luxury, .theme-template-suffix-sport) [id$="__main"] .w-full .x-block-text-icon .text-icon > .flex {align-items: flex-start;}
-}
-
 @media screen and (max-width: 1024px) {
   #MainContent:is(.theme-template-suffix-luxury, .theme-template-suffix-sport) [id$="__main"] .product-form__input:first-of-type {padding-top: 2px;}
   #MainContent:is(.theme-template-suffix-luxury, .theme-template-suffix-sport) [id$="__main"] .w-full .x-block-text-icon {padding-bottom: 12px;}
