@@ -919,8 +919,8 @@
         "product_to_show": 3,
         "products": [
           "castle-flexx",
-          "cork-mat",
-          "castleflexx-stretching-guide-book-vol-1"
+          "castleflexx-stretching-guide-book-vol-1",
+          "cork-mat"
         ],
         "show_highlighted_features": false,
         "each_product_can_added_to_bundle_once": true,
