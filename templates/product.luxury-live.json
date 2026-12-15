@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -28,6 +37,54 @@
         "refund_label": "60 Day Full Refund"
       }
     },
+    "care_guide_iH7RwU": {
+      "type": "care-guide",
+      "blocks": {
+        "care_item_QV7hV3": {
+          "type": "care_item",
+          "settings": {
+            "title": "FlexxBar | Brushed Aluminum",
+            "instructions": "<p>Use a lens cloth to wipe clean between uses.</p>",
+            "note": ""
+          }
+        },
+        "care_item_BWG93N": {
+          "type": "care_item",
+          "settings": {
+            "title": "Stretch Sleeve | RPET Fabric",
+            "instructions": "<p>A tiny drop of dish soap on a warm towel. Rub gently.</p>",
+            "note": "PFAS Tested & Passed"
+          }
+        },
+        "care_item_cT9P9x": {
+          "type": "care_item",
+          "settings": {
+            "title": "Cork Handles",
+            "instructions": "<p>No liquids or extreme temperatures.</p><p>Replace handles every two years.</p>",
+            "note": ""
+          }
+        }
+      },
+      "block_order": [
+        "care_item_QV7hV3",
+        "care_item_BWG93N",
+        "care_item_cT9P9x"
+      ],
+      "disabled": true,
+      "name": "Care guide",
+      "settings": {
+        "kicker": "Care instructions",
+        "heading": "Cleaning your CastleFlexx",
+        "heading_size": 48,
+        "text_size": 24,
+        "color_ground": "#f6efe9",
+        "color_card": "#fbf7f2",
+        "color_ink": "#1c1a17",
+        "color_accent": "#f2b705",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
     "reviews": {
       "type": "apps",
       "blocks": {
@@ -50,6 +107,7 @@
   "order": [
     "main",
     "below",
+    "care_guide_iH7RwU",
     "reviews"
   ]
 }
