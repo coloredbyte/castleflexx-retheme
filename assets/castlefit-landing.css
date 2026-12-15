@@ -185,7 +185,8 @@ html {
 @media (max-width: 1023px) {
   .cf-banner {
     --cf-text: #191a1b;
-    --cf-eyebrow: #fec627;
+    /* Darker gold: #fec627 fails contrast on the light mobile background */
+    --cf-eyebrow: #926c01;
     --cf-btn-bg: #fec627;
     --cf-btn-text: #191a1b;
     --cf-link: #191a1b;
