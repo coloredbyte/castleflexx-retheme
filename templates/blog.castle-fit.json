@@ -11,7 +11,31 @@
   "sections": {
     "main": {
       "type": "main-blog-castlefit",
-      "settings": {}
+      "settings": {
+        "heading": "All videos",
+        "show_search": true,
+        "blog_show_filters": true,
+        "filter_label": "Filters",
+        "close_filter_label": "Close Filters",
+        "clear_filter_label": "Clear filter",
+        "clear_all_label": "Clear all",
+        "per_page": 12,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "page_width": 1280,
+        "card_show_length": true,
+        "card_show_level": true,
+        "card_show_favorite": true,
+        "card_show_description": true,
+        "card_show_equipment": true,
+        "padding_top": 32,
+        "padding_bottom": 72,
+        "section_scheme": "store",
+        "accent_color": "#7892A4",
+        "after_dark_background": "#1a0c0c",
+        "after_dark_text": "#f2e6df",
+        "after_dark_accent": "#d98a5f"
+      }
     }
   },
   "order": [

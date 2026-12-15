@@ -122,7 +122,7 @@
         "text_fa7UTa": {
           "type": "text",
           "settings": {
-            "open_by_default": false,
+            "open_by_default": true,
             "heading_text": "Follow Us",
             "subtext": "",
             "show_social_icons": true,
