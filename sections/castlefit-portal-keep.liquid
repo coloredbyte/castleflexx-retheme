@@ -10,7 +10,7 @@
 {{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
 
 <div class="cfp{% render 'castlefit-tier-classes' %}">
-  <div class="cfp-block cfp-block--center">
+  <div class="cfp-block cfp-block--center" data-portal-tier="member">
     <div class="cfp-keep" hidden>
       <h2 class="cfp-title" data-portal-keep-heading data-started="{{ s.heading | escape }}" data-new="{{ s.new_heading | escape }}">{{ s.heading | escape }}</h2>
 

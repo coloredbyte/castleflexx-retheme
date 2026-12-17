@@ -18,7 +18,8 @@
 
 /* ---------- tiers ----------
    Web: .cfp--fit / .cfp--ad from customer tags.
-   App: html.appbrew-castlefit / .appbrew-after-dark from the gate. */
+   App: html.appbrew-castlefit / .appbrew-after-dark from the gate.
+   "member" parts suit either tier; they only wait for the app's answer. */
 html:not(.appbrew-castlefit) .cfp:not(.cfp--fit) [data-portal-tier="castlefit"],
 html:not(.appbrew-after-dark) .cfp:not(.cfp--ad) [data-portal-tier="after_dark"],
 html.appbrew-castlefit .cfp [data-portal-tier="no_castlefit"],

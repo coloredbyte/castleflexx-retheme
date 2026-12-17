@@ -11,7 +11,7 @@
 {{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
 
 <div class="cfp{% render 'castlefit-tier-classes' %}" data-series="{{ s.series_name | escape }}">
-  <div class="cfp-block">
+  <div class="cfp-block" data-portal-tier="member">
     <h2 class="cfp-heading">{{ s.heading | escape }}</h2>
 
     <div class="cfp-progress">

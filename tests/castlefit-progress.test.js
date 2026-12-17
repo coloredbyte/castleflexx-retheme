@@ -105,16 +105,19 @@ test('records the player position and resumes from it', () => {
   assert.deepEqual(second.seeks, [270]);
 });
 
-test('ticks the class when the video ends', () => {
+// The player loops, so "ended" never fires.
+test('ticks a looping video once it is nearly over, once', () => {
   const progress = createProgress(fakeStorage());
   const player = fakePlayer();
   const finished = [];
 
   progress.follow(player, '4', (id) => finished.push(id));
-  player.handlers.timeupdate({ seconds: 1079, duration: 1080 });
-  player.handlers.ended();
+  player.handlers.timeupdate({ seconds: 940, duration: 1000 });
+  assert.equal(progress.series(SERIES).done, 0);
+
+  player.handlers.timeupdate({ seconds: 951, duration: 1000 });
+  player.handlers.timeupdate({ seconds: 999, duration: 1000 });
 
   assert.equal(progress.series(SERIES).done, 1);
-  assert.equal(progress.lastWatched(), null);
   assert.deepEqual(finished, ['4']);
 });

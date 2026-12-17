@@ -6,7 +6,7 @@
     castlefitLastWatched   -> {"id":"<article id>","seconds":361,"percent":33}
 
     follow(player) -> watch() -> last watched -> complete() -> ticked,
-    leaves "keep watching"
+    leaves "keep watching" (at 95%)
 */
 (function (root) {
   const COMPLETED_KEY = 'completedVideos';
@@ -16,6 +16,9 @@
 
   // Never offered as "next" to everyone, e.g. "Day 3 Age 65+ only".
   const OPTIONAL_TITLE = /65\+ only/i;
+
+  // Counts as finished: the player loops, so it never reports an end.
+  const FINISHED_SHARE = 0.95;
 
   function createProgress(storage) {
     // Blocked or corrupt storage reads as empty.
@@ -73,7 +76,7 @@
       return last && last.id === id ? last.seconds : 0;
     }
 
-    // Ties a Vimeo player to a class: resume, record, tick at the end.
+    // Ties a Vimeo player to a class: resume, record, tick when nearly over.
     function follow(player, id, onFinish) {
       const start = resumeAt(id);
       if (start > 0) {
@@ -81,8 +84,14 @@
         player.setCurrentTime(start).catch(() => {});
       }
 
-      player.on('timeupdate', ({ seconds, duration }) => watch(id, seconds, duration));
-      player.on('ended', () => {
+      let finished = false;
+      player.on('timeupdate', ({ seconds, duration }) => {
+        watch(id, seconds, duration);
+        if (finished || !duration || seconds < duration * FINISHED_SHARE) {
+          return;
+        }
+
+        finished = true;
         complete(id);
         onFinish?.(id);
       });
