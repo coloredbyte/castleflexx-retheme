@@ -2140,12 +2140,12 @@
         "heading_gFabhd": {
           "type": "heading",
           "settings": {
-            "subheading": "ABOUT THE INVENTOR",
-            "heading": "A New Way of Moving",
+            "subheading": "",
+            "heading": "About the Inventor",
             "highlight_type": "font_highlight",
             "heading_base_size": 100,
             "heading_tag": "h2",
-            "text": "<p>At CastleFlexx, we believe better movement can change the way you experience life. We set out to challenge traditional approaches to stretching and create innovative tools that make mobility, flexibility, and recovery more accessible to everyone.</p><p>Our unique dual-purpose mobility system combines assisted stretching with functional movement, helping people explore new ways to care for their bodies — whether they're athletes looking to enhance performance, individuals working through everyday tension, or anyone who simply wants to move better.</p>",
+            "text": "<p>CastleFlexx is a collection of patented recovery and fitness inventions by inventor Dan Castle.&nbsp;<br/><br/>The CastleFlexx Luxury allows for 100+ upper and lower body stretches. It includes a weighted bar for stretch assistance and doubles as a mobility bar for full body strengthening.&nbsp;<br/><br/>The CastleAIR is for your C-Spine and includes a USB-C chargeable inflator. This invention is used for tech neck, migraines and meditation.&nbsp;<br/><br/>Both devices are USPTO patented and PFAS tested and PASSED.&nbsp;</p>",
             "number_of_lines_shown": "none",
             "read_more_label": "Read more",
             "see_less_label": "See less",
