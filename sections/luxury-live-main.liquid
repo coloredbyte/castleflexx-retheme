@@ -16,7 +16,7 @@
     assign upsell_plan_id = upsell_allocation.selling_plan.id
     assign upsell_price = upsell_allocation.price
   endif
-  assign size_text_regular = "5'0 – 5'8"
+  assign size_text_regular = "4'8 – 5'8"
 -%}
 <link rel="stylesheet" href="{{ 'luxury-live.css' | asset_url }}">
 <div class="luxury-live" data-lx-root data-product-handle="{{ product.handle }}">
@@ -127,11 +127,11 @@
                         <label class="button-primary button-swatch mr-3" for="{{ value_id }}">{{ value }}
                           {%- assign value_key = value | handleize -%}
                           {%- case value_key -%}
-                            {%- when 'standard', 'regular', 'adult-size-regular' %} <span class="size-text">5'0 - 5'8</span>
-                            {%- when 'large', 'adult-size-large' %} <span class="size-text">5'9 – 6'2</span>
-                            {%- when 'x-large', 'adult-size-xl' %} <span class="size-text">6'3 – 6'9</span>
-                            {%- when 'youth', 'youth-size' %} <span class="size-text">Kids Only: 4'0-4'11</span>
-                            {%- when 'xx-large' %} <span class="size-text">6'7 and up</span>
+                            {%- when 'standard', 'regular', 'adult-size-regular' %} <span class="size-text">4'8 - 5'8</span>
+                            {%- when 'large', 'adult-size-large' %} <span class="size-text">5'8 – 6'2</span>
+                            {%- when 'x-large', 'adult-size-xl' %} <span class="size-text">6'3 – 6'6</span>
+                            {%- when 'youth', 'youth-size' %} <span class="size-text">Kids Only: up to 4'8</span>
+                            {%- when 'xx-large' %} <span class="size-text">6'6 and up</span>
                           {%- endcase -%}
                         </label>
                       {%- endif -%}
