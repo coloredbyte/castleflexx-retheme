@@ -1,0 +1,17 @@
+{%- doc -%}
+  Classes naming the member's tiers, e.g. " cfp--fit cfp--ad". The theme
+  editor shows both.
+{%- enddoc -%}
+
+{%- liquid
+  # Array, not string: whole-tag match, so 'inactive subscriber' never
+  # satisfies 'active subscriber'.
+  assign portal_tags = customer.tags | join: ',' | downcase | split: ','
+
+  if portal_tags contains 'active subscriber' or request.design_mode
+    echo ' cfp--fit'
+  endif
+  if portal_tags contains 'after dark subscriber' or request.design_mode
+    echo ' cfp--ad'
+  endif
+-%}

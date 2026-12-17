@@ -1,0 +1,131 @@
+{%- comment -%}
+  Sideways row of ways to browse the classes.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign all_videos_url = blogs['castlefit'].url
+-%}
+
+{{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
+
+<div class="cfp{% render 'castlefit-tier-classes' %}">
+  <div class="cfp-categories" data-portal-tier="castlefit">
+    <div class="cfp-categories__head">
+      <h2 class="cfp-title">{{ s.categories_title | escape }}</h2>
+      <p>{{ s.categories_text | escape }}</p>
+    </div>
+
+    <div class="cfp-track">
+      {%- for block in section.blocks -%}
+        {%- assign art = 'castlefit-portal-' | append: block.settings.art | append: '.jpg' -%}
+
+        <a class="cfp-category" href="{{ block.settings.link | default: all_videos_url }}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 760 | image_tag: alt: '', loading: 'lazy' }}
+          {%- else -%}
+            <img src="{{ art | asset_url }}" alt="" loading="lazy">
+          {%- endif -%}
+          <span class="cfp-category__text">
+            <span class="cfp-category__title">{{ block.settings.title | escape }}</span>
+            <span class="cfp-category__hint">{{ block.settings.hint | escape }}</span>
+          </span>
+        </a>
+      {%- endfor -%}
+    </div>
+
+    <div class="cfp-arrows">
+      <button type="button" data-portal-slide="-1" aria-label="Previous cards">
+        <img class="cfp-arrows__back" src="{{ 'castlefit-portal-arrow.svg' | asset_url }}" alt="" width="16" height="16">
+      </button>
+      <button type="button" data-portal-slide="1" aria-label="Next cards">
+        <img src="{{ 'castlefit-portal-arrow.svg' | asset_url }}" alt="" width="16" height="16">
+      </button>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CastleFit categories",
+  "tag": "section",
+  "class": "cf-mixed-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "categories_title",
+      "label": "Title",
+      "default": "What Are You Looking For Today?"
+    },
+    {
+      "type": "text",
+      "id": "categories_text",
+      "label": "Text",
+      "default": "Choose your class and start moving with CastleFIT."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "hint",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "All videos if empty."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "art",
+          "label": "Built-in image",
+          "options": [
+            {
+              "value": "pain",
+              "label": "Pain area"
+            },
+            {
+              "value": "level",
+              "label": "Level"
+            },
+            {
+              "value": "position",
+              "label": "Position"
+            },
+            {
+              "value": "purple",
+              "label": "Body area"
+            }
+          ],
+          "default": "pain"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CastleFit categories"
+    }
+  ]
+}
+{% endschema %}

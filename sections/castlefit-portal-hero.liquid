@@ -1,0 +1,66 @@
+{%- comment -%}
+  Portal greeting by first name. In the app the gate fills the name.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign all_videos_url = blogs['castlefit'].url
+-%}
+
+{{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
+
+<div class="cfp{% render 'castlefit-tier-classes' %}">
+  <div class="cfp-hero">
+    {%- if s.hero_image != blank -%}
+      {{ s.hero_image | image_url: width: 2880 | image_tag: class: 'cfp-hero__image', alt: '', sizes: '100vw' }}
+    {%- else -%}
+      <img class="cfp-hero__image" src="{{ 'castlefit-portal-hero.jpg' | asset_url }}" alt="">
+    {%- endif -%}
+
+    <h1 class="cfp-hero__title">
+      {{- s.hero_title | escape -}}
+      <span data-portal-name>{% if customer.first_name != blank %}, {{ customer.first_name | capitalize | escape }}!{% endif %}</span>
+    </h1>
+
+    <a class="cfp-pill cfp-pill--light" href="{{ all_videos_url }}" data-portal-tier="castlefit">{{ s.button_label | escape }}</a>
+    <a class="cfp-pill cfp-pill--light" href="{{ blogs['afterdark'].url }}" data-portal-tier="no_castlefit">{{ s.button_label | escape }}</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CastleFit portal hero",
+  "tag": "section",
+  "class": "cf-mixed-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Title",
+      "info": "The member's first name is added after it.",
+      "default": "Welcome to CastleFIT"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "All Videos"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CastleFit portal hero"
+    }
+  ]
+}
+{% endschema %}

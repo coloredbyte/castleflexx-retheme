@@ -1,0 +1,106 @@
+{%- comment -%}
+  The class left unfinished, or the next one for a new member.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign all_videos_url = blogs['castlefit'].url
+-%}
+
+{{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
+
+<div class="cfp{% render 'castlefit-tier-classes' %}">
+  <div class="cfp-block cfp-block--center">
+    <div class="cfp-keep" hidden>
+      <h2 class="cfp-title" data-portal-keep-heading data-started="{{ s.heading | escape }}" data-new="{{ s.new_heading | escape }}">{{ s.heading | escape }}</h2>
+
+      <div class="cfp-keep__card">
+        <a class="cfp-keep__media" href="{{ all_videos_url }}" data-portal-keep-link aria-label="Play">
+          <img src="{% if s.image != blank %}{{ s.image | image_url: width: 1280 }}{% else %}{{ 'castlefit-portal-started.jpg' | asset_url }}{% endif %}" alt="" loading="lazy" data-portal-keep-image>
+        </a>
+
+        <div class="cfp-keep__info">
+          <span class="cfp-keep__series" data-portal-keep-series></span>
+          <span class="cfp-keep__title" data-portal-keep-title></span>
+
+          <div class="cfp-keep__meta">
+            <span data-portal-keep-time></span>
+            <span class="cfp-keep__level" data-portal-keep-level></span>
+            <button type="button" class="castlefit--favorites cfp-keep__favorite" data-castlefit-favorites="" data-portal-keep-favorite data-label-on="{{ s.saved_label | escape }}" data-label-off="{{ s.save_label | escape }}">
+              <span class="castlefit--favorites_text">{{ s.save_label | escape }}</span>
+            </button>
+          </div>
+
+          <div class="cfp-bar"><div data-portal-keep-bar></div></div>
+
+          <a class="cfp-pill cfp-keep__continue" href="{{ all_videos_url }}" data-portal-keep-link>
+            <img src="{{ 'castlefit-portal-play.svg' | asset_url }}" alt="" width="11" height="14">
+            <span data-portal-keep-button data-started="{{ s.button_label | escape }}" data-new="{{ s.new_button_label | escape }}">{{ s.button_label | escape }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CastleFit keep watching",
+  "tag": "section",
+  "class": "cf-mixed-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Keep Watching"
+    },
+    {
+      "type": "text",
+      "id": "new_heading",
+      "label": "Heading for new members",
+      "default": "Start Here"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "Continue"
+    },
+    {
+      "type": "text",
+      "id": "new_button_label",
+      "label": "Button for new members",
+      "default": "Start"
+    },
+    {
+      "type": "text",
+      "id": "save_label",
+      "label": "Favorite button",
+      "default": "Add to favorites"
+    },
+    {
+      "type": "text",
+      "id": "saved_label",
+      "label": "Favorite button, saved",
+      "default": "Saved to favorites"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Shown when the class has none."
+    }
+  ],
+  "presets": [
+    {
+      "name": "CastleFit keep watching"
+    }
+  ]
+}
+{% endschema %}

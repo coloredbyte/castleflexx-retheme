@@ -1,0 +1,123 @@
+{%- comment -%}
+  Getting Started and After Dark. A tier the member lacks is offered for
+  sale instead.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign all_videos_url = blogs['castlefit'].url
+  assign after_dark_url = blogs['afterdark'].url
+-%}
+
+{{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
+
+<div class="cfp{% render 'castlefit-tier-classes' %}">
+  <div class="cfp-block cfp-block--center">
+    <div class="cfp-intro">
+      <h2 class="cfp-title" data-portal-tier="castlefit">{{ s.series_title | escape }}</h2>
+      <a class="cfp-pill" href="{{ all_videos_url }}" data-portal-tier="castlefit">{{ s.button_label | escape }}</a>
+    </div>
+
+    <div class="cfp-features">
+      <a class="cfp-feature" href="{{ all_videos_url }}" data-portal-next data-portal-tier="castlefit">
+        <img src="{% if s.series_image != blank %}{{ s.series_image | image_url: width: 1200 }}{% else %}{{ 'castlefit-portal-started.jpg' | asset_url }}{% endif %}" alt="" loading="lazy">
+        <span class="cfp-feature__text">
+          <span class="cfp-feature__title">{{ s.series_card | escape }}</span>
+          <span data-portal-series-meta></span>
+          <span class="cfp-feature__bar"><span data-portal-series-bar></span></span>
+        </span>
+      </a>
+
+      <a class="cfp-feature" href="/products/castlefit" data-portal-tier="no_castlefit">
+        <img src="{% if s.series_image != blank %}{{ s.series_image | image_url: width: 1200 }}{% else %}{{ 'castlefit-portal-started.jpg' | asset_url }}{% endif %}" alt="" loading="lazy">
+        <span class="cfp-feature__text">
+          <span class="cfp-feature__title">{{ s.castlefit_card | escape }}</span>
+          <span>{{ s.offer_text | escape }}</span>
+        </span>
+      </a>
+
+      <a class="cfp-feature" href="{{ after_dark_url }}" data-portal-tier="after_dark">
+        <img src="{% if s.after_dark_image != blank %}{{ s.after_dark_image | image_url: width: 1200 }}{% else %}{{ 'castlefit-portal-dark.jpg' | asset_url }}{% endif %}" alt="" loading="lazy">
+        <span class="cfp-feature__text">
+          <span class="cfp-feature__title">{{ s.after_dark_card | escape }}</span>
+          <span data-portal-ad-meta></span>
+          <span class="cfp-feature__bar"><span data-portal-ad-bar></span></span>
+        </span>
+      </a>
+
+      <a class="cfp-feature" href="/products/after-dark-standalone" data-portal-tier="no_after_dark">
+        <img src="{% if s.after_dark_image != blank %}{{ s.after_dark_image | image_url: width: 1200 }}{% else %}{{ 'castlefit-portal-dark.jpg' | asset_url }}{% endif %}" alt="" loading="lazy">
+        <span class="cfp-feature__text">
+          <span class="cfp-feature__title">{{ s.after_dark_card | escape }}</span>
+          <span>{{ s.offer_text | escape }}</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CastleFit series cards",
+  "tag": "section",
+  "class": "cf-mixed-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "series_title",
+      "label": "Title",
+      "default": "+200 Classes for Specific Pain Areas"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "See All Videos"
+    },
+    {
+      "type": "text",
+      "id": "series_card",
+      "label": "Getting Started card",
+      "default": "Getting Started"
+    },
+    {
+      "type": "text",
+      "id": "castlefit_card",
+      "label": "CastleFIT offer card",
+      "default": "CastleFIT"
+    },
+    {
+      "type": "text",
+      "id": "after_dark_card",
+      "label": "After Dark card",
+      "default": "After Dark"
+    },
+    {
+      "type": "text",
+      "id": "offer_text",
+      "label": "Offer text",
+      "default": "Add it to your membership"
+    },
+    {
+      "type": "image_picker",
+      "id": "series_image",
+      "label": "Getting Started image"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_dark_image",
+      "label": "After Dark image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CastleFit series cards"
+    }
+  ]
+}
+{% endschema %}

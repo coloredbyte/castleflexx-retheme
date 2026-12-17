@@ -1,0 +1,86 @@
+{%- comment -%}
+  Share of classes done: Getting Started, or After Dark for members with
+  only that. Filled in by assets/castlefit-portal.js.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign all_videos_url = blogs['castlefit'].url
+-%}
+
+{{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
+
+<div class="cfp{% render 'castlefit-tier-classes' %}" data-series="{{ s.series_name | escape }}">
+  <div class="cfp-block">
+    <h2 class="cfp-heading">{{ s.heading | escape }}</h2>
+
+    <div class="cfp-progress">
+      <div class="cfp-progress__card">
+        <div class="cfp-progress__name">
+          <span class="cfp-progress__badge" data-portal-percent>0%</span>
+          <span data-portal-tier="castlefit">{{ s.progress_title | escape }}</span>
+          <span data-portal-tier="no_castlefit">{{ s.after_dark_title | escape }}</span>
+        </div>
+        <div class="cfp-progress__actions">
+          <span class="cfp-progress__count" data-portal-count></span>
+          <a class="cfp-pill" href="{{ all_videos_url }}" data-portal-next>
+            <img src="{{ 'castlefit-portal-play.svg' | asset_url }}" alt="" width="11" height="14">
+            {{ s.button_label | escape }}
+          </a>
+        </div>
+      </div>
+      <div class="cfp-bar"><div data-portal-bar></div></div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CastleFit portal progress",
+  "tag": "section",
+  "class": "cf-mixed-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your Progress"
+    },
+    {
+      "type": "text",
+      "id": "progress_title",
+      "label": "CastleFit title",
+      "default": "CastleFIT Beginner Classes"
+    },
+    {
+      "type": "text",
+      "id": "after_dark_title",
+      "label": "After Dark title",
+      "default": "After Dark Classes"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "Continue"
+    },
+    {
+      "type": "text",
+      "id": "series_name",
+      "label": "Series it counts",
+      "info": "Must match the class category exactly.",
+      "default": "Getting Started Series"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CastleFit portal progress"
+    }
+  ]
+}
+{% endschema %}

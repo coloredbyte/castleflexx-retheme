@@ -339,6 +339,11 @@
         <script src="{{ 'quote-request.js' | asset_url }}" defer></script>
       {% endif %}
       <script src="{{ 'video.js' | asset_url }}" defer></script>
+      {%- comment -%} Read by castlefit-portal.js, whichever portal sections are on. {%- endcomment -%}
+      {% if template.name == 'page' and template.suffix == 'castle-fit' %}
+        {% render 'castlefit-class-data', blog_handle: 'castlefit' %}
+        {% render 'castlefit-class-data', blog_handle: 'afterdark' %}
+      {% endif %}
       {% if template.suffix contains 'castle-fit' %}
         <script src="https://player.vimeo.com/api/player.js" defer></script>
         <script src="{{ 'castlefit-progress.js' | asset_url }}" defer></script>

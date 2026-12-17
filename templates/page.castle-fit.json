@@ -1,7 +1,16 @@
 {
   "sections": {
-    "main": {
-      "type": "castlefit-portal-home",
+    "hero": {
+      "type": "castlefit-portal-hero",
+      "settings": {}
+    },
+    "progress": {
+      "type": "castlefit-portal-progress",
+      "settings": {}
+    },
+    "explore": {
+      "type": "castlefit-portal-explore",
+      "settings": {},
       "blocks": {
         "back": {
           "type": "tile",
@@ -34,7 +43,23 @@
             "tag": "tight calves",
             "art": "calves"
           }
-        },
+        }
+      },
+      "block_order": [
+        "back",
+        "hip",
+        "plantar",
+        "calves"
+      ]
+    },
+    "keep": {
+      "type": "castlefit-portal-keep",
+      "settings": {}
+    },
+    "categories": {
+      "type": "castlefit-portal-categories",
+      "settings": {},
+      "blocks": {
         "pain": {
           "type": "category",
           "settings": {
@@ -69,19 +94,28 @@
         }
       },
       "block_order": [
-        "back",
-        "hip",
-        "plantar",
-        "calves",
         "pain",
         "level",
         "position",
         "body"
-      ],
+      ]
+    },
+    "series": {
+      "type": "castlefit-portal-series",
+      "settings": {}
+    },
+    "ad-banner": {
+      "type": "castlefit-portal-ad-banner",
       "settings": {}
     }
   },
   "order": [
-    "main"
+    "hero",
+    "progress",
+    "explore",
+    "keep",
+    "categories",
+    "series",
+    "ad-banner"
   ]
 }

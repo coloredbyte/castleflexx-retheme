@@ -40,7 +40,7 @@ html.appbrew-in-app:not(.appbrew-castlefit):not(.appbrew-after-dark) .cfp [data-
 .cfp-bar { height: 7px; border-radius: 10px; background: var(--cfp-track); }
 .cfp-bar div { height: 100%; width: 0; border-radius: 100px; background: var(--cfp-ink); }
 
-.cfp-block { display: flex; flex-direction: column; gap: 28px; padding: 40px 20px; max-width: 1240px; margin: 0 auto; }
+.cfp-block { display: flex; flex-direction: column; gap: 28px; padding: 24px 20px; max-width: 1240px; margin: 0 auto; }
 .cfp-block--center { align-items: center; }
 .cfp .cfp-heading, .cfp .cfp-title { font-size: 28px; }
 .cfp .cfp-title { text-align: center; }
@@ -132,7 +132,7 @@ html.appbrew-in-app:not(.appbrew-castlefit):not(.appbrew-after-dark) .cfp [data-
 .cfp-banner span + span { background-position: left center; }
 
 @media screen and (min-width: 990px) {
-  .cfp-block { gap: 32px; padding: 60px 20px 40px; }
+  .cfp-block { gap: 32px; padding: 40px 20px; }
   .cfp .cfp-heading { font-size: 32px; }
   .cfp .cfp-title { font-size: 40px; }
   .cfp .cfp-pill { padding: 0 40px; font-size: 16px; }

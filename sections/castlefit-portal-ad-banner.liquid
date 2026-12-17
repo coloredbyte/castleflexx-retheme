@@ -1,0 +1,59 @@
+{%- comment -%}
+  After Dark banner: members go to their next class, others to the
+  purchase page. Phones stack the two halves of the image.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign all_videos_url = blogs['castlefit'].url
+
+  paginate blogs['afterdark'].articles by 250
+    assign after_dark_urls = blogs['afterdark'].articles | map: 'url' | join: ','
+  endpaginate
+-%}
+
+{{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
+
+<div class="cfp{% render 'castlefit-tier-classes' %}">
+  {%- liquid
+    assign banner = 'castlefit-portal-darkbanner.jpg' | asset_url
+    if s.banner_image != blank
+      assign banner = s.banner_image | image_url: width: 2400
+    endif
+  -%}
+  <div class="cfp-banner" style="--cfp-banner: url('{{ banner }}')">
+    <a href="{{ after_dark_urls | split: ',' | first }}" data-ad-next-banner data-ad-classes="{{ after_dark_urls }}" data-portal-tier="after_dark" aria-label="After Dark. Start a class">
+      <span></span><span></span>
+    </a>
+    <a href="/products/after-dark-standalone" data-portal-tier="no_after_dark" aria-label="Get After Dark">
+      <span></span><span></span>
+    </a>
+  </div>
+
+  <script src="{{ 'after-dark-next.js' | asset_url }}" defer></script>
+</div>
+
+{% schema %}
+{
+  "name": "CastleFit AD banner",
+  "tag": "section",
+  "class": "cf-mixed-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CastleFit AD banner"
+    }
+  ]
+}
+{% endschema %}

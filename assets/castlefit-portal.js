@@ -10,6 +10,7 @@
   const TIER = { CASTLEFIT: 'castlefit', AFTER_DARK: 'after_dark' };
   const APP_AFTER_DARK = 'appbrew-after-dark';
   const APP_CASTLEFIT = 'appbrew-castlefit';
+  const DEFAULT_SERIES = 'Getting Started Series';
 
   // "Back Pain" and the tag URL's "back-pain" are the same tag.
   const slug = (text) => String(text).toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -62,7 +63,8 @@
     const view = buildView({
       fit: readClasses('castlefit'),
       ad: readClasses('afterdark'),
-      series: root.dataset.series,
+      // Set on the progress section, which may be switched off.
+      series: document.querySelector('[data-series]')?.dataset.series || DEFAULT_SERIES,
       progress: window.castlefitProgress,
       tier: tierOf(root),
     });
@@ -104,12 +106,14 @@
     const { item, percent, started } = keep;
     const level = item.tags.find((tag) => ['beginner', 'intermediate', 'advanced'].includes(tag.toLowerCase()));
 
-    setText('keep-heading', started ? 'Keep Watching' : 'Start Here');
+    // Wording for both states comes from the section settings.
+    const label = started ? 'started' : 'new';
+    each('keep-heading', (node) => { node.textContent = node.dataset[label]; });
+    each('keep-button', (node) => { node.textContent = node.dataset[label]; });
     setText('keep-series', item.series[0] || '');
     setText('keep-title', item.title);
     setText('keep-time', item.minutes ? `${item.minutes} min` : '');
     setText('keep-level', level || '');
-    setText('keep-button', started ? 'Continue' : 'Start');
     setWidth('keep-bar', percent);
     setLink('keep-link', item.url);
 
@@ -144,20 +148,22 @@
     });
   }
 
+  // One root per portal section.
   function init() {
-    const root = document.querySelector('.cfp');
-    if (!root) {
+    const roots = [...document.querySelectorAll('.cfp')];
+    if (!roots.length) {
       return;
     }
 
-    paint(root);
-    initCarousel(root);
+    const paintAll = () => roots.forEach(paint);
+    paintAll();
+    roots.forEach(initCarousel);
 
     // Repaint once the app reports the member's tiers.
-    new MutationObserver(() => paint(root)).observe(document.documentElement, { attributeFilter: ['class'] });
+    new MutationObserver(paintAll).observe(document.documentElement, { attributeFilter: ['class'] });
 
     // Back from a class: the browser may restore the page without reloading.
-    window.addEventListener('pageshow', () => paint(root));
+    window.addEventListener('pageshow', paintAll);
   }
 
   // Browser runs it, tests import the view builder.

@@ -1,0 +1,120 @@
+{%- comment -%}
+  Picture tiles for common pain areas, each opening the classes with its tag.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign all_videos_url = blogs['castlefit'].url
+-%}
+
+{{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
+
+<div class="cfp{% render 'castlefit-tier-classes' %}">
+  <div class="cfp-block">
+    <div class="cfp-explore" data-portal-tier="castlefit">
+      <h2 class="cfp-explore__heading">{{ s.heading | escape }}</h2>
+
+      <div class="cfp-tiles">
+        {%- for block in section.blocks -%}
+          {%- assign art = 'castlefit-portal-' | append: block.settings.art | append: '.jpg' -%}
+
+          <a class="cfp-tile" href="{{ all_videos_url }}/tagged/{{ block.settings.tag | handleize }}" {{ block.shopify_attributes }}>
+            <span class="cfp-tile__image">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 400 | image_tag: alt: '', loading: 'lazy' }}
+              {%- else -%}
+                <img src="{{ art | asset_url }}" alt="" loading="lazy">
+              {%- endif -%}
+            </span>
+            <span class="cfp-tile__text">
+              <span class="cfp-tile__title">{{ block.settings.title | escape }}</span>
+              <span data-portal-tag="{{ block.settings.tag | escape }}"></span>
+            </span>
+          </a>
+        {%- endfor -%}
+      </div>
+
+      <a class="cfp-pill cfp-explore__all" href="{{ all_videos_url }}">{{ s.button_label | escape }}</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CastleFit pain areas",
+  "tag": "section",
+  "class": "cf-mixed-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "More to Explore"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "Explore All"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Pain area tile",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Class tag",
+          "info": "Counts and opens classes with this tag."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "art",
+          "label": "Built-in image",
+          "options": [
+            {
+              "value": "back",
+              "label": "Back"
+            },
+            {
+              "value": "hip",
+              "label": "Hip"
+            },
+            {
+              "value": "plantar",
+              "label": "Foot"
+            },
+            {
+              "value": "calves",
+              "label": "Calves"
+            }
+          ],
+          "default": "back"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CastleFit pain areas"
+    }
+  ]
+}
+{% endschema %}
