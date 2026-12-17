@@ -58,6 +58,21 @@
        tap play -> clone placeholder iframe -> src + autoplay -> play
        tap another card -> previous clone removed, placeholder restored
   */
+  // Records how far the member got; a finished class ticks its rail box.
+  function trackProgress(player, container) {
+    const videoId = container.closest('[data-videoid]')?.dataset.videoid;
+    if (!videoId || !window.castlefitProgress) {
+      return;
+    }
+
+    window.castlefitProgress.follow(player, videoId.replace('video-', ''), () => {
+      const box = document.querySelector(`input[data-video-id="${videoId}"]`);
+      if (box && !box.checked) {
+        box.click();
+      }
+    });
+  }
+
   function initVimeo() {
     const START_TIMEOUT_MS = 3000;
     const AUTOPLAY_PARAM = '&autoplay=1';
@@ -102,6 +117,7 @@
 
       const player = new Vimeo.Player(frame);
       active = { container, placeholder, frame, player };
+      trackProgress(player, container);
 
       // Android WebView may block scripted playback without a tap inside
       // the iframe. If nothing starts, uncover Vimeo's own play button.
