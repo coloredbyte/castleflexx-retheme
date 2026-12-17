@@ -2140,8 +2140,8 @@
         "heading_gFabhd": {
           "type": "heading",
           "settings": {
-            "subheading": "",
-            "heading": "About the Inventor",
+            "subheading": "ABOUT THE INVENTOR",
+            "heading": "Dan Castle's Inventions for Chronic Pain",
             "highlight_type": "font_highlight",
             "heading_base_size": 100,
             "heading_tag": "h2",
