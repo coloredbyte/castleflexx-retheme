@@ -39,8 +39,8 @@
     return { up, keep, series: summary(gettingStarted), afterDark: summary(ad), countTag };
   }
 
-  function readClasses(root, handle) {
-    const node = root.querySelector(`[data-castlefit-classes="${handle}"]`);
+  function readClasses(handle) {
+    const node = document.querySelector(`[data-castlefit-classes="${handle}"]`);
     try {
       // A class without a category arrives as null.
       return JSON.parse(node.textContent).map((item) => ({ ...item, series: item.series || [] }));
@@ -60,8 +60,8 @@
 
   function paint(root) {
     const view = buildView({
-      fit: readClasses(root, 'castlefit'),
-      ad: readClasses(root, 'afterdark'),
+      fit: readClasses('castlefit'),
+      ad: readClasses('afterdark'),
       series: root.dataset.series,
       progress: window.castlefitProgress,
       tier: tierOf(root),
@@ -162,7 +162,7 @@
 
   // Browser runs it, tests import the view builder.
   if (typeof module !== 'undefined') {
-    module.exports = { buildView };
+    module.exports = { buildView, paint };
     return;
   }
 

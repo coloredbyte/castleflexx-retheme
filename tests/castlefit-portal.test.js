@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { createProgress } = require('../assets/castlefit-progress.js');
-const { buildView } = require('../assets/castlefit-portal.js');
+const { buildView, paint } = require('../assets/castlefit-portal.js');
 
 const item = (id, series, tags = []) => ({ id, title: `Class ${id}`, url: `/c/${id}`, series: [series], tags, minutes: 10, image: '' });
 
@@ -62,4 +62,27 @@ test('empty blogs do not break the page', () => {
 
   assert.equal(result.keep, null);
   assert.equal(result.up.url, null);
+});
+
+// The class JSON is rendered beside the portal block, not inside it.
+test('paints counts from class data outside the root', () => {
+  const count = { textContent: '' };
+  const data = { textContent: JSON.stringify(FIT) };
+
+  global.document = {
+    documentElement: { classList: { contains: () => false } },
+    querySelector: (selector) => (selector.includes('"castlefit"') ? data : null),
+  };
+  global.window = { castlefitProgress: memory() };
+
+  const root = {
+    dataset: { series: SERIES },
+    classList: { contains: (name) => name === 'cfp--fit' },
+    querySelector: () => null,
+    querySelectorAll: (selector) => (selector === '[data-portal-count]' ? [count] : []),
+  };
+
+  paint(root);
+
+  assert.equal(count.textContent, '0 / 2 videos');
 });
