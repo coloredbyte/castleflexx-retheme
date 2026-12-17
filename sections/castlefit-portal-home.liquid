@@ -1,0 +1,307 @@
+{%- comment -%}
+  CastleFit portal home: greeting, progress, pain areas, keep watching,
+  category carousel, series cards and the After Dark banner.
+
+  Members see only their tiers. Every tier is in the markup and CSS hides
+  the rest, because in the app tags only arrive after load:
+
+    data-portal-tier="castlefit | after_dark | no_castlefit | no_after_dark"
+
+  Numbers are filled in by assets/castlefit-portal.js.
+{%- endcomment -%}
+
+{%- liquid
+  # Array, not string: whole-tag match, so 'inactive subscriber' never
+  # satisfies 'active subscriber'.
+  assign portal_tags = customer.tags | join: ',' | downcase | split: ','
+
+  assign tier_classes = ''
+  if portal_tags contains 'active subscriber' or request.design_mode
+    assign tier_classes = tier_classes | append: ' cfp--fit'
+  endif
+  if portal_tags contains 'after dark subscriber' or request.design_mode
+    assign tier_classes = tier_classes | append: ' cfp--ad'
+  endif
+
+  assign s = section.settings
+  assign all_videos_url = blogs['castlefit'].url
+  assign after_dark_url = blogs['afterdark'].url
+
+  paginate blogs['afterdark'].articles by 250
+    assign after_dark_urls = blogs['afterdark'].articles | map: 'url' | join: ','
+  endpaginate
+-%}
+
+{{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
+
+<div class="cfp{{ tier_classes }}" data-series="{{ s.series_name | escape }}">
+  <div class="cfp-hero">
+    {%- if s.hero_image != blank -%}
+      {{ s.hero_image | image_url: width: 2880 | image_tag: class: 'cfp-hero__image', alt: '', sizes: '100vw' }}
+    {%- else -%}
+      <img class="cfp-hero__image" src="{{ 'castlefit-portal-hero.jpg' | asset_url }}" alt="">
+    {%- endif -%}
+
+    <h1 class="cfp-hero__title">
+      {{- s.hero_title | escape -}}
+      <span data-portal-name>{% if customer.first_name != blank %}, {{ customer.first_name | capitalize | escape }}!{% endif %}</span>
+    </h1>
+
+    <a class="cfp-pill cfp-pill--light" href="{{ all_videos_url }}" data-portal-tier="castlefit">All Videos</a>
+    <a class="cfp-pill cfp-pill--light" href="{{ after_dark_url }}" data-portal-tier="no_castlefit">All Videos</a>
+  </div>
+
+  <div class="cfp-block">
+    <h2 class="cfp-heading">Your Progress</h2>
+
+    <div class="cfp-progress">
+      <div class="cfp-progress__card">
+        <div class="cfp-progress__name">
+          <span class="cfp-progress__badge" data-portal-percent>0%</span>
+          <span data-portal-tier="castlefit">{{ s.progress_title | escape }}</span>
+          <span data-portal-tier="no_castlefit">After Dark Classes</span>
+        </div>
+        <div class="cfp-progress__actions">
+          <span class="cfp-progress__count" data-portal-count></span>
+          <a class="cfp-pill" href="{{ all_videos_url }}" data-portal-next>
+            <img src="{{ 'castlefit-portal-play.svg' | asset_url }}" alt="" width="11" height="14">
+            Continue
+          </a>
+        </div>
+      </div>
+      <div class="cfp-bar"><div data-portal-bar></div></div>
+    </div>
+
+    <div class="cfp-explore" data-portal-tier="castlefit">
+      <h2 class="cfp-explore__heading">More to Explore</h2>
+
+      <div class="cfp-tiles">
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'tile' -%}{%- continue -%}{%- endif -%}
+          {%- assign art = 'castlefit-portal-' | append: block.settings.art | append: '.jpg' -%}
+
+          <a class="cfp-tile" href="{{ all_videos_url }}/tagged/{{ block.settings.tag | handleize }}" {{ block.shopify_attributes }}>
+            <span class="cfp-tile__image">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 400 | image_tag: alt: '', loading: 'lazy' }}
+              {%- else -%}
+                <img src="{{ art | asset_url }}" alt="" loading="lazy">
+              {%- endif -%}
+            </span>
+            <span class="cfp-tile__text">
+              <span class="cfp-tile__title">{{ block.settings.title | escape }}</span>
+              <span data-portal-tag="{{ block.settings.tag | escape }}"></span>
+            </span>
+          </a>
+        {%- endfor -%}
+      </div>
+
+      <a class="cfp-pill cfp-explore__all" href="{{ all_videos_url }}">Explore All</a>
+    </div>
+  </div>
+
+  <div class="cfp-block cfp-block--center">
+    <div class="cfp-keep" hidden>
+      <h2 class="cfp-title" data-portal-keep-heading>Keep Watching</h2>
+
+      <div class="cfp-keep__card">
+        <a class="cfp-keep__media" href="{{ all_videos_url }}" data-portal-keep-link aria-label="Play">
+          <img src="{{ 'castlefit-portal-started.jpg' | asset_url }}" alt="" loading="lazy" data-portal-keep-image>
+        </a>
+
+        <div class="cfp-keep__info">
+          <span class="cfp-keep__series" data-portal-keep-series></span>
+          <span class="cfp-keep__title" data-portal-keep-title></span>
+
+          <div class="cfp-keep__meta">
+            <span data-portal-keep-time></span>
+            <span class="cfp-keep__level" data-portal-keep-level></span>
+            <button type="button" class="castlefit--favorites cfp-keep__favorite" data-castlefit-favorites="" data-portal-keep-favorite data-label-on="Saved to favorites" data-label-off="Add to favorites">
+              <span class="castlefit--favorites_text">Add to favorites</span>
+            </button>
+          </div>
+
+          <div class="cfp-bar"><div data-portal-keep-bar></div></div>
+
+          <a class="cfp-pill cfp-keep__continue" href="{{ all_videos_url }}" data-portal-keep-link>
+            <img src="{{ 'castlefit-portal-play.svg' | asset_url }}" alt="" width="11" height="14">
+            <span data-portal-keep-button>Continue</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cfp-categories" data-portal-tier="castlefit">
+    <div class="cfp-categories__head">
+      <h2 class="cfp-title">{{ s.categories_title | escape }}</h2>
+      <p>{{ s.categories_text | escape }}</p>
+    </div>
+
+    <div class="cfp-track">
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'category' -%}{%- continue -%}{%- endif -%}
+        {%- assign art = 'castlefit-portal-' | append: block.settings.art | append: '.jpg' -%}
+
+        <a class="cfp-category" href="{{ block.settings.link | default: all_videos_url }}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 760 | image_tag: alt: '', loading: 'lazy' }}
+          {%- else -%}
+            <img src="{{ art | asset_url }}" alt="" loading="lazy">
+          {%- endif -%}
+          <span class="cfp-category__text">
+            <span class="cfp-category__title">{{ block.settings.title | escape }}</span>
+            <span class="cfp-category__hint">{{ block.settings.hint | escape }}</span>
+          </span>
+        </a>
+      {%- endfor -%}
+    </div>
+
+    <div class="cfp-arrows">
+      <button type="button" data-portal-slide="-1" aria-label="Previous cards">
+        <img class="cfp-arrows__back" src="{{ 'castlefit-portal-arrow.svg' | asset_url }}" alt="" width="16" height="16">
+      </button>
+      <button type="button" data-portal-slide="1" aria-label="Next cards">
+        <img src="{{ 'castlefit-portal-arrow.svg' | asset_url }}" alt="" width="16" height="16">
+      </button>
+    </div>
+  </div>
+
+  <div class="cfp-block cfp-block--center">
+    <div class="cfp-intro">
+      <h2 class="cfp-title" data-portal-tier="castlefit">{{ s.series_title | escape }}</h2>
+      <a class="cfp-pill" href="{{ all_videos_url }}" data-portal-tier="castlefit">See All Videos</a>
+    </div>
+
+    <div class="cfp-features">
+      <a class="cfp-feature" href="{{ all_videos_url }}" data-portal-next data-portal-tier="castlefit">
+        <img src="{% if s.series_image != blank %}{{ s.series_image | image_url: width: 1200 }}{% else %}{{ 'castlefit-portal-started.jpg' | asset_url }}{% endif %}" alt="" loading="lazy">
+        <span class="cfp-feature__text">
+          <span class="cfp-feature__title">Getting Started</span>
+          <span data-portal-series-meta></span>
+          <span class="cfp-feature__bar"><span data-portal-series-bar></span></span>
+        </span>
+      </a>
+
+      <a class="cfp-feature" href="/products/castlefit" data-portal-tier="no_castlefit">
+        <img src="{% if s.series_image != blank %}{{ s.series_image | image_url: width: 1200 }}{% else %}{{ 'castlefit-portal-started.jpg' | asset_url }}{% endif %}" alt="" loading="lazy">
+        <span class="cfp-feature__text">
+          <span class="cfp-feature__title">CastleFIT</span>
+          <span>Add it to your membership</span>
+        </span>
+      </a>
+
+      <a class="cfp-feature" href="{{ after_dark_url }}" data-portal-tier="after_dark">
+        <img src="{% if s.after_dark_image != blank %}{{ s.after_dark_image | image_url: width: 1200 }}{% else %}{{ 'castlefit-portal-dark.jpg' | asset_url }}{% endif %}" alt="" loading="lazy">
+        <span class="cfp-feature__text">
+          <span class="cfp-feature__title">After Dark</span>
+          <span data-portal-ad-meta></span>
+          <span class="cfp-feature__bar"><span data-portal-ad-bar></span></span>
+        </span>
+      </a>
+
+      <a class="cfp-feature" href="/products/after-dark-standalone" data-portal-tier="no_after_dark">
+        <img src="{% if s.after_dark_image != blank %}{{ s.after_dark_image | image_url: width: 1200 }}{% else %}{{ 'castlefit-portal-dark.jpg' | asset_url }}{% endif %}" alt="" loading="lazy">
+        <span class="cfp-feature__text">
+          <span class="cfp-feature__title">After Dark</span>
+          <span>Add it to your membership</span>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  {%- liquid
+    assign banner = 'castlefit-portal-darkbanner.jpg' | asset_url
+    if s.banner_image != blank
+      assign banner = s.banner_image | image_url: width: 2400
+    endif
+  -%}
+  <div class="cfp-banner" style="--cfp-banner: url('{{ banner }}')">
+    <a href="{{ after_dark_urls | split: ',' | first }}" data-ad-next-banner data-ad-classes="{{ after_dark_urls }}" data-portal-tier="after_dark" aria-label="After Dark. Start a class">
+      <span></span><span></span>
+    </a>
+    <a href="/products/after-dark-standalone" data-portal-tier="no_after_dark" aria-label="Get After Dark">
+      <span></span><span></span>
+    </a>
+  </div>
+</div>
+
+{% render 'castlefit-class-data', blog_handle: 'castlefit' %}
+{% render 'castlefit-class-data', blog_handle: 'afterdark' %}
+
+<script src="{{ 'after-dark-next.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "CastleFit portal home",
+  "tag": "section",
+  "class": "cf-mixed-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    { "type": "header", "content": "Greeting" },
+    { "type": "image_picker", "id": "hero_image", "label": "Image" },
+    { "type": "text", "id": "hero_title", "label": "Title", "default": "Welcome to CastleFIT", "info": "The member's first name is added after it." },
+    { "type": "header", "content": "Progress" },
+    { "type": "text", "id": "progress_title", "label": "CastleFit title", "default": "CastleFIT Beginner Classes" },
+    { "type": "text", "id": "series_name", "label": "Series it counts", "default": "Getting Started Series", "info": "Must match the class category exactly." },
+    { "type": "header", "content": "Category cards" },
+    { "type": "text", "id": "categories_title", "label": "Title", "default": "What Are You Looking For Today?" },
+    { "type": "text", "id": "categories_text", "label": "Text", "default": "Choose your class and start moving with CastleFIT." },
+    { "type": "header", "content": "Series cards and banner" },
+    { "type": "text", "id": "series_title", "label": "Title", "default": "+200 Classes for Specific Pain Areas" },
+    { "type": "image_picker", "id": "series_image", "label": "Getting Started image" },
+    { "type": "image_picker", "id": "after_dark_image", "label": "After Dark image" },
+    { "type": "image_picker", "id": "banner_image", "label": "After Dark banner" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Pain area tile",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "tag", "label": "Class tag", "info": "Counts and opens classes with this tag." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "select",
+          "id": "art",
+          "label": "Built-in image",
+          "options": [
+            { "value": "back", "label": "Back" },
+            { "value": "hip", "label": "Hip" },
+            { "value": "plantar", "label": "Foot" },
+            { "value": "calves", "label": "Calves" }
+          ],
+          "default": "back"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "name": "Category card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "hint", "label": "Text" },
+        { "type": "url", "id": "link", "label": "Link", "info": "All videos if empty." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "select",
+          "id": "art",
+          "label": "Built-in image",
+          "options": [
+            { "value": "pain", "label": "Pain area" },
+            { "value": "level", "label": "Level" },
+            { "value": "position", "label": "Position" },
+            { "value": "purple", "label": "Body area" }
+          ],
+          "default": "pain"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "CastleFit portal home" }
+  ]
+}
+{% endschema %}

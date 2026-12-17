@@ -1,0 +1,46 @@
+{% doc %}
+  Class list for the portal, as JSON, oldest first (series order).
+
+    <script type="application/json" data-castlefit-classes="castlefit">
+      [{ "id": "1", "title": "Day 1", "url": "/blogs/...", "series": [...],
+         "tags": [...], "minutes": 11, "image": "//cdn..." }]
+
+  Shopify pages at most 250 articles; a bigger blog needs paging here.
+
+  @param {string} blog_handle - 'castlefit' or 'afterdark'
+{% enddoc %}
+
+{%- paginate blogs[blog_handle].articles by 250 -%}
+  {%- assign classes = blogs[blog_handle].articles | sort: 'published_at' -%}
+  <script type="application/json" data-castlefit-classes="{{ blog_handle }}">
+    [
+      {%- for class_article in classes -%}
+        {%- liquid
+          assign video = class_article.metafields.custom.castlefit_video.value
+
+          # The typed "m:ss" wins: merged classes keep old media attached.
+          if video.duration.value != blank
+            assign minutes = video.duration.value | split: ':' | first | plus: 0
+          else
+            assign minutes = video.media.value.duration | divided_by: 60000
+          endif
+
+          assign image = ''
+          if class_article.image != blank
+            assign image = class_article.image | image_url: width: 640
+          endif
+        -%}
+        {
+          "id": {{ class_article.id | append: '' | json }},
+          "title": {{ class_article.title | json }},
+          "url": {{ class_article.url | json }},
+          "series": {{ class_article.metafields.custom.category.value | json }},
+          "tags": {{ class_article.tags | json }},
+          "minutes": {{ minutes | default: 0 }},
+          "image": {{ image | json }}
+        }
+        {%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  </script>
+{%- endpaginate -%}

@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "main": {
+      "type": "castlefit-portal-home",
+      "blocks": {
+        "back": {
+          "type": "tile",
+          "settings": {
+            "title": "Back Pain",
+            "tag": "back pain",
+            "art": "back"
+          }
+        },
+        "hip": {
+          "type": "tile",
+          "settings": {
+            "title": "Hip Pain",
+            "tag": "hip pain",
+            "art": "hip"
+          }
+        },
+        "plantar": {
+          "type": "tile",
+          "settings": {
+            "title": "Plantar Fasciitis",
+            "tag": "plantar fasciitis",
+            "art": "plantar"
+          }
+        },
+        "calves": {
+          "type": "tile",
+          "settings": {
+            "title": "Tight Calves",
+            "tag": "tight calves",
+            "art": "calves"
+          }
+        },
+        "pain": {
+          "type": "category",
+          "settings": {
+            "title": "Pain Area",
+            "hint": "Back Pain, Tight Calves, Plantar Fasciitis, Hip Pain...",
+            "art": "pain"
+          }
+        },
+        "level": {
+          "type": "category",
+          "settings": {
+            "title": "Level",
+            "hint": "Beginner, Intermediate, Advanced",
+            "art": "level"
+          }
+        },
+        "position": {
+          "type": "category",
+          "settings": {
+            "title": "Position",
+            "hint": "Seated, Standing, Lying Down, Floor-Based",
+            "art": "position"
+          }
+        },
+        "body": {
+          "type": "category",
+          "settings": {
+            "title": "Body Area",
+            "hint": "Neck & Shoulders, Upper Back, Lower Back...",
+            "art": "purple"
+          }
+        }
+      },
+      "block_order": [
+        "back",
+        "hip",
+        "plantar",
+        "calves",
+        "pain",
+        "level",
+        "position",
+        "body"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

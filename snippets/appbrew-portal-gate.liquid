@@ -135,6 +135,12 @@
       display: none !important;
     }
 
+    /* The portal home holds both tiers and hides its own parts, so the
+       section rules above must not hide it whole. */
+    html.appbrew-in-app #MainContent > .shopify-section.cf-mixed-section:not(#_) {
+      display: block !important;
+    }
+
     html.appbrew-in-app body.klaviyo-prevent-body-scrolling {
       overflow: visible !important;
     }
@@ -182,6 +188,7 @@
       function markSections() {
         var sections = document.querySelectorAll('.shopify-section')
         for (var i = 0; i < sections.length; i++) {
+          if (sections[i].classList.contains('cf-mixed-section')) continue
           if (sections[i].querySelector(AFTER_DARK_LINK)) {
             sections[i].classList.add('appbrew-after-dark-section')
           }
@@ -191,6 +198,7 @@
         for (var j = 0; j < main.children.length; j++) {
           var section = main.children[j]
           if (!section.classList.contains('shopify-section')) continue
+          if (section.classList.contains('cf-mixed-section')) continue
           if (section.querySelector(AFTER_DARK_LINK)) continue
           section.classList.add('appbrew-castlefit-section')
         }
@@ -205,11 +213,20 @@
       function injectName(customer) {
         var first = (customer.firstName || customer.displayName || '').trim()
         if (!first) return
+        var name = first.charAt(0).toUpperCase() + first.slice(1)
+
+        // Portal home greeting: "Welcome to CastleFIT, Jo!"
+        var slot = document.querySelector('[data-portal-name]')
+        if (slot) {
+          slot.textContent = ', ' + name + '!'
+          return
+        }
+
         var host = greetingHost()
         if (!host || host.querySelector('.appbrew-account-name')) return
         var span = document.createElement('span')
         span.className = 'appbrew-account-name'
-        span.textContent = ' ' + first.charAt(0).toUpperCase() + first.slice(1) + '!'
+        span.textContent = ' ' + name + '!'
         host.appendChild(span)
       }
 

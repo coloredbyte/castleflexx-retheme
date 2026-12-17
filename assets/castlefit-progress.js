@@ -2,6 +2,7 @@
   Member progress for the CastleFit portal, kept per device.
 
     completedVideos        -> ["video-<article id>", ...]   (shared with castlefit.js)
+    favorites              -> ["<article id>", ...]         (written by castlefit.js)
     castlefitLastWatched   -> {"id":"<article id>","seconds":361,"percent":33}
 
     follow(player) -> watch() -> last watched -> complete() -> ticked,
@@ -10,6 +11,7 @@
 (function (root) {
   const COMPLETED_KEY = 'completedVideos';
   const LAST_KEY = 'castlefitLastWatched';
+  const FAVORITES_KEY = 'favorites';
   const ID_PREFIX = 'video-';
 
   // Never offered as "next" to everyone, e.g. "Day 3 Age 65+ only".
@@ -86,6 +88,11 @@
       });
     }
 
+    function isFavorite(id) {
+      const list = read(FAVORITES_KEY);
+      return Array.isArray(list) && list.includes(id);
+    }
+
     // Progress through an ordered list of classes: [{ id, title }].
     function series(classes) {
       const ticked = new Set(completed());
@@ -99,7 +106,7 @@
       return { done, total, percent, next: next || classes[0] || null };
     }
 
-    return { complete, watch, lastWatched, resumeAt, follow, series };
+    return { complete, watch, lastWatched, resumeAt, follow, series, isFavorite };
   }
 
   // Browser global for the theme, export for the tests.

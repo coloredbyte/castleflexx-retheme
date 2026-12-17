@@ -1,0 +1,178 @@
+/* CastleFit portal home, to Luli's Figma. Phone first; desktop from 990px. */
+.cfp {
+  --cfp-ink: #191a1b;
+  --cfp-grey: #3e4044;
+  --cfp-soft: #f7f8f6;
+  --cfp-card: #f2f2f2;
+  --cfp-track: #dedede;
+  --cfp-blue: #b9cbdd;
+  color: var(--cfp-ink);
+  overflow: hidden;
+}
+
+.cfp a { color: inherit; text-decoration: none; }
+.cfp h1, .cfp h2 { margin: 0; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+.cfp img { display: block; }
+.cfp [hidden] { display: none !important; }
+.cfp a:focus-visible, .cfp button:focus-visible { outline: 3px solid var(--cfp-blue); outline-offset: 2px; }
+
+/* ---------- tiers ----------
+   Web: .cfp--fit / .cfp--ad from customer tags.
+   App: html.appbrew-castlefit / .appbrew-after-dark from the gate. */
+html:not(.appbrew-castlefit) .cfp:not(.cfp--fit) [data-portal-tier="castlefit"],
+html:not(.appbrew-after-dark) .cfp:not(.cfp--ad) [data-portal-tier="after_dark"],
+html.appbrew-castlefit .cfp [data-portal-tier="no_castlefit"],
+html.appbrew-after-dark .cfp [data-portal-tier="no_after_dark"],
+.cfp.cfp--fit [data-portal-tier="no_castlefit"],
+.cfp.cfp--ad [data-portal-tier="no_after_dark"],
+html.appbrew-in-app:not(.appbrew-castlefit):not(.appbrew-after-dark) .cfp [data-portal-tier] {
+  display: none !important;
+}
+
+/* ---------- shared ---------- */
+.cfp .cfp-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 32px; border-radius: 100px;
+  background: var(--cfp-grey); color: #fff; font-size: 14px; font-weight: 600;
+}
+.cfp .cfp-pill--light { background: var(--cfp-soft); color: var(--cfp-ink); }
+
+.cfp-bar { height: 7px; border-radius: 10px; background: var(--cfp-track); }
+.cfp-bar div { height: 100%; width: 0; border-radius: 100px; background: var(--cfp-ink); }
+
+.cfp-block { display: flex; flex-direction: column; gap: 28px; padding: 40px 20px; max-width: 1240px; margin: 0 auto; }
+.cfp-block--center { align-items: center; }
+.cfp .cfp-heading, .cfp .cfp-title { font-size: 28px; }
+.cfp .cfp-title { text-align: center; }
+
+/* ---------- hero ---------- */
+.cfp-hero {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  height: 300px; padding: 0 20px; text-align: center; isolation: isolate;
+}
+.cfp .cfp-hero__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.cfp-hero::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.3); z-index: -1; }
+.cfp .cfp-hero__title { color: #fff; font-size: 32px; }
+
+/* ---------- progress ---------- */
+.cfp-progress__card {
+  display: flex; flex-direction: column; gap: 28px; padding: 32px 20px;
+  border-radius: 20px 20px 0 0; background: var(--cfp-card);
+}
+.cfp-progress__name { display: flex; align-items: center; gap: 20px; font-size: 20px; font-weight: 500; line-height: 1.2; }
+.cfp-progress__badge { padding: 12px 20px; border-radius: 8px; background: var(--cfp-ink); color: #fff; font-weight: 600; }
+.cfp-progress__actions { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.cfp-progress__count { padding: 10px; border-radius: 4px; background: #fff; font-size: 13px; font-weight: 500; }
+
+/* ---------- pain area tiles ---------- */
+.cfp-explore { display: flex; flex-direction: column; gap: 14px; }
+.cfp .cfp-explore__heading { font-size: 20px; }
+.cfp-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cfp-tile { display: flex; flex-direction: column; gap: 10px; padding: 8px 8px 12px; border-radius: 14px; background: var(--cfp-soft); }
+.cfp-tile__image { display: block; height: 112px; border-radius: 10px; overflow: hidden; background: #fff; }
+.cfp .cfp-tile__image img { width: 100%; height: 100%; object-fit: contain; }
+.cfp-tile__text { display: flex; flex-direction: column; gap: 4px; padding: 0 4px; font-size: 13px; font-weight: 300; }
+.cfp-tile__title { font-size: 15px; font-weight: 600; line-height: 1.25; }
+
+/* ---------- keep watching ---------- */
+.cfp-keep { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+.cfp-keep__card { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--cfp-soft); }
+.cfp-keep__media { display: block; aspect-ratio: 16 / 9; }
+.cfp .cfp-keep__media img { width: 100%; height: 100%; object-fit: cover; }
+.cfp-keep__info { display: flex; flex-direction: column; gap: 18px; padding: 24px 18px 28px; }
+.cfp-keep__series { font-size: 11px; font-weight: 300; letter-spacing: 0.02em; text-transform: uppercase; }
+.cfp-keep__title { font-size: 18px; font-weight: 500; line-height: 1.2; }
+.cfp-keep__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; font-weight: 300; }
+.cfp-keep__level { padding: 4px 13px; border-radius: 100px; background: var(--cfp-blue); font-size: 11px; }
+.cfp .cfp-keep__favorite {
+  margin-left: auto; min-height: 44px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 13px; text-decoration: underline; color: inherit;
+}
+.cfp .cfp-keep__continue { align-self: flex-start; }
+
+/* ---------- category carousel ---------- */
+.cfp-categories { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 20px 0 48px; }
+.cfp-categories__head { display: flex; flex-direction: column; gap: 16px; padding: 0 20px; text-align: center; font-size: 14px; font-weight: 300; }
+.cfp-track {
+  display: flex; gap: 16px; box-sizing: border-box; width: 100%; padding: 0 20px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none;
+}
+.cfp .cfp-category {
+  position: relative; flex: 0 0 280px; height: 210px; border-radius: 10px; overflow: hidden;
+  background: var(--cfp-grey); color: #fff; scroll-snap-align: start;
+}
+.cfp .cfp-category img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cfp-category::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 38%, rgba(25, 26, 27, 0.5) 87%, var(--cfp-ink) 112%); }
+.cfp-category__text { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: flex; flex-direction: column; gap: 2px; }
+.cfp-category__title { font-size: 18px; font-weight: 600; }
+.cfp-category__hint { font-size: 11px; }
+.cfp-arrows { display: flex; gap: 12px; }
+.cfp .cfp-arrows button {
+  display: flex; align-items: center; justify-content: center; width: 48px; height: 48px;
+  border: 1px solid var(--cfp-grey); border-radius: 50%; background: #fff; cursor: pointer;
+}
+.cfp .cfp-arrows__back { transform: rotate(180deg); }
+
+/* ---------- series cards ---------- */
+.cfp-intro { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.cfp-features { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+.cfp .cfp-feature { position: relative; display: block; height: 310px; border-radius: 20px; overflow: hidden; background: var(--cfp-grey); color: #fff; }
+.cfp .cfp-feature img { width: 100%; height: 100%; object-fit: cover; }
+.cfp-feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(45, 38, 34, 0.8) 95%); }
+.cfp-feature__text { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 1; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.cfp-feature__title { font-size: 22px; font-weight: 600; }
+.cfp-feature__bar { display: block; height: 7px; margin-top: 6px; border-radius: 10px; background: #929292; }
+.cfp-feature__bar span { display: block; height: 7px; width: 0; border-radius: 100px; background: #fff; }
+
+/* ---------- After Dark banner ----------
+   One wide image; on phones its halves stack. */
+.cfp-banner { max-width: 1240px; margin: 0 auto; padding: 0 20px 48px; }
+.cfp-banner a { display: block; border-radius: 14px; overflow: hidden; }
+.cfp-banner span { display: block; aspect-ratio: 350 / 218; background: var(--cfp-banner) right center / 200% 100%; }
+.cfp-banner span + span { background-position: left center; }
+
+@media screen and (min-width: 990px) {
+  .cfp-block { gap: 32px; padding: 60px 20px 40px; }
+  .cfp .cfp-heading { font-size: 32px; }
+  .cfp .cfp-title { font-size: 40px; }
+  .cfp .cfp-pill { padding: 0 40px; font-size: 16px; }
+
+  .cfp-hero { height: 450px; }
+  .cfp .cfp-hero__title { font-size: 64px; }
+
+  .cfp-progress__card { flex-direction: row; align-items: center; justify-content: space-between; padding: 32px 48px; }
+  .cfp-progress__name { gap: 26px; font-size: 28px; }
+  .cfp-progress__badge { padding: 16px 32px; border-radius: 12px; font-size: 32px; }
+  .cfp-progress__count { padding: 12px 16px; border-radius: 10px; font-size: 16px; }
+
+  .cfp-explore { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; }
+  .cfp .cfp-explore__heading { font-size: 24px; }
+  .cfp .cfp-explore__all { grid-area: 1 / 2; }
+  .cfp-tiles { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .cfp-tile { flex-direction: row; align-items: center; gap: 16px; padding: 12px; border-radius: 16px; }
+  .cfp-tile__image { flex: 0 0 104px; height: 104px; }
+  .cfp-tile__title { font-size: 18px; }
+  .cfp-tile__text { font-size: 14px; }
+
+  .cfp-keep { gap: 32px; }
+  .cfp-keep__card { flex-direction: row; align-items: center; gap: 50px; border-radius: 20px; }
+  .cfp-keep__media { flex: 0 0 620px; height: 350px; }
+  .cfp-keep__info { flex: 1; gap: 20px; padding: 32px 40px 32px 0; }
+  .cfp-keep__series { font-size: 13px; }
+  .cfp-keep__title { font-size: 24px; }
+
+  .cfp-categories { gap: 40px; padding: 60px 0; }
+  .cfp-categories__head { font-size: 16px; }
+  .cfp-track { gap: 12px; padding: 0 max(20px, calc((100% - 1200px) / 2)); scroll-padding: 0 max(20px, calc((100% - 1200px) / 2)); }
+  .cfp .cfp-category { flex-basis: 380px; height: 250px; border-radius: 12px; }
+  .cfp-category__title { font-size: 20px; }
+
+  .cfp-features { flex-direction: row; }
+  .cfp .cfp-feature { flex: 1; height: 400px; }
+  .cfp-feature__text { left: 28px; right: 28px; bottom: 32px; font-size: 16px; }
+  .cfp-feature__title { font-size: 32px; font-weight: 500; }
+
+  .cfp-banner { padding-bottom: 80px; }
+  .cfp-banner a { display: flex; aspect-ratio: 1200 / 374; border-radius: 20px; background: var(--cfp-banner) center / cover; }
+  .cfp-banner span { display: none; }
+}
