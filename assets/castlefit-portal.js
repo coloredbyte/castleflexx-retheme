@@ -11,9 +11,20 @@
   const APP_AFTER_DARK = 'appbrew-after-dark';
   const APP_CASTLEFIT = 'appbrew-castlefit';
   const DEFAULT_SERIES = 'Getting Started Series';
+  const LEVELS = ['beginner', 'intermediate', 'advanced'];
 
   // "Back Pain" and the tag URL's "back-pain" are the same tag.
   const slug = (text) => String(text).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+  const levelOf = (item) => item.tags.find((tag) => LEVELS.includes(tag.toLowerCase()));
+
+  // Latest first, from the tiers the member holds.
+  function newest({ fit, ad, hasFit, hasAd, count }) {
+    const afterDark = ad.map((item) => ({ ...item, afterDark: true }));
+    const own = [...(hasFit ? fit : []), ...(hasAd ? afterDark : [])];
+
+    return own.sort((a, b) => b.published - a.published).slice(0, count);
+  }
 
   function buildView({ fit, ad, series, progress, tier }) {
     const gettingStarted = fit.filter((item) => item.series.includes(series));
@@ -50,23 +61,27 @@
     }
   }
 
-  // After Dark only: web says so on the root, the app on <html>.
-  function tierOf(root) {
+  // Web puts the tiers on the root, the app on <html>.
+  function tiersOf(root) {
     const html = document.documentElement.classList;
-    const hasFit = root.classList.contains('cfp--fit') || html.contains(APP_CASTLEFIT);
-    const hasAd = root.classList.contains('cfp--ad') || html.contains(APP_AFTER_DARK);
 
-    return hasAd && !hasFit ? TIER.AFTER_DARK : TIER.CASTLEFIT;
+    return {
+      hasFit: root.classList.contains('cfp--fit') || html.contains(APP_CASTLEFIT),
+      hasAd: root.classList.contains('cfp--ad') || html.contains(APP_AFTER_DARK),
+    };
   }
 
   function paint(root) {
+    const fit = readClasses('castlefit');
+    const ad = readClasses('afterdark');
+    const { hasFit, hasAd } = tiersOf(root);
     const view = buildView({
-      fit: readClasses('castlefit'),
-      ad: readClasses('afterdark'),
+      fit,
+      ad,
       // Set on the progress section, which may be switched off.
       series: document.querySelector('[data-series]')?.dataset.series || DEFAULT_SERIES,
       progress: window.castlefitProgress,
-      tier: tierOf(root),
+      tier: hasAd && !hasFit ? TIER.AFTER_DARK : TIER.CASTLEFIT,
     });
 
     const each = (name, apply) => root.querySelectorAll(`[data-portal-${name}]`).forEach(apply);
@@ -90,6 +105,7 @@
     });
 
     paintKeep(root, view.keep, { setText, setWidth, setLink, each });
+    paintNew(root, { fit, ad, hasFit, hasAd });
   }
 
   function paintKeep(root, keep, { setText, setWidth, setLink, each }) {
@@ -104,7 +120,7 @@
     }
 
     const { item, percent, started } = keep;
-    const level = item.tags.find((tag) => ['beginner', 'intermediate', 'advanced'].includes(tag.toLowerCase()));
+    const level = levelOf(item);
 
     // Wording for both states comes from the section settings.
     const label = started ? 'started' : 'new';
@@ -133,42 +149,112 @@
     });
   }
 
+  function paintNew(root, classes) {
+    const row = root.querySelector('[data-portal-new]');
+    if (!row) {
+      return;
+    }
+
+    const template = row.querySelector('template');
+    const items = newest({ ...classes, count: Number(row.dataset.portalNew) });
+    row.querySelector('.cfp-track').replaceChildren(...items.map((item) => videoCard(template, item)));
+  }
+
+  function videoCard(template, item) {
+    const card = template.content.firstElementChild.cloneNode(true);
+    const find = (name) => card.querySelector(`[data-video-${name}]`);
+
+    card.querySelectorAll('[data-video-link]').forEach((link) => { link.href = item.url; });
+    find('link').setAttribute('aria-label', item.title);
+    if (item.image) {
+      find('image').src = item.image;
+    } else {
+      find('image').remove();
+    }
+
+    find('title').textContent = item.title;
+    find('time').textContent = item.minutes ? `${item.minutes} min` : '';
+
+    const tag = find('tag');
+    const label = item.afterDark ? tag.dataset.afterDark : levelOf(item);
+    tag.textContent = label || '';
+    tag.hidden = !label;
+    tag.classList.toggle('cfp-video__tag--dark', Boolean(item.afterDark));
+
+    find('description').textContent = item.description;
+    find('about').hidden = !item.description;
+    find('equipment').textContent = item.equipment;
+    find('gear').hidden = !item.equipment;
+
+    // castlefit.js saves the click; this only shows the current state.
+    const star = find('star');
+    star.dataset.castlefitFavorites = item.id;
+    star.setAttribute('aria-pressed', String(window.castlefitProgress.isFavorite(item.id)));
+
+    return card;
+  }
+
+  // Arrows move one card and grey out at the ends.
   function initCarousel(root) {
     const track = root.querySelector('.cfp-track');
     if (!track) {
       return;
     }
 
-    root.querySelectorAll('[data-portal-slide]').forEach((button) => {
+    const buttons = [...root.querySelectorAll('[data-portal-slide]')];
+    const dots = [...root.querySelectorAll('.cfp-dots span')];
+    const stepSize = () => track.firstElementChild?.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+
+    const mark = () => {
+      const shown = Math.round(track.scrollLeft / stepSize()) || 0;
+      dots.forEach((dot, index) => dot.classList.toggle('cfp-dots__on', index === shown));
+
+      const end = track.scrollWidth - track.clientWidth;
+      buttons.forEach((button) => {
+        button.disabled = Number(button.dataset.portalSlide) < 0 ? track.scrollLeft <= 0 : track.scrollLeft >= end - 1;
+      });
+    };
+
+    buttons.forEach((button) => {
       button.addEventListener('click', () => {
-        const card = track.firstElementChild;
-        const step = card.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
-        track.scrollBy({ left: step * Number(button.dataset.portalSlide), behavior: 'smooth' });
+        track.scrollBy({ left: stepSize() * Number(button.dataset.portalSlide), behavior: 'smooth' });
       });
     });
+    track.addEventListener('scroll', mark, { passive: true });
+    mark();
   }
 
   // One root per portal section.
   function init() {
-    const roots = [...document.querySelectorAll('.cfp')];
-    if (!roots.length) {
+    const sections = () => [...document.querySelectorAll('.cfp')];
+    const ready = new WeakSet();
+
+    const refresh = () => sections().forEach((root) => {
+      paint(root);
+      if (!ready.has(root)) {
+        ready.add(root);
+        initCarousel(root);
+      }
+    });
+    if (!sections().length) {
       return;
     }
 
-    const paintAll = () => roots.forEach(paint);
-    paintAll();
-    roots.forEach(initCarousel);
+    refresh();
 
     // Repaint once the app reports the member's tiers.
-    new MutationObserver(paintAll).observe(document.documentElement, { attributeFilter: ['class'] });
+    new MutationObserver(refresh).observe(document.documentElement, { attributeFilter: ['class'] });
 
     // Back from a class: the browser may restore the page without reloading.
-    window.addEventListener('pageshow', paintAll);
+    window.addEventListener('pageshow', refresh);
+
+    // The theme editor replaces a section's markup after each edit.
+    document.addEventListener('shopify:section:load', refresh);
   }
 
-  // Browser runs it, tests import the view builder.
+  // Browser runs it, tests import the parts.
   if (typeof module !== 'undefined') {
-    module.exports = { buildView, paint };
+    module.exports = { buildView, paint, newest, init };
     return;
   }
 

@@ -107,6 +107,10 @@
     "ad-banner": {
       "type": "castlefit-portal-ad-banner",
       "settings": {}
+    },
+    "new": {
+      "type": "castlefit-portal-new",
+      "settings": {}
     }
   },
   "order": [
@@ -115,6 +119,7 @@
     "explore",
     "keep",
     "categories",
+    "new",
     "series",
     "ad-banner"
   ]

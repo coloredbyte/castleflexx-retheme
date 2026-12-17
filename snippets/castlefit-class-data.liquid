@@ -3,7 +3,8 @@
 
     <script type="application/json" data-castlefit-classes="castlefit">
       [{ "id": "1", "title": "Day 1", "url": "/blogs/...", "series": [...],
-         "tags": [...], "minutes": 11, "image": "//cdn..." }]
+         "tags": [...], "minutes": 11, "image": "//cdn...",
+         "published": 1765000000, "description": "...", "equipment": "..." }]
 
   Shopify pages at most 250 articles; a bigger blog needs paging here.
 
@@ -37,7 +38,10 @@
           "series": {{ class_article.metafields.custom.category.value | json }},
           "tags": {{ class_article.tags | json }},
           "minutes": {{ minutes | default: 0 }},
-          "image": {{ image | json }}
+          "image": {{ image | json }},
+          "published": {{ class_article.published_at | date: '%s' }},
+          "description": {{ class_article.content | strip_html | strip_newlines | truncate: 120 | json }},
+          "equipment": {{ video.equipment_needed.value | default: '' | json }}
         }
         {%- unless forloop.last -%},{%- endunless -%}
       {%- endfor -%}

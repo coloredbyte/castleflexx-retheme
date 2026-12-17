@@ -10,7 +10,7 @@
 {{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
 
 <div class="cfp{% render 'castlefit-tier-classes' %}">
-  <div class="cfp-categories" data-portal-tier="castlefit">
+  <div class="cfp-categories" data-portal-carousel data-portal-tier="castlefit">
     <div class="cfp-categories__head">
       <h2 class="cfp-title">{{ s.categories_title | escape }}</h2>
       <p>{{ s.categories_text | escape }}</p>
@@ -32,6 +32,10 @@
           </span>
         </a>
       {%- endfor -%}
+    </div>
+
+    <div class="cfp-dots" aria-hidden="true">
+      {%- for block in section.blocks -%}<span></span>{%- endfor -%}
     </div>
 
     <div class="cfp-arrows">

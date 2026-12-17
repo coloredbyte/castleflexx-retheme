@@ -107,12 +107,43 @@ html.appbrew-in-app:not(.appbrew-castlefit):not(.appbrew-after-dark) .cfp [data-
 .cfp-category__text { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: flex; flex-direction: column; gap: 2px; }
 .cfp-category__title { font-size: 18px; font-weight: 600; }
 .cfp-category__hint { font-size: 11px; }
-.cfp-arrows { display: flex; gap: 12px; }
+.cfp-dots { display: flex; gap: 8px; }
+.cfp-dots span { width: 6px; height: 6px; border-radius: 50%; background: #c9c9c9; }
+.cfp-dots span.cfp-dots__on { background: var(--cfp-ink); }
+.cfp-arrows { display: none; gap: 12px; }
 .cfp .cfp-arrows button {
   display: flex; align-items: center; justify-content: center; width: 48px; height: 48px;
   border: 1px solid var(--cfp-grey); border-radius: 50%; background: #fff; cursor: pointer;
 }
 .cfp .cfp-arrows__back { transform: rotate(180deg); }
+
+/* ---------- new videos ---------- */
+.cfp-new { display: flex; flex-direction: column; gap: 28px; padding: 20px 0 24px; }
+.cfp-new__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 20px; }
+.cfp .cfp-new__head .cfp-title { text-align: left; }
+.cfp-new__arrows { display: flex; }
+.cfp .cfp-new__arrows button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: var(--cfp-ink); }
+.cfp .cfp-new__arrows button:disabled { color: #c9c9c9; cursor: default; }
+.cfp-new__arrows svg, .cfp-video__equipment svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cfp-new__arrows svg { width: 28px; height: 28px; }
+.cfp-new__track { gap: 20px; }
+.cfp-video { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 0 0 min(320px, 85%); min-width: 0; scroll-snap-align: start; }
+.cfp .cfp-video__media { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 12px; border-radius: 12px; overflow: hidden; background: var(--cfp-track); }
+.cfp .cfp-video__media img { width: 100%; height: 100%; object-fit: cover; }
+.cfp-video__play { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.6); transform: translate(-50%, -50%); }
+.cfp-video__play::after { content: ""; position: absolute; top: 12px; left: 16px; border-style: solid; border-width: 8px 0 8px 12px; border-color: transparent transparent transparent #fff; }
+.cfp-video__row { display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: 14px; }
+.cfp .cfp-video__star { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -10px -10px -10px 0; border: 0; background: none; cursor: pointer; }
+.cfp-video__star-on, .cfp-video__star[aria-pressed="true"] .cfp-video__star-off { display: none !important; }
+.cfp .cfp-video__star[aria-pressed="true"] .cfp-video__star-on { display: block !important; }
+.cfp-video__title { font-size: 20px; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
+.cfp-video__tag { padding: 4px 13px; border-radius: 100px; background: var(--cfp-blue); font-size: 12px; text-transform: capitalize; }
+.cfp-video__tag--dark { background: var(--cfp-ink); color: #dec9b0; font-weight: 500; }
+.cfp-video__about { display: flex; gap: 6px; width: 100%; font-size: 14px; font-weight: 300; line-height: 1.6; }
+.cfp-video__about span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cfp .cfp-video__about a { font-weight: 600; color: var(--cfp-grey); white-space: nowrap; }
+.cfp-video__equipment { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
+.cfp-video__equipment svg { width: 22px; height: 22px; color: #00b67a; }
 
 /* ---------- series cards ---------- */
 .cfp-intro { display: flex; flex-direction: column; align-items: center; gap: 16px; }
@@ -163,10 +194,20 @@ html.appbrew-in-app:not(.appbrew-castlefit):not(.appbrew-after-dark) .cfp [data-
   .cfp-keep__title { font-size: 24px; }
 
   .cfp-categories { gap: 40px; padding: 60px 0; }
+  .cfp-dots { display: none; }
+  .cfp-arrows { display: flex; }
   .cfp-categories__head { font-size: 16px; }
   .cfp-track { gap: 12px; padding: 0 max(20px, calc((100% - 1200px) / 2)); scroll-padding: 0 max(20px, calc((100% - 1200px) / 2)); }
   .cfp .cfp-category { flex-basis: 380px; height: 250px; border-radius: 12px; }
   .cfp-category__title { font-size: 20px; }
+
+  .cfp-new { gap: 40px; padding: 40px 0; }
+  .cfp-new__head { padding: 0 max(20px, calc((100% - 1316px) / 2)); }
+  .cfp-new__arrows svg { width: 32px; height: 32px; }
+  .cfp .cfp-new__track { gap: 32px; padding: 0 max(20px, calc((100% - 1316px) / 2)); scroll-padding: 0 max(20px, calc((100% - 1316px) / 2)); }
+  .cfp-video { flex-basis: 422px; }
+  .cfp-video__row, .cfp-video__about, .cfp-video__equipment { font-size: 16px; }
+  .cfp-video__title { font-size: 24px; }
 
   .cfp-features { flex-direction: row; }
   .cfp .cfp-feature { flex: 1; height: 400px; }

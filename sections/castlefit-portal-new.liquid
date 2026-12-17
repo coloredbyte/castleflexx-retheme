@@ -1,0 +1,78 @@
+{%- comment -%}
+  Newest classes from the member's tiers, as a sideways row. Cards are built
+  by assets/castlefit-portal.js from the template below.
+{%- endcomment -%}
+
+{%- assign s = section.settings -%}
+
+{{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
+
+<div class="cfp{% render 'castlefit-tier-classes' %}">
+  <div class="cfp-new" data-portal-tier="member" data-portal-new="{{ s.count }}" data-portal-carousel>
+    <div class="cfp-new__head">
+      <h2 class="cfp-title">{{ s.heading | escape }}</h2>
+
+      <div class="cfp-new__arrows">
+        <button type="button" data-portal-slide="-1" aria-label="Previous classes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" data-portal-slide="1" aria-label="Next classes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="cfp-track cfp-new__track"></div>
+
+    <template>
+      <article class="cfp-video">
+        <a class="cfp-video__media" data-video-link>
+          <img alt="" loading="lazy" data-video-image>
+          <span class="cfp-video__play"></span>
+        </a>
+
+        <div class="cfp-video__row">
+          <span data-video-time></span>
+          <button type="button" class="cfp-video__star" data-video-star aria-label="{{ s.save_label | escape }}">
+            <img class="cfp-video__star-off" src="{{ 'castlefit-portal-star.svg' | asset_url }}" alt="" width="24" height="24">
+            <img class="cfp-video__star-on" src="{{ 'castlefit-portal-star-full.svg' | asset_url }}" alt="" width="24" height="24">
+          </button>
+        </div>
+
+        <a class="cfp-video__title" data-video-link data-video-title></a>
+        <span class="cfp-video__tag" data-video-tag data-after-dark="{{ s.after_dark_tag | escape }}"></span>
+
+        <div class="cfp-video__about" data-video-about>
+          <span data-video-description></span>
+          <a data-video-link>{{ s.more_label | escape }}</a>
+        </div>
+
+        <div class="cfp-video__equipment" data-video-gear>
+          <span data-video-equipment></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+        </div>
+      </article>
+    </template>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CastleFit new videos",
+  "tag": "section",
+  "class": "cf-mixed-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "New Videos" },
+    { "type": "range", "id": "count", "label": "Classes shown", "min": 3, "max": 12, "step": 1, "default": 8 },
+    { "type": "text", "id": "more_label", "label": "Read more link", "default": "Read More" },
+    { "type": "text", "id": "after_dark_tag", "label": "After Dark tag", "default": "After Dark" },
+    { "type": "text", "id": "save_label", "label": "Star button name", "default": "Add to favorites", "info": "Read aloud by screen readers." }
+  ],
+  "presets": [
+    { "name": "CastleFit new videos" }
+  ]
+}
+{% endschema %}
