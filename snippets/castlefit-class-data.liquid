@@ -40,7 +40,7 @@
           "minutes": {{ minutes | default: 0 }},
           "image": {{ image | json }},
           "published": {{ class_article.published_at | date: '%s' }},
-          "description": {{ class_article.content | strip_html | strip_newlines | truncate: 120 | json }},
+          "description": {{ class_article.content | replace: '<', ' <' | strip_html | split: ' ' | join: ' ' | truncate: 120 | json }},
           "equipment": {{ video.equipment_needed.value | default: '' | json }}
         }
         {%- unless forloop.last -%},{%- endunless -%}
