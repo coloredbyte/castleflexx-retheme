@@ -3,7 +3,8 @@
 
   The choices live in the URL, so links and Back keep them.
 */
-(function () {
+// The helpers are deferred scripts further down the page.
+document.addEventListener('DOMContentLoaded', () => {
   const ORDER_SEPARATOR = '|';
 
   const root = document.querySelector('[data-videos]');
@@ -201,4 +202,4 @@
       openDrawer(wanted);
     }
   });
-})();
+});
