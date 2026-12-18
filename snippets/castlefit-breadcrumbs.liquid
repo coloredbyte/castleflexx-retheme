@@ -1,4 +1,4 @@
-<div class="castlefit-breadcrumb">
+<nav class="castlefit-breadcrumb" aria-label="Breadcrumb">
   <!-- Check if the user is on a filtered blog page -->
   {% if current_tags and current_tags.size > 0 %}
     <a href="/pages/castle-fit-listing">{{ blog.title }}</a>
@@ -27,7 +27,7 @@
 
     {% if article %}
       <span>{% render 'icon-chevron-right' %}</span>
-      <a href="{{ article.url }}" class="active">{{ article.title }}</a>
+      <a href="{{ article.url }}" class="active" aria-current="page">{{ article.title }}</a>
     {% endif %}
   {% endif %}
-</div>
+</nav>

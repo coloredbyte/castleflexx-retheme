@@ -533,6 +533,9 @@
 }
 
 .castlefit-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: inherit;
   text-decoration: none;
 }

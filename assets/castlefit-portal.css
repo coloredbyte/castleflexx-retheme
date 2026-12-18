@@ -52,7 +52,7 @@ html.appbrew-in-app:not(.appbrew-castlefit):not(.appbrew-after-dark) .cfp [data-
   height: 300px; padding: 0 20px; text-align: center; isolation: isolate;
 }
 .cfp .cfp-hero__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.cfp-hero::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.3); z-index: -1; }
+.cfp-hero::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: -1; }
 .cfp .cfp-hero__title { color: #fff; font-size: 32px; }
 
 /* ---------- progress ---------- */

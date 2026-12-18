@@ -96,7 +96,7 @@
                             width: block.settings.image.width,
                             sizes: sizes,
                             loading: loading,
-                            alt: block.settings.image.alt | escape
+                            alt: block.settings.image.alt | default: shop.name | escape
                           }}
                         </{%- if block.settings.link_image_footer != blank -%}a{% else %}div{% endif %}>
                       {%- endif -%}
@@ -226,7 +226,7 @@
                           width: block.settings.image_width,
                           sizes: sizes,
                           loading: loading,
-                          alt: block.settings.image.alt | escape
+                          alt: block.settings.image.alt | default: shop.name | escape
                         }}
                         {% if block.settings.image_dark != blank %}
                           {{ block.settings.image_dark | image_url: width: block.settings.image_dark.width | image_tag: widths: image_tags,
@@ -235,7 +235,7 @@
                             width: block.settings.image_width,
                             sizes: sizes,
                             loading: loading,
-                            alt: block.settings.image_dark.alt | escape
+                            alt: block.settings.image_dark.alt | default: shop.name | escape
                           }}
                         {% endif %}
                       </{%- if block.settings.link_image_footer != blank -%}a{% else %}div{% endif %}>
