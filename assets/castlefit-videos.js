@@ -9,6 +9,9 @@
 // The helpers are deferred scripts further down the page.
 document.addEventListener('DOMContentLoaded', () => {
   const ORDER_SEPARATOR = '|';
+  // A swipe toward the drawer's edge closes it: far enough, and mostly sideways.
+  const SWIPE_CLOSE_PX = 70;
+  const SWIPE_SIDEWAYS_RATIO = 2;
 
   const root = document.querySelector('[data-videos]');
   if (!root) {
@@ -282,6 +285,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
   find('open').addEventListener('click', () => openDrawer());
   find('close').addEventListener('click', () => drawer.close());
+
+  // Tapping the dimmed page beside the drawer closes it.
+  drawer.addEventListener('click', (event) => {
+    if (event.target === drawer) {
+      drawer.close();
+    }
+  });
+
+  let swipeStart = null;
+  drawer.addEventListener('touchstart', (event) => {
+    swipeStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }, { passive: true });
+  drawer.addEventListener('touchend', (event) => {
+    if (!swipeStart) {
+      return;
+    }
+
+    const moveX = event.changedTouches[0].clientX - swipeStart.x;
+    const moveY = event.changedTouches[0].clientY - swipeStart.y;
+    swipeStart = null;
+
+    if (moveX < -SWIPE_CLOSE_PX && Math.abs(moveX) > Math.abs(moveY) * SWIPE_SIDEWAYS_RATIO) {
+      drawer.close();
+    }
+  }, { passive: true });
   find('apply').addEventListener('click', apply);
   find('clear').addEventListener('click', () => {
     find('groups').querySelectorAll('input').forEach((box) => { box.checked = false; });
