@@ -25,6 +25,13 @@
 
 <div class="cfp cfv{% render 'castlefit-tier-classes' %}" data-videos="{{ handle }}" data-section="{{ section.id }}" data-page-size="{{ s.page_size }}" data-tag="{{ current_tags.first | escape }}" data-after-dark-url="{{ blogs['afterdark'].url }}">
   <div class="cfv__wrap">
+    {%- comment -%}
+      The app gate knows After Dark sections by this link. Without it, a
+      search with no results blanks the page for After Dark only members.
+    {%- endcomment -%}
+    {%- if is_after_dark -%}
+      <a href="{{ blog.url }}/" hidden></a>
+    {%- endif -%}
     <a class="cfv__crumb" href="/pages/castle-fit-portal">{{ s.crumb_label | escape }}</a>
     <h1 class="cfv__title">{% if is_after_dark %}{{ blog.title | escape }}{% else %}{{ s.heading | escape }}{% endif %}</h1>
 
