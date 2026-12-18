@@ -68,3 +68,4 @@
 @media screen and (min-width: 990px) {
   .cfv__series--all .cfv__series-track { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+.cfp .cfv__series .cfp-arrows button { color: var(--cfp-ink); font-size: 20px; }
