@@ -15,7 +15,16 @@
     const find = (name) => card.querySelector(`[data-video-${name}]`);
 
     card.querySelectorAll('[data-video-link]').forEach((link) => { link.href = item.url; });
-    find('link').setAttribute('aria-label', item.title);
+    // The picture link repeats the title link: keep it out of the tab order.
+    const media = find('link');
+    media.setAttribute('aria-hidden', 'true');
+    media.tabIndex = -1;
+
+    // "Read More" alone is meaningless in a link list: add the class name.
+    const more = card.querySelector('[data-video-about] a');
+    if (more) {
+      more.setAttribute('aria-label', `${more.textContent.trim()}: ${item.title}`);
+    }
     // A template may name a stand-in for classes without a picture.
     const image = item.image || find('image').dataset.fallback;
     if (image) {
