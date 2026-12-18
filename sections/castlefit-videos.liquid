@@ -29,6 +29,18 @@
       <input type="search" placeholder="{{ s.search_label | escape }}" data-videos-search>
     </label>
 
+    <div class="cfv__series" data-videos-series data-portal-carousel hidden>
+      <div class="cfv__series-head">
+        <h2>{{ s.series_heading | escape }}</h2>
+        <button type="button" data-videos-series-all data-more="{{ s.see_all_label | escape }}" data-less="{{ s.see_less_label | escape }}">{{ s.see_all_label | escape }}</button>
+        <div class="cfp-arrows">
+          <button type="button" class="cfp-arrows__back" data-portal-slide="-1" aria-label="Previous series">&#8594;</button>
+          <button type="button" data-portal-slide="1" aria-label="Next series">&#8594;</button>
+        </div>
+      </div>
+      <div class="cfp-track cfv__series-track"></div>
+    </div>
+
     <div class="cfv__pills" data-videos-pills>
       <button type="button" class="cfv__pill" data-pill="">{{ s.all_label | escape }}</button>
       {%- for block in section.blocks -%}
@@ -39,7 +51,7 @@
       <button type="button" class="cfv__pill" data-videos-saved>{{ s.saved_label | escape }}</button>
     </div>
 
-    <div class="cfv__bar">
+    <div class="cfv__bar" data-videos-bar>
       <button type="button" class="cfv__open" data-videos-open>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
         {{ s.filters_label | escape }}
@@ -83,6 +95,25 @@
         data-duration="{{ block.settings.duration }}"></template>
     {%- endif -%}
   {%- endfor -%}
+
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'series' -%}
+      <template data-series-config
+        data-name="{{ block.settings.name | escape }}"
+        data-title="{{ block.settings.title | escape }}"
+        data-image="{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 480 }}{% endif %}"></template>
+    {%- endif -%}
+  {%- endfor -%}
+
+  <template data-series-template>
+    <button type="button" class="cfp-category cfv__card">
+      <img alt="" loading="lazy">
+      <span class="cfp-category__text">
+        <span class="cfp-category__title" data-card-title></span>
+        <span class="cfp-category__hint" data-card-meta></span>
+      </span>
+    </button>
+  </template>
 
   <template data-video-template>
     <article class="cfp-video">
@@ -129,6 +160,9 @@
     { "type": "text", "id": "search_label", "label": "Search", "default": "Search" },
     { "type": "text", "id": "all_label", "label": "All videos button", "default": "All Videos" },
     { "type": "text", "id": "saved_label", "label": "Saved button", "default": "Saved" },
+    { "type": "text", "id": "series_heading", "label": "Series heading", "default": "Series" },
+    { "type": "text", "id": "see_all_label", "label": "Show every series", "default": "See all" },
+    { "type": "text", "id": "see_less_label", "label": "Show fewer series", "default": "Show less" },
     { "type": "text", "id": "filters_label", "label": "Filters button", "default": "Filters" },
     { "type": "text", "id": "count_label", "label": "Count word", "default": "videos" },
     { "type": "text", "id": "clear_label", "label": "Clear button", "default": "Clear" },
@@ -142,6 +176,15 @@
     { "type": "range", "id": "page_size", "label": "Videos per load", "min": 8, "max": 48, "step": 4, "default": 24 }
   ],
   "blocks": [
+    {
+      "type": "series",
+      "name": "Series card",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Category name", "info": "Exactly as on the class, e.g. Getting Started Series. Shows once a class has it." },
+        { "type": "text", "id": "title", "label": "Card title", "info": "Leave empty to use the category name." },
+        { "type": "image_picker", "id": "image", "label": "Picture" }
+      ]
+    },
     {
       "type": "group",
       "name": "Filter group",

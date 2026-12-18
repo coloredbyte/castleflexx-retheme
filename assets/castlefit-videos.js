@@ -26,6 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
 
   const template = root.querySelector('[data-video-template]');
+  const cardTemplate = root.querySelector('[data-series-template]');
+  // One block per series card: which category, and how to show it.
+  const seriesConfig = [...root.querySelectorAll('template[data-series-config]')].map(({ dataset }) => ({ ...dataset }));
   const drawer = find('drawer');
   const pageSize = Number(root.dataset.pageSize);
 
@@ -50,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function loadClasses() {
     const node = dataIn(document);
     classes = parse(node);
+    renderSeries();
     render();
 
     for (let page = 2; page <= Number(node.dataset.pages); page += 1) {
@@ -60,6 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const html = new DOMParser().parseFromString(await response.text(), 'text/html');
       classes = classes.concat(parse(dataIn(html)));
+      renderSeries();
       render();
     }
   }
@@ -83,10 +88,59 @@ document.addEventListener('DOMContentLoaded', () => {
     return button;
   }
 
+  const titleOf = (name) => seriesConfig.find((entry) => entry.name === name)?.title || name;
+
+  const progressOf = (list) => {
+    const { done, total } = window.castlefitProgress.series(list);
+    return `${done} of ${total} done`;
+  };
+
+  function seriesCard({ name, classes: list }) {
+    const card = cardTemplate.content.firstElementChild.cloneNode(true);
+    const image = card.querySelector('img');
+    const picture = seriesConfig.find((entry) => entry.name === name).image || list.find((item) => item.image)?.image;
+
+    if (picture) {
+      image.src = picture;
+    } else {
+      image.remove();
+    }
+    card.querySelector('[data-card-title]').textContent = titleOf(name);
+    card.querySelector('[data-card-meta]').textContent = progressOf(list);
+    card.addEventListener('click', () => {
+      state = { selected: {}, series: name, tag: '', query: '', savedOnly: false };
+      find('search').value = '';
+      update();
+      find('bar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    return card;
+  }
+
+  function renderSeries() {
+    const found = filters.listSeries(classes, seriesConfig.map((entry) => entry.name));
+    const track = find('series').querySelector('.cfp-track');
+
+    find('series').hidden = !found.length;
+    track.replaceChildren(...found.map(seriesCard));
+    // The portal's carousel greys its arrows out on scroll; the cards just arrived.
+    track.dispatchEvent(new Event('scroll'));
+  }
+
+  function seriesChip() {
+    const list = classes.filter((item) => item.series.includes(state.series));
+    const button = element('button', 'cfv__chip', `${titleOf(state.series)} · ${progressOf(list)} ×`);
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      state.series = '';
+      update();
+    });
+    return button;
+  }
+
   function render() {
-    // Newest first.
-    const matches = filters.filterClasses(classes, config, state, savedIds())
-      .sort((a, b) => b.published - a.published);
+    const found = filters.filterClasses(classes, config, state, savedIds());
+    const matches = filters.sortClasses(found, state.series);
 
     find('grid').replaceChildren(...matches.slice(0, limit).map((item) => window.castlefitCard.videoCard(template, item)));
     find('count').textContent = `${matches.length} ${find('count').dataset.label}`;
@@ -98,12 +152,15 @@ document.addEventListener('DOMContentLoaded', () => {
     find('chips').replaceChildren(...groups.flatMap((group) => group.options
       .filter((option) => (state.selected[group.key] || []).includes(option.slug))
       .map((option) => chip({ key: group.key, value: option.slug, label: option.value }))));
+    if (state.series) {
+      find('chips').prepend(seriesChip());
+    }
 
     // A topic no class has would only lead to an empty page.
     root.querySelectorAll('[data-pill]').forEach((pill) => {
       const tag = pill.dataset.pill;
       pill.hidden = Boolean(tag) && !classes.some((item) => filters.matchesTag(item, tag));
-      pill.setAttribute('aria-pressed', String(!state.savedOnly && filters.slug(tag) === filters.slug(state.tag)));
+      pill.setAttribute('aria-pressed', String(!state.savedOnly && !state.series && filters.slug(tag) === filters.slug(state.tag)));
     });
     find('saved').setAttribute('aria-pressed', String(state.savedOnly));
   }
@@ -152,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function reset() {
-    state = { selected: {}, tag: '', query: '', savedOnly: false };
+    state = { selected: {}, series: '', tag: '', query: '', savedOnly: false };
     find('search').value = '';
     update();
   }
@@ -166,6 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
   root.querySelectorAll('[data-pill]').forEach((pill) => {
     pill.addEventListener('click', () => {
       state.tag = pill.dataset.pill;
+      state.series = '';
       state.savedOnly = false;
       update();
     });
@@ -174,6 +232,12 @@ document.addEventListener('DOMContentLoaded', () => {
     state.savedOnly = !state.savedOnly;
     state.tag = '';
     update();
+  });
+
+  // Swipe row or every card at once.
+  find('series-all').addEventListener('click', (event) => {
+    const open = find('series').classList.toggle('cfv__series--all');
+    event.target.textContent = open ? event.target.dataset.less : event.target.dataset.more;
   });
 
   find('open').addEventListener('click', () => openDrawer());

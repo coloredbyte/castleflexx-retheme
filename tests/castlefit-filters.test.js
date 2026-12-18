@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { buildGroups, filterClasses, matchesTag, readState, writeState } = require('../assets/castlefit-filters.js');
+const { buildGroups, filterClasses, matchesTag, readState, writeState, sortClasses, listSeries } = require('../assets/castlefit-filters.js');
 
 const item = (id, tags, minutes = 8, title = `Class ${id}`) => ({ id, title, tags, minutes, description: '' });
 
@@ -18,7 +18,7 @@ const CLASSES = [
 
 const values = (groups, key) => groups.find((group) => group.key === key)?.options.map((option) => `${option.value} ${option.count}`);
 const ids = (state, saved = []) => filterClasses(CLASSES, CONFIG, state, saved).map((entry) => entry.id);
-const state = (changes) => ({ selected: {}, tag: '', query: '', savedOnly: false, ...changes });
+const state = (changes) => ({ selected: {}, series: '', tag: '', query: '', savedOnly: false, ...changes });
 
 test('offers prefixed values in the listed order, new ones last', () => {
   assert.deepEqual(values(buildGroups(CLASSES, CONFIG), 'pain'), ['Sciatica 2', 'Hip Pain 1', 'Neck, Upper: Back 1']);
@@ -63,8 +63,29 @@ test('search, pill and saved narrow the list', () => {
 });
 
 test('choices survive the URL', () => {
-  const before = state({ selected: { pain: ['neck-upper-back', 'sciatica'] }, tag: 'back pain', query: 'a,b', savedOnly: true });
+  const before = state({ selected: { pain: ['neck-upper-back', 'sciatica'] }, tag: 'back pain', series: 'Cyclists | Peloton', query: 'a,b', savedOnly: true });
 
   assert.deepEqual(readState(writeState(before), CONFIG), before);
   assert.equal(writeState(state({})), '');
+});
+
+const inSeries = (id, series, published) => ({ ...item(id, []), series, published });
+const SERIES = [inSeries('a', ['Flows'], 200), inSeries('b', ['Flows', 'Core'], 100), inSeries('c', undefined, 300)];
+
+test('a series narrows the list; an unknown one is ignored', () => {
+  const inIds = (series) => filterClasses(SERIES, [], state({ series }), []).map((entry) => entry.id);
+
+  assert.deepEqual(inIds('Core'), ['b']);
+  assert.deepEqual(inIds('Gone'), ['a', 'b', 'c']);
+});
+
+test('a series plays in order, everything else newest first', () => {
+  assert.deepEqual(sortClasses(SERIES, '').map((entry) => entry.id), ['c', 'a', 'b']);
+  assert.deepEqual(sortClasses(SERIES, 'Flows').map((entry) => entry.id), ['b', 'a', 'c']);
+});
+
+test('lists the wanted series that have classes, in the wanted order', () => {
+  const found = listSeries(SERIES, ['Core', 'Empty', 'Flows']);
+
+  assert.deepEqual(found.map((entry) => `${entry.name} ${entry.classes.map((c) => c.id)}`), ['Core b', 'Flows b,a']);
 });
