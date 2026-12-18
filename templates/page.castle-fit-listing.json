@@ -1,5 +1,191 @@
 {
   "sections": {
+    "head": {
+      "type": "castlefit-videos-head",
+      "settings": {}
+    },
+    "series-castlefit": {
+      "type": "castlefit-videos-series",
+      "blocks": {
+        "series-1": {
+          "type": "series",
+          "settings": {
+            "name": "Getting Started Series",
+            "title": "Getting Started"
+          }
+        },
+        "series-2": {
+          "type": "series",
+          "settings": {
+            "name": "How to properly use your CastleFlexx",
+            "title": "How to Use It"
+          }
+        },
+        "series-3": {
+          "type": "series",
+          "settings": {
+            "name": "Couch Potato Series",
+            "title": "Couch Potato"
+          }
+        },
+        "series-4": {
+          "type": "series",
+          "settings": {
+            "name": "Flows",
+            "title": ""
+          }
+        },
+        "series-5": {
+          "type": "series",
+          "settings": {
+            "name": "Strength Training",
+            "title": ""
+          }
+        },
+        "series-6": {
+          "type": "series",
+          "settings": {
+            "name": "Upper Body",
+            "title": ""
+          }
+        },
+        "series-7": {
+          "type": "series",
+          "settings": {
+            "name": "Balance Standing",
+            "title": "Standing Balance"
+          }
+        },
+        "series-8": {
+          "type": "series",
+          "settings": {
+            "name": "Seniors Age 65+",
+            "title": "Adults 65+"
+          }
+        },
+        "series-9": {
+          "type": "series",
+          "settings": {
+            "name": "Kids - Ages 5-14",
+            "title": "Kids"
+          }
+        },
+        "series-10": {
+          "type": "series",
+          "settings": {
+            "name": "Home Office - Stretching in your work cave",
+            "title": "Home Office"
+          }
+        },
+        "series-11": {
+          "type": "series",
+          "settings": {
+            "name": "Marathon Training / Pro Athletes",
+            "title": "Marathon Training"
+          }
+        },
+        "series-12": {
+          "type": "series",
+          "settings": {
+            "name": "Cyclists | Peloton | Soul Cycle",
+            "title": "Cyclists"
+          }
+        },
+        "series-13": {
+          "type": "series",
+          "settings": {
+            "name": "Pitchers - Pro Baseball Players Only",
+            "title": "Pitchers"
+          }
+        },
+        "series-14": {
+          "type": "series",
+          "settings": {
+            "name": "Learn Series - Short videos explaining each chronic pain issue",
+            "title": "Learn About Pain"
+          }
+        },
+        "series-15": {
+          "type": "series",
+          "settings": {
+            "name": "CastleFlexx HEAT Edition",
+            "title": "HEAT Edition"
+          }
+        }
+      },
+      "block_order": [
+        "series-1",
+        "series-2",
+        "series-3",
+        "series-4",
+        "series-5",
+        "series-6",
+        "series-7",
+        "series-8",
+        "series-9",
+        "series-10",
+        "series-11",
+        "series-12",
+        "series-13",
+        "series-14",
+        "series-15"
+      ],
+      "settings": {
+        "blog": "castlefit",
+        "heading": "CastleFit Series"
+      }
+    },
+    "series-afterdark": {
+      "type": "castlefit-videos-series",
+      "blocks": {
+        "series-16": {
+          "type": "series",
+          "settings": {
+            "name": "After Dark - Short Library",
+            "title": "Short Library"
+          }
+        },
+        "series-17": {
+          "type": "series",
+          "settings": {
+            "name": "After Dark - Extended",
+            "title": "Extended"
+          }
+        },
+        "series-18": {
+          "type": "series",
+          "settings": {
+            "name": "After Dark - Workouts",
+            "title": "Workouts"
+          }
+        },
+        "series-19": {
+          "type": "series",
+          "settings": {
+            "name": "After Dark - By the Pool",
+            "title": "By the Pool"
+          }
+        },
+        "series-20": {
+          "type": "series",
+          "settings": {
+            "name": "After Dark - Sport Edition",
+            "title": "Sport Edition"
+          }
+        }
+      },
+      "block_order": [
+        "series-16",
+        "series-17",
+        "series-18",
+        "series-19",
+        "series-20"
+      ],
+      "settings": {
+        "blog": "afterdark",
+        "heading": "After Dark Series"
+      }
+    },
     "main": {
       "type": "castlefit-videos",
       "blocks": {
@@ -8,7 +194,7 @@
           "settings": {
             "blog": "castlefit",
             "tier": "castlefit",
-            "heading": "CastleFit Series"
+            "name": "CastleFit"
           }
         },
         "blog-afterdark": {
@@ -16,7 +202,7 @@
           "settings": {
             "blog": "afterdark",
             "tier": "after_dark",
-            "heading": "After Dark Series"
+            "name": "After Dark"
           }
         },
         "pain": {
@@ -144,171 +330,11 @@
             "title": "Shoulder & Neck",
             "tag": "shoulder"
           }
-        },
-        "series-1": {
-          "type": "series",
-          "settings": {
-            "name": "Getting Started Series",
-            "title": "Getting Started"
-          }
-        },
-        "series-2": {
-          "type": "series",
-          "settings": {
-            "name": "How to properly use your CastleFlexx",
-            "title": "How to Use It"
-          }
-        },
-        "series-3": {
-          "type": "series",
-          "settings": {
-            "name": "Couch Potato Series",
-            "title": "Couch Potato"
-          }
-        },
-        "series-4": {
-          "type": "series",
-          "settings": {
-            "name": "Flows",
-            "title": ""
-          }
-        },
-        "series-5": {
-          "type": "series",
-          "settings": {
-            "name": "Strength Training",
-            "title": ""
-          }
-        },
-        "series-6": {
-          "type": "series",
-          "settings": {
-            "name": "Upper Body",
-            "title": ""
-          }
-        },
-        "series-7": {
-          "type": "series",
-          "settings": {
-            "name": "Balance Standing",
-            "title": "Standing Balance"
-          }
-        },
-        "series-8": {
-          "type": "series",
-          "settings": {
-            "name": "Seniors Age 65+",
-            "title": "Adults 65+"
-          }
-        },
-        "series-9": {
-          "type": "series",
-          "settings": {
-            "name": "Kids - Ages 5-14",
-            "title": "Kids"
-          }
-        },
-        "series-10": {
-          "type": "series",
-          "settings": {
-            "name": "Home Office - Stretching in your work cave",
-            "title": "Home Office"
-          }
-        },
-        "series-11": {
-          "type": "series",
-          "settings": {
-            "name": "Marathon Training / Pro Athletes",
-            "title": "Marathon Training"
-          }
-        },
-        "series-12": {
-          "type": "series",
-          "settings": {
-            "name": "Cyclists | Peloton | Soul Cycle",
-            "title": "Cyclists"
-          }
-        },
-        "series-13": {
-          "type": "series",
-          "settings": {
-            "name": "Pitchers - Pro Baseball Players Only",
-            "title": "Pitchers"
-          }
-        },
-        "series-14": {
-          "type": "series",
-          "settings": {
-            "name": "Learn Series - Short videos explaining each chronic pain issue",
-            "title": "Learn About Pain"
-          }
-        },
-        "series-15": {
-          "type": "series",
-          "settings": {
-            "name": "CastleFlexx HEAT Edition",
-            "title": "HEAT Edition"
-          }
-        },
-        "series-16": {
-          "type": "series",
-          "settings": {
-            "name": "After Dark - Short Library",
-            "title": "Short Library"
-          }
-        },
-        "series-17": {
-          "type": "series",
-          "settings": {
-            "name": "After Dark - Extended",
-            "title": "Extended"
-          }
-        },
-        "series-18": {
-          "type": "series",
-          "settings": {
-            "name": "After Dark - Workouts",
-            "title": "Workouts"
-          }
-        },
-        "series-19": {
-          "type": "series",
-          "settings": {
-            "name": "After Dark - By the Pool",
-            "title": "By the Pool"
-          }
-        },
-        "series-20": {
-          "type": "series",
-          "settings": {
-            "name": "After Dark - Sport Edition",
-            "title": "Sport Edition"
-          }
         }
       },
       "block_order": [
         "blog-castlefit",
         "blog-afterdark",
-        "series-1",
-        "series-2",
-        "series-3",
-        "series-4",
-        "series-5",
-        "series-6",
-        "series-7",
-        "series-8",
-        "series-9",
-        "series-10",
-        "series-11",
-        "series-12",
-        "series-13",
-        "series-14",
-        "series-15",
-        "series-16",
-        "series-17",
-        "series-18",
-        "series-19",
-        "series-20",
         "pain",
         "level",
         "position",
@@ -329,6 +355,9 @@
     }
   },
   "order": [
+    "head",
+    "series-castlefit",
+    "series-afterdark",
     "main"
   ]
 }

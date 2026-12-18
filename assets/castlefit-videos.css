@@ -1,5 +1,8 @@
 /* All Videos and its filter drawer, to Luli's Figma. Phone first; desktop from 990px. */
 .cfv { overflow: visible; }
+.cfv__wrap--head { padding-bottom: 8px; }
+.cfv__wrap--series { padding-top: 8px; padding-bottom: 8px; }
+.cfv__wrap--grid { padding-top: 8px; }
 .cfv__wrap { display: flex; flex-direction: column; gap: 16px; max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
 .cfv__crumb { font-size: 13px; }
 .cfp .cfv__title { font-size: 28px; }

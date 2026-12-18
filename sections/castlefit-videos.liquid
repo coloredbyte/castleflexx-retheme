@@ -1,6 +1,7 @@
 {%- comment -%}
-  All Videos: search, series rows, topic pills, filter drawer and grid across
-  every class blog. Filled by assets/castlefit-videos.js.
+  All Videos grid: topic pills, filter drawer and videos across every class
+  blog. Filled by assets/castlefit-videos.js, which also drives the
+  castlefit-videos-head and castlefit-videos-series sections on the page.
 
     blog blocks -> class JSON -> the member's tiers -> one list
     blog tags "Group: Value" -> group blocks -> drawer
@@ -19,34 +20,7 @@
 
 <div class="cfp cfv{% render 'castlefit-tier-classes' %}" data-videos data-section="{{ section.id }}" data-page-size="{{ s.page_size }}">
   {%- comment -%} "member": in the app, hidden until it reports a tier. {%- endcomment -%}
-  <div class="cfv__wrap" data-portal-tier="member">
-    <a class="cfv__crumb" href="/pages/castle-fit-portal">{{ s.crumb_label | escape }}</a>
-    <h1 class="cfv__title">{{ s.heading | escape }}</h1>
-
-    <label class="cfv__search">
-      <span class="visually-hidden">{{ s.search_label | escape }}</span>
-      <input type="search" placeholder="{{ s.search_label | escape }}" data-videos-search>
-    </label>
-
-    {%- comment -%} A row per blog, so After Dark buyers see what they unlocked. {%- endcomment -%}
-    {%- for blog_block in section.blocks -%}
-      {%- if blog_block.type != 'blog' or blog_block.settings.blog == blank -%}
-        {%- continue -%}
-      {%- endif -%}
-      {%- assign heading = blog_block.settings.heading -%}
-      <div class="cfv__series" data-videos-series="{{ blog_block.settings.blog.handle }}" data-portal-carousel {{ blog_block.shopify_attributes }} hidden>
-        <div class="cfv__series-head">
-          <h2>{{ heading | escape }}</h2>
-          <button type="button" data-videos-series-all data-more="{{ s.see_all_label | escape }}" data-less="{{ s.see_less_label | escape }}">{{ s.see_all_label | escape }}</button>
-          <div class="cfp-arrows">
-            <button type="button" data-portal-slide="-1" aria-label="Previous {{ heading | escape }}"><img class="cfp-arrows__back" src="{{ 'castlefit-portal-arrow.svg' | asset_url }}" alt="" width="16" height="16"></button>
-            <button type="button" data-portal-slide="1" aria-label="Next {{ heading | escape }}"><img src="{{ 'castlefit-portal-arrow.svg' | asset_url }}" alt="" width="16" height="16"></button>
-          </div>
-        </div>
-        <div class="cfp-track cfv__series-track"></div>
-      </div>
-    {%- endfor -%}
-
+  <div class="cfv__wrap cfv__wrap--grid" data-portal-tier="member">
     <div class="cfv__pills" data-videos-pills>
       <button type="button" class="cfv__pill" data-pill="">{{ s.all_label | escape }}</button>
       {%- for block in section.blocks -%}
@@ -107,28 +81,9 @@
       <template data-blog-config
         data-blog="{{ block.settings.blog.handle }}"
         data-tier="{{ block.settings.tier }}"
-        data-heading="{{ block.settings.heading | escape }}"></template>
+        data-name="{{ block.settings.name | escape }}"></template>
     {%- endif -%}
   {%- endfor -%}
-
-  {%- for block in section.blocks -%}
-    {%- if block.type == 'series' -%}
-      <template data-series-config
-        data-name="{{ block.settings.name | escape }}"
-        data-title="{{ block.settings.title | escape }}"
-        data-image="{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 480 }}{% endif %}"></template>
-    {%- endif -%}
-  {%- endfor -%}
-
-  <template data-series-template>
-    <button type="button" class="cfp-category cfv__card">
-      <img alt="" loading="lazy">
-      <span class="cfp-category__text">
-        <span class="cfp-category__title" data-card-title></span>
-        <span class="cfp-category__hint" data-card-meta></span>
-      </span>
-    </button>
-  </template>
 
   <template data-video-template>
     <article class="cfp-video">
@@ -165,18 +120,13 @@
 
 {% schema %}
 {
-  "name": "CastleFit all videos",
+  "name": "CastleFit all videos list",
   "tag": "section",
   "class": "cf-mixed-section",
   "enabled_on": { "templates": ["page"] },
   "settings": [
-    { "type": "text", "id": "crumb_label", "label": "Back link", "default": "CastleFit" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "All videos" },
-    { "type": "text", "id": "search_label", "label": "Search", "default": "Search" },
     { "type": "text", "id": "all_label", "label": "All videos button", "default": "All Videos" },
     { "type": "text", "id": "saved_label", "label": "Saved button", "default": "Saved" },
-    { "type": "text", "id": "see_all_label", "label": "Show every series", "default": "See all" },
-    { "type": "text", "id": "see_less_label", "label": "Show fewer series", "default": "Show less" },
     { "type": "text", "id": "filters_label", "label": "Filters button", "default": "Filters" },
     { "type": "text", "id": "count_label", "label": "Count word", "default": "videos" },
     { "type": "text", "id": "clear_label", "label": "Clear button", "default": "Clear" },
@@ -205,16 +155,7 @@
           ],
           "default": "castlefit"
         },
-        { "type": "text", "id": "heading", "label": "Series heading", "default": "CastleFit Series" }
-      ]
-    },
-    {
-      "type": "series",
-      "name": "Series card",
-      "settings": [
-        { "type": "text", "id": "name", "label": "Category name", "info": "Exactly as on the class, e.g. Getting Started Series. Shows once a class has it." },
-        { "type": "text", "id": "title", "label": "Card title", "info": "Leave empty to use the category name." },
-        { "type": "image_picker", "id": "image", "label": "Picture" }
+        { "type": "text", "id": "name", "label": "Name", "info": "Shown on the filter chip.", "default": "CastleFit" }
       ]
     },
     {
@@ -237,6 +178,6 @@
       ]
     }
   ],
-  "presets": [{ "name": "CastleFit all videos" }]
+  "presets": [{ "name": "CastleFit all videos list" }]
 }
 {% endschema %}

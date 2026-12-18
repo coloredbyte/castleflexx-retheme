@@ -16,7 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const filters = window.castlefitFilters;
-  const find = (name) => root.querySelector(`[data-videos-${name}]`);
+  // The search box and series rows are sections of their own.
+  const find = (name) => document.querySelector(`[data-videos-${name}]`);
 
   const config = [...root.querySelectorAll('template[data-group-config]')].map(({ dataset }) => ({
     key: dataset.key,
@@ -28,10 +29,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
 
   const template = root.querySelector('[data-video-template]');
-  const cardTemplate = root.querySelector('[data-series-template]');
   // One block per series card: which category, and how to show it.
-  const seriesConfig = [...root.querySelectorAll('template[data-series-config]')].map(({ dataset }) => ({ ...dataset }));
-  // One block per class blog: whose members see it, and its series row.
+  const seriesConfig = [...document.querySelectorAll('template[data-series-config]')].map(({ dataset }) => ({ ...dataset }));
+  // One block per class blog: whose members see it.
   const blogs = [...root.querySelectorAll('template[data-blog-config]')].map(({ dataset }) => ({ ...dataset, classes: [] }));
   const drawer = find('drawer');
   const pageSize = Number(root.dataset.pageSize);
@@ -114,8 +114,8 @@ document.addEventListener('DOMContentLoaded', () => {
     return `${done} of ${total} done`;
   };
 
-  function seriesCard({ name, classes: list }) {
-    const card = cardTemplate.content.firstElementChild.cloneNode(true);
+  function seriesCard({ name, classes: list }, row) {
+    const card = row.querySelector('[data-series-template]').content.firstElementChild.cloneNode(true);
     const image = card.querySelector('img');
     const picture = seriesConfig.find((entry) => entry.name === name).image || list.find((item) => item.image)?.image;
 
@@ -136,16 +136,15 @@ document.addEventListener('DOMContentLoaded', () => {
     return card;
   }
 
-  // Each blog's cards go in its own row.
+  // Each series section holds one blog's cards.
   function renderSeries() {
-    const names = seriesConfig.map((entry) => entry.name);
-
-    root.querySelectorAll('[data-videos-series]').forEach((row) => {
+    document.querySelectorAll('[data-videos-series]').forEach((row) => {
+      const names = [...row.querySelectorAll('template[data-series-config]')].map(({ dataset }) => dataset.name);
       const cards = filters.listSeries(classes.filter((item) => item.blog === row.dataset.videosSeries), names);
       const track = row.querySelector('.cfp-track');
 
       row.hidden = !cards.length;
-      track.replaceChildren(...cards.map(seriesCard));
+      track.replaceChildren(...cards.map((entry) => seriesCard(entry, row)));
       // The portal's carousel greys its arrows out on scroll; the cards just arrived.
       track.dispatchEvent(new Event('scroll'));
     });
@@ -164,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function blogChip() {
     const source = blogs.find((entry) => entry.blog === state.blog);
-    const button = element('button', 'cfv__chip', `${source.heading} ×`);
+    const button = element('button', 'cfv__chip', `${source.name} ×`);
     button.type = 'button';
     button.addEventListener('click', () => {
       state.blog = '';
@@ -274,9 +273,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Swipe row or every card at once.
-  root.querySelectorAll('[data-videos-series-all]').forEach((button) => {
+  document.querySelectorAll('[data-videos-series-all]').forEach((button) => {
     button.addEventListener('click', () => {
-      const open = button.closest('[data-videos-series]').classList.toggle('cfv__series--all');
+      const open = button.closest('.cfv__series').classList.toggle('cfv__series--all');
       button.textContent = open ? button.dataset.less : button.dataset.more;
     });
   });
