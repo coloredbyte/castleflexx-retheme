@@ -17,19 +17,14 @@
     {% endfor %}
   {% else %}
   
-    <!-- If no tags, show blog and article breadcrumbs -->
-    <a href="/pages/castle-fit-listing">{{ blog.title }}</a>
-    
+    {% comment %}
+      Portal > All Videos > class. The listing has no category anchors,
+      so the category crumb is gone.
+    {% endcomment %}
+    <a href="/pages/castle-fit-portal">CastleFit</a>
+    <span>{% render 'icon-chevron-right' %}</span>
+    <a href="/pages/castle-fit-listing">All Videos</a>
 
-    {% if article.metafields.custom.category.value != blank %}
-      <!-- Display the filtered tags -->
-      <span>{% render 'icon-chevron-right' %}</span>
-      <a href="/pages/castle-fit-listing#{{ article.metafields.custom.category.value.first | handleize }}">
-        {% comment %} {{ tag }} {% endcomment %}
-        {{ article.metafields.custom.category.value.first }}
-      </a>
-    {% endif %}
-    
     {% if article %}
       <span>{% render 'icon-chevron-right' %}</span>
       <a href="{{ article.url }}" class="active">{{ article.title }}</a>

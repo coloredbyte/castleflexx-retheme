@@ -556,6 +556,34 @@
   stroke: currentColor;
 }
 
+/* ---------- Back to All Videos ---------- */
+
+.main-article-castlefit--back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cf-ink);
+  text-decoration: none;
+}
+
+.main-article-castlefit--back:hover {
+  color: var(--cf-accent);
+}
+
+.main-article-castlefit--back svg {
+  width: 14px;
+  height: 14px;
+  /* Only a right chevron exists; flip it. */
+  transform: scaleX(-1);
+}
+
+.main-article-castlefit--back path {
+  fill: none;
+  stroke: currentColor;
+}
+
 /* ---------- Video card ---------- */
 
 .castlefit--media_card {

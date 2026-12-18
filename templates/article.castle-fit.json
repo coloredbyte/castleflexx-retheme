@@ -16,6 +16,12 @@
           "type": "breadcrumbs",
           "settings": {}
         },
+        "back_button": {
+          "type": "back_button",
+          "settings": {
+            "label": "Back to All Videos"
+          }
+        },
         "title": {
           "type": "title",
           "settings": {
@@ -44,6 +50,7 @@
       },
       "block_order": [
         "breadcrumbs",
+        "back_button",
         "title",
         "video",
         "description",

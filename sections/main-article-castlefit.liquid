@@ -108,6 +108,14 @@
               {% render 'castlefit-breadcrumbs' %}
             </div>
 
+          {%- when 'back_button' -%}
+            <div class="main-article-castlefit--block" {{ block.shopify_attributes }}>
+              <a class="main-article-castlefit--back" href="/pages/castle-fit-listing">
+                {% render 'icon-chevron-right' %}
+                <span>{{ block.settings.label | escape }}</span>
+              </a>
+            </div>
+
           {%- when 'title' -%}
             <{{ block.settings.heading_tag }}
               class="main-article-castlefit--title main-article-castlefit--title-{{ block.settings.title_size }} text-{{ block.settings.alignment }}"
@@ -459,6 +467,19 @@
       "name": "Breadcrumbs",
       "limit": 1,
       "settings": []
+    },
+    {
+      "type": "back_button",
+      "name": "Back to All Videos",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Back to All Videos"
+        }
+      ]
     },
     {
       "type": "title",
