@@ -20,7 +20,7 @@
       {%- for block in section.blocks -%}
         {%- assign art = 'castlefit-portal-' | append: block.settings.art | append: '.jpg' -%}
 
-        <a class="cfp-category" href="{{ block.settings.link | default: all_videos_url }}" {{ block.shopify_attributes }}>
+        <a class="cfp-category" href="{% if block.settings.link != blank %}{{ block.settings.link }}{% else %}{{ all_videos_url }}?open={{ block.settings.title | handleize }}{% endif %}" {{ block.shopify_attributes }}>
           {%- if block.settings.image != blank -%}
             {{ block.settings.image | image_url: width: 760 | image_tag: alt: '', loading: 'lazy' }}
           {%- else -%}

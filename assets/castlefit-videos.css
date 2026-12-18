@@ -1,0 +1,53 @@
+/* All Videos and its filter drawer, to Luli's Figma. Phone first; desktop from 990px. */
+.cfv { overflow: visible; }
+.cfv__wrap { display: flex; flex-direction: column; gap: 16px; max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
+.cfv__crumb { font-size: 13px; }
+.cfp .cfv__title { font-size: 28px; }
+
+.cfv__search { display: block; max-width: 340px; }
+.cfv__search input { width: 100%; min-height: 48px; padding: 0 20px; border: 1px solid var(--cfp-track); border-radius: 100px; font-size: 16px; }
+
+.cfv__pills { display: flex; gap: 10px; overflow-x: auto; padding: 16px 2px 4px; border-top: 1px solid var(--cfp-track); scrollbar-width: none; }
+.cfp .cfv__pill { flex: none; min-height: 48px; padding: 0 22px; border: 1px solid var(--cfp-grey); border-radius: 100px; background: #fff; color: var(--cfp-ink); font-size: 14px; font-weight: 500; cursor: pointer; }
+.cfp .cfv__pill[aria-pressed="true"] { background: var(--cfp-grey); color: #fff; }
+
+.cfv__bar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 14px; }
+.cfp .cfv__open { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; border: 0; background: none; color: var(--cfp-ink); font-size: 16px; font-weight: 600; cursor: pointer; }
+.cfv__open svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.cfv__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cfp .cfv__chip { min-height: 44px; padding: 0 16px; border: 0; border-radius: 100px; background: var(--cfp-card); color: var(--cfp-ink); font-size: 14px; cursor: pointer; }
+
+.cfv__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 20px; }
+.cfv__empty { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 48px 0; }
+.cfp .cfv__outline, .cfp .cfv__solid { min-height: 48px; padding: 0 32px; border: 1px solid var(--cfp-grey); border-radius: 100px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.cfp .cfv__outline { background: #fff; color: var(--cfp-ink); }
+.cfp .cfv__solid { background: var(--cfp-grey); color: #fff; }
+.cfv__more { align-self: center; margin-top: 16px; }
+
+/* ---------- drawer ---------- */
+.cfv__drawer { position: fixed; inset: 0 auto 0 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: #fff; color: var(--cfp-ink); }
+.cfv__drawer[open] { display: flex; flex-direction: column; }
+.cfv__drawer::backdrop { background: rgba(0, 0, 0, 0.45); }
+.cfv__drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; font-size: 18px; font-weight: 600; }
+.cfp .cfv__drawer-head button { width: 48px; height: 48px; border: 0; background: none; color: var(--cfp-ink); font-size: 28px; cursor: pointer; }
+.cfv__groups { flex: 1; overflow-y: auto; padding: 0 20px; }
+.cfv__group { margin-bottom: 12px; }
+.cfv__group summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; border-radius: 12px; background: var(--cfp-soft); font-size: 16px; cursor: pointer; list-style: none; }
+.cfv__group summary::-webkit-details-marker { display: none; }
+.cfv__group summary::after { content: "+"; font-size: 20px; }
+.cfv__group[open] summary::after { content: "−"; }
+.cfv__option { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px; font-size: 16px; cursor: pointer; }
+.cfv__option input { width: 20px; height: 20px; accent-color: var(--cfp-ink); }
+.cfv__drawer-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px 20px; border-top: 1px solid var(--cfp-track); }
+
+@media screen and (min-width: 990px) {
+  .cfv__wrap { padding-left: 0; padding-right: 0; }
+  .cfp .cfv__title { font-size: 36px; }
+  .cfv__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cfv__drawer { width: 380px; }
+}
+
+@media screen and (min-width: 990px) and (max-width: 1279px) {
+  .cfv__wrap { padding-left: 20px; padding-right: 20px; }
+}

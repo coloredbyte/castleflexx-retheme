@@ -1,0 +1,167 @@
+{%- comment -%}
+  All Videos: search, topic pills, filter drawer and grid for one class blog.
+  Filled by assets/castlefit-videos.js from the class JSON below.
+
+    blog tags "Group: Value" -> group blocks -> drawer
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign handle = blog.handle | default: 'castlefit'
+  assign is_after_dark = false
+  if handle == 'afterdark'
+    assign is_after_dark = true
+  endif
+-%}
+
+{{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
+{{ 'castlefit-videos.css' | asset_url | stylesheet_tag }}
+
+{% render 'castlefit-class-data', blog_handle: handle %}
+
+<div class="cfp cfp--fit cfp--ad cfv" data-videos="{{ handle }}" data-section="{{ section.id }}" data-page-size="{{ s.page_size }}" data-tag="{{ current_tags.first | escape }}">
+  <div class="cfv__wrap">
+    <a class="cfv__crumb" href="/pages/castle-fit-portal">{{ s.crumb_label | escape }}</a>
+    <h1 class="cfv__title">{% if is_after_dark %}{{ blog.title | escape }}{% else %}{{ s.heading | escape }}{% endif %}</h1>
+
+    <label class="cfv__search">
+      <span class="visually-hidden">{{ s.search_label | escape }}</span>
+      <input type="search" placeholder="{{ s.search_label | escape }}" data-videos-search>
+    </label>
+
+    <div class="cfv__pills" data-videos-pills>
+      <button type="button" class="cfv__pill" data-pill="">{{ s.all_label | escape }}</button>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'pill' -%}
+          <button type="button" class="cfv__pill" data-pill="{{ block.settings.tag | escape }}" {{ block.shopify_attributes }}>{{ block.settings.title | escape }}</button>
+        {%- endif -%}
+      {%- endfor -%}
+      <button type="button" class="cfv__pill" data-videos-saved>{{ s.saved_label | escape }}</button>
+    </div>
+
+    <div class="cfv__bar">
+      <button type="button" class="cfv__open" data-videos-open>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+        {{ s.filters_label | escape }}
+      </button>
+      <span aria-live="polite" data-videos-count data-label="{{ s.count_label | escape }}"></span>
+    </div>
+
+    <div class="cfv__chips" data-videos-chips></div>
+    <div class="cfv__grid" data-videos-grid></div>
+
+    <div class="cfv__empty" data-videos-empty hidden>
+      <p>{{ s.empty_label | escape }}</p>
+      <button type="button" class="cfv__outline" data-videos-reset>{{ s.clear_label | escape }}</button>
+    </div>
+
+    <button type="button" class="cfv__outline cfv__more" data-videos-more hidden>{{ s.load_label | escape }}</button>
+  </div>
+
+  <dialog class="cfv__drawer" aria-label="{{ s.filters_label | escape }}" data-videos-drawer>
+    <div class="cfv__drawer-head">
+      <span>{{ s.filters_label | escape }}</span>
+      <button type="button" data-videos-close aria-label="{{ s.close_label | escape }}">&times;</button>
+    </div>
+
+    <div class="cfv__groups" data-videos-groups></div>
+
+    <div class="cfv__drawer-foot">
+      <button type="button" class="cfv__outline" data-videos-clear>{{ s.clear_label | escape }}</button>
+      <button type="button" class="cfv__solid" data-videos-apply>{{ s.apply_label | escape }}</button>
+    </div>
+  </dialog>
+
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'group' -%}
+      <template data-group-config
+        data-key="{% if block.settings.duration %}length{% else %}{{ block.settings.prefix | handleize }}{% endif %}"
+        data-label="{{ block.settings.label | escape }}"
+        data-prefix="{{ block.settings.prefix | escape }}"
+        data-order="{{ block.settings.order | escape }}"
+        data-fallback="{{ block.settings.fallback | escape }}"
+        data-duration="{{ block.settings.duration }}"></template>
+    {%- endif -%}
+  {%- endfor -%}
+
+  <template data-video-template>
+    <article class="cfp-video">
+      <a class="cfp-video__media" data-video-link>
+        <img alt="" loading="lazy" data-video-image data-fallback="{{ 'castlefit-logo.png' | file_url }}">
+        <span class="cfp-video__play"></span>
+      </a>
+
+      <div class="cfp-video__row">
+        <span data-video-time></span>
+        <button type="button" class="cfp-video__star" data-video-star aria-label="{{ s.save_label | escape }}">
+          <img class="cfp-video__star-off" src="{{ 'castlefit-portal-star.svg' | asset_url }}" alt="" width="24" height="24">
+          <img class="cfp-video__star-on" src="{{ 'castlefit-portal-star-full.svg' | asset_url }}" alt="" width="24" height="24">
+        </button>
+      </div>
+
+      <a class="cfp-video__title" data-video-link data-video-title></a>
+      <span class="cfp-video__tag" data-video-tag data-after-dark="{{ s.after_dark_tag | escape }}"></span>
+
+      <div class="cfp-video__about" data-video-about>
+        <span data-video-description></span>
+        <a data-video-link>{{ s.more_label | escape }}</a>
+      </div>
+
+      <div class="cfp-video__equipment" data-video-gear>
+        <span data-video-equipment></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+      </div>
+    </article>
+  </template>
+</div>
+
+<script src="{{ 'castlefit-videos.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "CastleFit all videos",
+  "tag": "section",
+  "class": "castlefit-videos",
+  "enabled_on": { "templates": ["blog"] },
+  "settings": [
+    { "type": "text", "id": "crumb_label", "label": "Back link", "default": "CastleFit" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "All videos" },
+    { "type": "text", "id": "search_label", "label": "Search", "default": "Search" },
+    { "type": "text", "id": "all_label", "label": "All videos button", "default": "All Videos" },
+    { "type": "text", "id": "saved_label", "label": "Saved button", "default": "Saved" },
+    { "type": "text", "id": "filters_label", "label": "Filters button", "default": "Filters" },
+    { "type": "text", "id": "count_label", "label": "Count word", "default": "videos" },
+    { "type": "text", "id": "clear_label", "label": "Clear button", "default": "Clear" },
+    { "type": "text", "id": "apply_label", "label": "Apply button", "default": "View Results" },
+    { "type": "text", "id": "close_label", "label": "Close button name", "default": "Close filters" },
+    { "type": "text", "id": "empty_label", "label": "No results", "default": "No videos match." },
+    { "type": "text", "id": "load_label", "label": "Load more button", "default": "Load more" },
+    { "type": "text", "id": "more_label", "label": "Read more link", "default": "Read More" },
+    { "type": "text", "id": "after_dark_tag", "label": "After Dark tag", "default": "After Dark" },
+    { "type": "text", "id": "save_label", "label": "Star button name", "default": "Add to favorites" },
+    { "type": "range", "id": "page_size", "label": "Videos per load", "min": 8, "max": 48, "step": 4, "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Filter group",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Name" },
+        { "type": "text", "id": "prefix", "label": "Tag prefix", "info": "Pain reads tags like \"Pain: Sciatica\"." },
+        { "type": "text", "id": "order", "label": "Value order", "info": "Separated by |. New values go last." },
+        { "type": "text", "id": "fallback", "label": "Value when a class has none" },
+        { "type": "checkbox", "id": "duration", "label": "Use video length instead of tags", "default": false }
+      ]
+    },
+    {
+      "type": "pill",
+      "name": "Topic button",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "tag", "label": "Class tag" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "CastleFit all videos" }]
+}
+{% endschema %}

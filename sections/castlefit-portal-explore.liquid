@@ -18,7 +18,7 @@
         {%- for block in section.blocks -%}
           {%- assign art = 'castlefit-portal-' | append: block.settings.art | append: '.jpg' -%}
 
-          <a class="cfp-tile" href="{{ all_videos_url }}/tagged/{{ block.settings.tag | handleize }}" {{ block.shopify_attributes }}>
+          <a class="cfp-tile" href="{{ all_videos_url }}?tag={{ block.settings.tag | url_encode }}" {{ block.shopify_attributes }}>
             <span class="cfp-tile__image">
               {%- if block.settings.image != blank -%}
                 {{ block.settings.image | image_url: width: 400 | image_tag: alt: '', loading: 'lazy' }}

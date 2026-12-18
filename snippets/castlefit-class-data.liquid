@@ -13,7 +13,7 @@
 
 {%- paginate blogs[blog_handle].articles by 250 -%}
   {%- assign classes = blogs[blog_handle].articles | sort: 'published_at' -%}
-  <script type="application/json" data-castlefit-classes="{{ blog_handle }}">
+  <script type="application/json" data-castlefit-classes="{{ blog_handle }}" data-pages="{{ paginate.pages }}">
     [
       {%- for class_article in classes -%}
         {%- liquid

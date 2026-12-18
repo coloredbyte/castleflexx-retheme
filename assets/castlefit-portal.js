@@ -7,16 +7,13 @@
   the app only learns them after load.
 */
 (function () {
+  const cards = typeof module !== 'undefined' ? require('./castlefit-card.js') : window.castlefitCard;
+  const { levelOf, videoCard } = cards;
+  const filters = typeof module !== 'undefined' ? require('./castlefit-filters.js') : window.castlefitFilters;
   const TIER = { CASTLEFIT: 'castlefit', AFTER_DARK: 'after_dark' };
   const APP_AFTER_DARK = 'appbrew-after-dark';
   const APP_CASTLEFIT = 'appbrew-castlefit';
   const DEFAULT_SERIES = 'Getting Started Series';
-  const LEVELS = ['beginner', 'intermediate', 'advanced'];
-
-  // "Back Pain" and the tag URL's "back-pain" are the same tag.
-  const slug = (text) => String(text).toLowerCase().replace(/[^a-z0-9]+/g, '-');
-
-  const levelOf = (item) => item.tags.find((tag) => LEVELS.includes(tag.toLowerCase()));
 
   // Latest first, from the tiers the member holds.
   function newest({ fit, ad, hasFit, hasAd, count }) {
@@ -46,7 +43,7 @@
       return { done, total, percent };
     };
 
-    const countTag = (tag) => fit.filter((entry) => entry.tags.some((name) => slug(name) === slug(tag))).length;
+    const countTag = (tag) => fit.filter((entry) => filters.matchesTag(entry, tag)).length;
 
     return { up, keep, series: summary(gettingStarted), afterDark: summary(ad), countTag };
   }
@@ -158,40 +155,6 @@
     const template = row.querySelector('template');
     const items = newest({ ...classes, count: Number(row.dataset.portalNew) });
     row.querySelector('.cfp-track').replaceChildren(...items.map((item) => videoCard(template, item)));
-  }
-
-  function videoCard(template, item) {
-    const card = template.content.firstElementChild.cloneNode(true);
-    const find = (name) => card.querySelector(`[data-video-${name}]`);
-
-    card.querySelectorAll('[data-video-link]').forEach((link) => { link.href = item.url; });
-    find('link').setAttribute('aria-label', item.title);
-    if (item.image) {
-      find('image').src = item.image;
-    } else {
-      find('image').remove();
-    }
-
-    find('title').textContent = item.title;
-    find('time').textContent = item.minutes ? `${item.minutes} min` : '';
-
-    const tag = find('tag');
-    const label = item.afterDark ? tag.dataset.afterDark : levelOf(item);
-    tag.textContent = label || '';
-    tag.hidden = !label;
-    tag.classList.toggle('cfp-video__tag--dark', Boolean(item.afterDark));
-
-    find('description').textContent = item.description;
-    find('about').hidden = !item.description;
-    find('equipment').textContent = item.equipment;
-    find('gear').hidden = !item.equipment;
-
-    // castlefit.js saves the click; this only shows the current state.
-    const star = find('star');
-    star.dataset.castlefitFavorites = item.id;
-    star.setAttribute('aria-pressed', String(window.castlefitProgress.isFavorite(item.id)));
-
-    return card;
   }
 
   // Arrows move one card and grey out at the ends.

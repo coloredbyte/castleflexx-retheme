@@ -1,41 +1,153 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
-      "type": "main-blog-castlefit",
-      "settings": {
-        "heading": "All videos",
-        "show_search": true,
-        "blog_show_filters": true,
-        "filter_label": "Filters",
-        "close_filter_label": "Close Filters",
-        "clear_filter_label": "Clear filter",
-        "clear_all_label": "Clear all",
-        "per_page": 12,
-        "columns_desktop": 4,
-        "columns_mobile": "1",
-        "page_width": 1280,
-        "card_show_length": true,
-        "card_show_level": true,
-        "card_show_favorite": true,
-        "card_show_description": true,
-        "card_show_equipment": true,
-        "padding_top": 32,
-        "padding_bottom": 72,
-        "section_scheme": "store",
-        "accent_color": "#7892A4",
-        "after_dark_background": "#1a0c0c",
-        "after_dark_text": "#f2e6df",
-        "after_dark_accent": "#d98a5f"
-      }
+      "type": "castlefit-videos",
+      "blocks": {
+        "pain": {
+          "type": "group",
+          "settings": {
+            "label": "Pain Area",
+            "prefix": "Pain",
+            "order": "Lower Back Pain|Sciatica|Hip Pain|Plantar Fasciitis|Tight Calves|Shoulder Pain|Knee Pain|Neck Pain|General Stiffness|No Pain / Prevention",
+            "fallback": "",
+            "duration": false
+          }
+        },
+        "level": {
+          "type": "group",
+          "settings": {
+            "label": "Level",
+            "prefix": "Level",
+            "order": "Beginner|Intermediate|Advanced|All Levels",
+            "fallback": "",
+            "duration": false
+          }
+        },
+        "position": {
+          "type": "group",
+          "settings": {
+            "label": "Position",
+            "prefix": "Position",
+            "order": "Seated|Standing|Lying Down|Floor-Based",
+            "fallback": "",
+            "duration": false
+          }
+        },
+        "body": {
+          "type": "group",
+          "settings": {
+            "label": "Body Region",
+            "prefix": "Body",
+            "order": "Neck & Shoulders|Upper Back|Lower Back|Hips & Glutes|Hamstrings|Knees|Calves & Ankles|Feet|Full Body",
+            "fallback": "",
+            "duration": false
+          }
+        },
+        "audience": {
+          "type": "group",
+          "settings": {
+            "label": "Audience",
+            "prefix": "Audience",
+            "order": "Beginners|Adults 65+|Athletes & Active Adults|Limited Mobility|General Wellness",
+            "fallback": "",
+            "duration": false
+          }
+        },
+        "language": {
+          "type": "group",
+          "settings": {
+            "label": "Language",
+            "prefix": "Language",
+            "order": "English|Spanish",
+            "fallback": "English",
+            "duration": false
+          }
+        },
+        "length": {
+          "type": "group",
+          "settings": {
+            "label": "Class Duration",
+            "prefix": "",
+            "order": "",
+            "fallback": "",
+            "duration": true
+          }
+        },
+        "pill-back-pain": {
+          "type": "pill",
+          "settings": {
+            "title": "Back Pain",
+            "tag": "back pain"
+          }
+        },
+        "pill-hip-pain": {
+          "type": "pill",
+          "settings": {
+            "title": "Hip Pain",
+            "tag": "hip pain"
+          }
+        },
+        "pill-plantar-fasciitis": {
+          "type": "pill",
+          "settings": {
+            "title": "Plantar Fasciitis",
+            "tag": "plantar fasciitis"
+          }
+        },
+        "pill-tight-calves": {
+          "type": "pill",
+          "settings": {
+            "title": "Tight Calves",
+            "tag": "tight calves"
+          }
+        },
+        "pill-general-stiffness": {
+          "type": "pill",
+          "settings": {
+            "title": "General Stiffness",
+            "tag": "general stiffness"
+          }
+        },
+        "pill-full-body": {
+          "type": "pill",
+          "settings": {
+            "title": "Full Body",
+            "tag": "full body"
+          }
+        },
+        "pill-adults-65": {
+          "type": "pill",
+          "settings": {
+            "title": "Adults 65+",
+            "tag": "65+"
+          }
+        },
+        "pill-shoulder-neck": {
+          "type": "pill",
+          "settings": {
+            "title": "Shoulder & Neck",
+            "tag": "shoulder"
+          }
+        }
+      },
+      "block_order": [
+        "pain",
+        "level",
+        "position",
+        "body",
+        "audience",
+        "language",
+        "length",
+        "pill-back-pain",
+        "pill-hip-pain",
+        "pill-plantar-fasciitis",
+        "pill-tight-calves",
+        "pill-general-stiffness",
+        "pill-full-body",
+        "pill-adults-65",
+        "pill-shoulder-neck"
+      ],
+      "settings": {}
     }
   },
   "order": [
