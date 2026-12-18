@@ -33,7 +33,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const template = root.querySelector('[data-video-template]');
   // One block per series card: which category, and how to show it.
-  const seriesConfig = [...document.querySelectorAll('template[data-series-config]')].map(({ dataset }) => ({ ...dataset }));
+  // Read each time: the theme editor swaps the blocks' markup after an edit.
+  const seriesConfig = () => [...document.querySelectorAll('template[data-series-config]')].map(({ dataset }) => ({ ...dataset }));
   // One block per class blog: whose members see it.
   const blogs = [...root.querySelectorAll('template[data-blog-config]')].map(({ dataset }) => ({ ...dataset, classes: [] }));
   const drawer = find('drawer');
@@ -110,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return button;
   }
 
-  const titleOf = (name) => seriesConfig.find((entry) => entry.name === name)?.title || name;
+  const titleOf = (name) => seriesConfig().find((entry) => entry.name === name)?.title || name;
 
   const progressOf = (list) => {
     const { done, total } = window.castlefitProgress.series(list);
@@ -120,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function seriesCard({ name, classes: list }, row) {
     const card = row.querySelector('[data-series-template]').content.firstElementChild.cloneNode(true);
     const image = card.querySelector('img');
-    const picture = seriesConfig.find((entry) => entry.name === name).image || list.find((item) => item.image)?.image;
+    const picture = seriesConfig().find((entry) => entry.name === name)?.image || list.find((item) => item.image)?.image;
 
     if (picture) {
       image.src = picture;
@@ -142,12 +143,22 @@ document.addEventListener('DOMContentLoaded', () => {
   // Each series section holds one blog's cards.
   function renderSeries() {
     document.querySelectorAll('[data-videos-series]').forEach((row) => {
-      const names = [...row.querySelectorAll('template[data-series-config]')].map(({ dataset }) => dataset.name);
-      const cards = filters.listSeries(classes.filter((item) => item.blog === row.dataset.videosSeries), names);
+      // A blank or repeated name makes no card.
+      const names = [...new Set([...row.querySelectorAll('template[data-series-config]')].map(({ dataset }) => dataset.name.trim()))]
+        .filter(Boolean);
       const track = row.querySelector('.cfp-track');
+      const cards = filters.listSeries(classes.filter((item) => item.blog === row.dataset.videosSeries), names)
+        .flatMap((entry) => {
+          // One bad card is skipped; the rest of the row still shows.
+          try {
+            return [seriesCard(entry, row)];
+          } catch (error) {
+            return [];
+          }
+        });
 
       row.hidden = !cards.length;
-      track.replaceChildren(...cards.map((entry) => seriesCard(entry, row)));
+      track.replaceChildren(...cards);
       // The portal's carousel greys its arrows out on scroll; the cards just arrived.
       track.dispatchEvent(new Event('scroll'));
     });
@@ -286,13 +297,6 @@ document.addEventListener('DOMContentLoaded', () => {
   find('open').addEventListener('click', () => openDrawer());
   find('close').addEventListener('click', () => drawer.close());
 
-  // Tapping the dimmed page beside the drawer closes it.
-  drawer.addEventListener('click', (event) => {
-    if (event.target === drawer) {
-      drawer.close();
-    }
-  });
-
   let swipeStart = null;
   drawer.addEventListener('touchstart', (event) => {
     swipeStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
@@ -326,6 +330,19 @@ document.addEventListener('DOMContentLoaded', () => {
     render();
   });
   find('reset').addEventListener('click', reset);
+
+  // The theme editor re-renders a section after each edit, blank. Series rows
+  // refill; the other two hold listeners, so the preview reloads.
+  document.addEventListener('shopify:section:load', (event) => {
+    if (event.target.querySelector('[data-videos-series]')) {
+      renderSeries();
+      return;
+    }
+
+    if (event.target.querySelector('[data-videos], [data-videos-search]')) {
+      window.location.reload();
+    }
+  });
 
   // The app reports the member's tiers after load.
   new MutationObserver(refresh).observe(document.documentElement, { attributeFilter: ['class'] });
