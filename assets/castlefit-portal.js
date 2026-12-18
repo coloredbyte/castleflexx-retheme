@@ -196,7 +196,8 @@
       paint(root);
       if (!ready.has(root)) {
         ready.add(root);
-        initCarousel(root);
+        // A section may hold several: All Videos has one per tier.
+        root.querySelectorAll('[data-portal-carousel]').forEach(initCarousel);
       }
     });
     if (!sections().length) {

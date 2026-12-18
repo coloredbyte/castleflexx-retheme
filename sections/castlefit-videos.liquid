@@ -40,17 +40,27 @@
       <input type="search" placeholder="{{ s.search_label | escape }}" data-videos-search>
     </label>
 
-    <div class="cfv__series" data-videos-series data-portal-carousel hidden>
-      <div class="cfv__series-head">
-        <h2>{{ s.series_heading | escape }}</h2>
-        <button type="button" data-videos-series-all data-more="{{ s.see_all_label | escape }}" data-less="{{ s.see_less_label | escape }}">{{ s.see_all_label | escape }}</button>
-        <div class="cfp-arrows">
-          <button type="button" data-portal-slide="-1" aria-label="Previous series"><img class="cfp-arrows__back" src="{{ 'castlefit-portal-arrow.svg' | asset_url }}" alt="" width="16" height="16"></button>
-          <button type="button" data-portal-slide="1" aria-label="Next series"><img src="{{ 'castlefit-portal-arrow.svg' | asset_url }}" alt="" width="16" height="16"></button>
+    {%- comment -%} One row per tier, so After Dark buyers see what they unlocked. {%- endcomment -%}
+    {%- assign tiers = 'castlefit,afterdark' | split: ',' -%}
+    {%- for tier in tiers -%}
+      {%- liquid
+        assign heading = s.series_heading
+        if tier == 'afterdark'
+          assign heading = s.after_dark_series_heading
+        endif
+      -%}
+      <div class="cfv__series" data-videos-series="{{ tier }}" data-portal-carousel hidden>
+        <div class="cfv__series-head">
+          <h2>{{ heading | escape }}</h2>
+          <button type="button" data-videos-series-all data-more="{{ s.see_all_label | escape }}" data-less="{{ s.see_less_label | escape }}">{{ s.see_all_label | escape }}</button>
+          <div class="cfp-arrows">
+            <button type="button" data-portal-slide="-1" aria-label="Previous {{ heading | escape }}"><img class="cfp-arrows__back" src="{{ 'castlefit-portal-arrow.svg' | asset_url }}" alt="" width="16" height="16"></button>
+            <button type="button" data-portal-slide="1" aria-label="Next {{ heading | escape }}"><img src="{{ 'castlefit-portal-arrow.svg' | asset_url }}" alt="" width="16" height="16"></button>
+          </div>
         </div>
+        <div class="cfp-track cfv__series-track"></div>
       </div>
-      <div class="cfp-track cfv__series-track"></div>
-    </div>
+    {%- endfor -%}
 
     <div class="cfv__pills" data-videos-pills>
       <button type="button" class="cfv__pill" data-pill="">{{ s.all_label | escape }}</button>
@@ -171,7 +181,8 @@
     { "type": "text", "id": "search_label", "label": "Search", "default": "Search" },
     { "type": "text", "id": "all_label", "label": "All videos button", "default": "All Videos" },
     { "type": "text", "id": "saved_label", "label": "Saved button", "default": "Saved" },
-    { "type": "text", "id": "series_heading", "label": "Series heading", "default": "Series" },
+    { "type": "text", "id": "series_heading", "label": "CastleFit series heading", "default": "CastleFit Series" },
+    { "type": "text", "id": "after_dark_series_heading", "label": "After Dark series heading", "default": "After Dark Series" },
     { "type": "text", "id": "see_all_label", "label": "Show every series", "default": "See all" },
     { "type": "text", "id": "see_less_label", "label": "Show fewer series", "default": "Show less" },
     { "type": "text", "id": "filters_label", "label": "Filters button", "default": "Filters" },

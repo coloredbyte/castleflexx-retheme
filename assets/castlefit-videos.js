@@ -141,14 +141,20 @@ document.addEventListener('DOMContentLoaded', () => {
     return card;
   }
 
+  // Each tier's cards go in its own row.
   function renderSeries() {
     const found = filters.listSeries(classes.concat(otherClasses()), seriesConfig.map((entry) => entry.name));
-    const track = find('series').querySelector('.cfp-track');
 
-    find('series').hidden = !found.length;
-    track.replaceChildren(...found.map(seriesCard));
-    // The portal's carousel greys its arrows out on scroll; the cards just arrived.
-    track.dispatchEvent(new Event('scroll'));
+    root.querySelectorAll('[data-videos-series]').forEach((row) => {
+      const wantsAfterDark = row.dataset.videosSeries === 'afterdark';
+      const cards = found.filter(({ classes: list }) => Boolean(list[0].afterDark || list[0].elsewhere) === wantsAfterDark);
+      const track = row.querySelector('.cfp-track');
+
+      row.hidden = !cards.length;
+      track.replaceChildren(...cards.map(seriesCard));
+      // The portal's carousel greys its arrows out on scroll; the cards just arrived.
+      track.dispatchEvent(new Event('scroll'));
+    });
   }
 
   function seriesChip() {
@@ -259,9 +265,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Swipe row or every card at once.
-  find('series-all').addEventListener('click', (event) => {
-    const open = find('series').classList.toggle('cfv__series--all');
-    event.target.textContent = open ? event.target.dataset.less : event.target.dataset.more;
+  root.querySelectorAll('[data-videos-series-all]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const open = button.closest('[data-videos-series]').classList.toggle('cfv__series--all');
+      button.textContent = open ? button.dataset.less : button.dataset.more;
+    });
   });
 
   find('open').addEventListener('click', () => openDrawer());
