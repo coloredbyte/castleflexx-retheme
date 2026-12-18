@@ -1,55 +1,40 @@
 {%- comment -%}
-  All Videos: search, topic pills, filter drawer and grid for one class blog.
-  Filled by assets/castlefit-videos.js from the class JSON below.
+  All Videos: search, series rows, topic pills, filter drawer and grid across
+  every class blog. Filled by assets/castlefit-videos.js.
 
+    blog blocks -> class JSON -> the member's tiers -> one list
     blog tags "Group: Value" -> group blocks -> drawer
 {%- endcomment -%}
 
-{%- liquid
-  assign s = section.settings
-  assign handle = blog.handle | default: 'castlefit'
-  assign is_after_dark = false
-  if handle == 'afterdark'
-    assign is_after_dark = true
-  endif
--%}
+{%- assign s = section.settings -%}
 
 {{ 'castlefit-portal.css' | asset_url | stylesheet_tag }}
 {{ 'castlefit-videos.css' | asset_url | stylesheet_tag }}
 
-{% render 'castlefit-class-data', blog_handle: handle %}
-{%- comment -%} After Dark series cards sit beside the CastleFit ones. {%- endcomment -%}
-{%- unless is_after_dark -%}
-  {% render 'castlefit-class-data', blog_handle: 'afterdark' %}
-{%- endunless -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'blog' and block.settings.blog != blank -%}
+    {% render 'castlefit-class-data', blog_handle: block.settings.blog.handle %}
+  {%- endif -%}
+{%- endfor -%}
 
-<div class="cfp cfv{% render 'castlefit-tier-classes' %}" data-videos="{{ handle }}" data-section="{{ section.id }}" data-page-size="{{ s.page_size }}" data-tag="{{ current_tags.first | escape }}" data-after-dark-url="{{ blogs['afterdark'].url }}">
-  <div class="cfv__wrap">
-    {%- comment -%}
-      The app gate knows After Dark sections by this link. Without it, a
-      search with no results blanks the page for After Dark only members.
-    {%- endcomment -%}
-    {%- if is_after_dark -%}
-      <a href="{{ blog.url }}/" hidden></a>
-    {%- endif -%}
+<div class="cfp cfv{% render 'castlefit-tier-classes' %}" data-videos data-section="{{ section.id }}" data-page-size="{{ s.page_size }}">
+  {%- comment -%} "member": in the app, hidden until it reports a tier. {%- endcomment -%}
+  <div class="cfv__wrap" data-portal-tier="member">
     <a class="cfv__crumb" href="/pages/castle-fit-portal">{{ s.crumb_label | escape }}</a>
-    <h1 class="cfv__title">{% if is_after_dark %}{{ blog.title | escape }}{% else %}{{ s.heading | escape }}{% endif %}</h1>
+    <h1 class="cfv__title">{{ s.heading | escape }}</h1>
 
     <label class="cfv__search">
       <span class="visually-hidden">{{ s.search_label | escape }}</span>
       <input type="search" placeholder="{{ s.search_label | escape }}" data-videos-search>
     </label>
 
-    {%- comment -%} One row per tier, so After Dark buyers see what they unlocked. {%- endcomment -%}
-    {%- assign tiers = 'castlefit,afterdark' | split: ',' -%}
-    {%- for tier in tiers -%}
-      {%- liquid
-        assign heading = s.series_heading
-        if tier == 'afterdark'
-          assign heading = s.after_dark_series_heading
-        endif
-      -%}
-      <div class="cfv__series" data-videos-series="{{ tier }}" data-portal-carousel hidden>
+    {%- comment -%} A row per blog, so After Dark buyers see what they unlocked. {%- endcomment -%}
+    {%- for blog_block in section.blocks -%}
+      {%- if blog_block.type != 'blog' or blog_block.settings.blog == blank -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- assign heading = blog_block.settings.heading -%}
+      <div class="cfv__series" data-videos-series="{{ blog_block.settings.blog.handle }}" data-portal-carousel {{ blog_block.shopify_attributes }} hidden>
         <div class="cfv__series-head">
           <h2>{{ heading | escape }}</h2>
           <button type="button" data-videos-series-all data-more="{{ s.see_all_label | escape }}" data-less="{{ s.see_less_label | escape }}">{{ s.see_all_label | escape }}</button>
@@ -118,6 +103,15 @@
   {%- endfor -%}
 
   {%- for block in section.blocks -%}
+    {%- if block.type == 'blog' and block.settings.blog != blank -%}
+      <template data-blog-config
+        data-blog="{{ block.settings.blog.handle }}"
+        data-tier="{{ block.settings.tier }}"
+        data-heading="{{ block.settings.heading | escape }}"></template>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- for block in section.blocks -%}
     {%- if block.type == 'series' -%}
       <template data-series-config
         data-name="{{ block.settings.name | escape }}"
@@ -173,16 +167,14 @@
 {
   "name": "CastleFit all videos",
   "tag": "section",
-  "class": "castlefit-videos",
-  "enabled_on": { "templates": ["blog"] },
+  "class": "cf-mixed-section",
+  "enabled_on": { "templates": ["page"] },
   "settings": [
     { "type": "text", "id": "crumb_label", "label": "Back link", "default": "CastleFit" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "All videos" },
     { "type": "text", "id": "search_label", "label": "Search", "default": "Search" },
     { "type": "text", "id": "all_label", "label": "All videos button", "default": "All Videos" },
     { "type": "text", "id": "saved_label", "label": "Saved button", "default": "Saved" },
-    { "type": "text", "id": "series_heading", "label": "CastleFit series heading", "default": "CastleFit Series" },
-    { "type": "text", "id": "after_dark_series_heading", "label": "After Dark series heading", "default": "After Dark Series" },
     { "type": "text", "id": "see_all_label", "label": "Show every series", "default": "See all" },
     { "type": "text", "id": "see_less_label", "label": "Show fewer series", "default": "Show less" },
     { "type": "text", "id": "filters_label", "label": "Filters button", "default": "Filters" },
@@ -198,6 +190,24 @@
     { "type": "range", "id": "page_size", "label": "Videos per load", "min": 8, "max": 48, "step": 4, "default": 24 }
   ],
   "blocks": [
+    {
+      "type": "blog",
+      "name": "Class blog",
+      "settings": [
+        { "type": "blog", "id": "blog", "label": "Blog" },
+        {
+          "type": "select",
+          "id": "tier",
+          "label": "Members who see it",
+          "options": [
+            { "value": "castlefit", "label": "CastleFit" },
+            { "value": "after_dark", "label": "After Dark" }
+          ],
+          "default": "castlefit"
+        },
+        { "type": "text", "id": "heading", "label": "Series heading", "default": "CastleFit Series" }
+      ]
+    },
     {
       "type": "series",
       "name": "Series card",

@@ -1,0 +1,37 @@
+{%- comment -%}
+  Class blog lists moved to All Videos; old links keep their choices.
+
+    /blogs/afterdark?saved=1 -> /pages/castle-fit-listing?saved=1&blog=afterdark
+{%- endcomment -%}
+
+{%- liquid
+  assign all_videos_url = pages['castle-fit-listing'].url
+  assign only_blog = ''
+  if blog.handle != 'castlefit'
+    assign only_blog = blog.handle
+  endif
+-%}
+
+<p class="page-width"><a href="{{ all_videos_url }}">{{ section.settings.label | escape }}</a></p>
+
+{%- unless request.design_mode -%}
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var blog = {{ only_blog | json }};
+      var tag = {{ current_tags.first | default: '' | json }};
+      if (blog) { params.set('blog', blog); }
+      if (tag) { params.set('tag', tag); }
+      var query = params.toString();
+      window.location.replace({{ all_videos_url | json }} + (query ? '?' + query : ''));
+    })();
+  </script>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "All Videos forward",
+  "enabled_on": { "templates": ["blog"] },
+  "settings": [{ "type": "text", "id": "label", "label": "Link", "default": "All videos" }]
+}
+{% endschema %}

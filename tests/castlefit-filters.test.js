@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { buildGroups, filterClasses, matchesTag, readState, writeState, sortClasses, listSeries } = require('../assets/castlefit-filters.js');
+const { buildGroups, filterClasses, matchesTag, readState, writeState, sortClasses, listSeries, mergeClasses } = require('../assets/castlefit-filters.js');
 
 const item = (id, tags, minutes = 8, title = `Class ${id}`) => ({ id, title, tags, minutes, description: '' });
 
@@ -18,7 +18,7 @@ const CLASSES = [
 
 const values = (groups, key) => groups.find((group) => group.key === key)?.options.map((option) => `${option.value} ${option.count}`);
 const ids = (state, saved = []) => filterClasses(CLASSES, CONFIG, state, saved).map((entry) => entry.id);
-const state = (changes) => ({ selected: {}, series: '', tag: '', query: '', savedOnly: false, ...changes });
+const state = (changes) => ({ selected: {}, blog: '', series: '', tag: '', query: '', savedOnly: false, ...changes });
 
 test('offers prefixed values in the listed order, new ones last', () => {
   assert.deepEqual(values(buildGroups(CLASSES, CONFIG), 'pain'), ['Sciatica 2', 'Hip Pain 1', 'Neck, Upper: Back 1']);
@@ -63,7 +63,7 @@ test('search, pill and saved narrow the list', () => {
 });
 
 test('choices survive the URL', () => {
-  const before = state({ selected: { pain: ['neck-upper-back', 'sciatica'] }, tag: 'back pain', series: 'Cyclists | Peloton', query: 'a,b', savedOnly: true });
+  const before = state({ selected: { pain: ['neck-upper-back', 'sciatica'] }, tag: 'back pain', series: 'Cyclists | Peloton', blog: 'afterdark', query: 'a,b', savedOnly: true });
 
   assert.deepEqual(readState(writeState(before), CONFIG), before);
   assert.equal(writeState(state({})), '');
@@ -88,4 +88,26 @@ test('lists the wanted series that have classes, in the wanted order', () => {
   const found = listSeries(SERIES, ['Core', 'Empty', 'Flows']);
 
   assert.deepEqual(found.map((entry) => `${entry.name} ${entry.classes.map((c) => c.id)}`), ['Core b', 'Flows b,a']);
+});
+
+const SOURCES = [
+  { blog: 'castlefit', tier: 'castlefit', classes: [item('1', [])] },
+  { blog: 'afterdark', tier: 'after_dark', classes: [item('2', [])] },
+  { blog: 'new-blog', tier: 'castlefit', classes: [item('3', [])] },
+];
+
+test('every blog the member holds a tier for is listed', () => {
+  const merged = (tiers) => mergeClasses(SOURCES, tiers).map((entry) => `${entry.id} ${entry.blog}${entry.afterDark ? ' ad' : ''}`);
+
+  assert.deepEqual(merged(['castlefit', 'after_dark']), ['1 castlefit', '2 afterdark ad', '3 new-blog']);
+  assert.deepEqual(merged(['after_dark']), ['2 afterdark ad']);
+  assert.deepEqual(merged([]), []);
+});
+
+test('one blog can be picked; a blog the member lacks is ignored', () => {
+  const classes = mergeClasses(SOURCES, ['castlefit']);
+  const inIds = (blog) => filterClasses(classes, [], state({ blog }), []).map((entry) => entry.id);
+
+  assert.deepEqual(inIds('new-blog'), ['3']);
+  assert.deepEqual(inIds('afterdark'), ['1', '3']);
 });

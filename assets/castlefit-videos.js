@@ -1,5 +1,8 @@
 /*
-  All Videos page: class JSON -> castlefit-filters -> drawer, chips and grid.
+  All Videos page: every class blog the member holds -> castlefit-filters ->
+  drawer, chips and grid.
+
+    blog blocks (blog + tier) -> class JSON -> one list
 
   The choices live in the URL, so links and Back keep them.
 */
@@ -13,7 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const filters = window.castlefitFilters;
-  const handle = root.dataset.videos;
   const find = (name) => root.querySelector(`[data-videos-${name}]`);
 
   const config = [...root.querySelectorAll('template[data-group-config]')].map(({ dataset }) => ({
@@ -29,6 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const cardTemplate = root.querySelector('[data-series-template]');
   // One block per series card: which category, and how to show it.
   const seriesConfig = [...root.querySelectorAll('template[data-series-config]')].map(({ dataset }) => ({ ...dataset }));
+  // One block per class blog: whose members see it, and its series row.
+  const blogs = [...root.querySelectorAll('template[data-blog-config]')].map(({ dataset }) => ({ ...dataset, classes: [] }));
   const drawer = find('drawer');
   const pageSize = Number(root.dataset.pageSize);
 
@@ -36,55 +40,51 @@ document.addEventListener('DOMContentLoaded', () => {
   let state = filters.readState(window.location.search, config);
   let limit = pageSize;
 
-  // /tagged/<tag> links (class breadcrumbs) start on that topic.
-  state.tag = state.tag || root.dataset.tag;
-
-  function parse(node) {
+  function parse(scope, blog) {
     try {
-      return JSON.parse(node.textContent)
-        .map((item) => ({ ...item, series: item.series || [], afterDark: handle === 'afterdark' }));
+      return JSON.parse(scope.querySelector(`[data-castlefit-classes="${blog}"]`).textContent)
+        .map((item) => ({ ...item, series: item.series || [] }));
     } catch (error) {
       return [];
     }
   }
 
-  const dataIn = (scope) => scope.querySelector(`[data-castlefit-classes="${handle}"]`);
+  // Web marks the member's tiers on the section, the app on <html> after load.
+  function heldTiers() {
+    const html = document.documentElement.classList;
+    const has = (web, app) => root.classList.contains(web) || html.contains(app);
 
-  // Web marks the member's tier on the section, the app on <html> after load.
-  const hasAfterDark = () => root.classList.contains('cfp--ad')
-    || document.documentElement.classList.contains('appbrew-after-dark');
-
-  // The other blog's classes, for its series cards only.
-  function otherClasses() {
-    const node = handle === 'castlefit' && document.querySelector('[data-castlefit-classes="afterdark"]');
-    if (!node || !hasAfterDark()) {
-      return [];
-    }
-
-    try {
-      return JSON.parse(node.textContent).map((item) => ({ ...item, series: item.series || [], elsewhere: true }));
-    } catch (error) {
-      return [];
-    }
+    return [
+      has('cfp--fit', 'appbrew-castlefit') && 'castlefit',
+      has('cfp--ad', 'appbrew-after-dark') && 'after_dark',
+    ].filter(Boolean);
   }
 
-  // Liquid renders 250 classes a page; fetch the rest.
-  async function loadClasses() {
-    const node = dataIn(document);
-    classes = parse(node);
+  function refresh() {
+    classes = filters.mergeClasses(blogs, heldTiers());
     renderSeries();
     render();
+  }
 
-    for (let page = 2; page <= Number(node.dataset.pages); page += 1) {
+  // Liquid renders 250 classes a page per blog; fetch the rest.
+  async function loadClasses() {
+    blogs.forEach((source) => { source.classes = parse(document, source.blog); });
+    refresh();
+
+    const pagesOf = (source) => Number(document.querySelector(`[data-castlefit-classes="${source.blog}"]`)?.dataset.pages) || 1;
+    const last = Math.max(1, ...blogs.map(pagesOf));
+
+    for (let page = 2; page <= last; page += 1) {
       const response = await fetch(`${window.location.pathname}?section_id=${root.dataset.section}&page=${page}`);
       if (!response.ok) {
         return;
       }
 
       const html = new DOMParser().parseFromString(await response.text(), 'text/html');
-      classes = classes.concat(parse(dataIn(html)));
-      renderSeries();
-      render();
+      blogs.filter((source) => page <= pagesOf(source)).forEach((source) => {
+        source.classes = source.classes.concat(parse(html, source.blog));
+      });
+      refresh();
     }
   }
 
@@ -127,12 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
     card.querySelector('[data-card-title]').textContent = titleOf(name);
     card.querySelector('[data-card-meta]').textContent = progressOf(list);
     card.addEventListener('click', () => {
-      if (list[0].elsewhere) {
-        window.location.assign(`${root.dataset.afterDarkUrl}?series=${encodeURIComponent(name)}`);
-        return;
-      }
-
-      state = { selected: {}, series: name, tag: '', query: '', savedOnly: false };
+      state = { selected: {}, blog: '', series: name, tag: '', query: '', savedOnly: false };
       find('search').value = '';
       update();
       find('bar').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -141,13 +136,12 @@ document.addEventListener('DOMContentLoaded', () => {
     return card;
   }
 
-  // Each tier's cards go in its own row.
+  // Each blog's cards go in its own row.
   function renderSeries() {
-    const found = filters.listSeries(classes.concat(otherClasses()), seriesConfig.map((entry) => entry.name));
+    const names = seriesConfig.map((entry) => entry.name);
 
     root.querySelectorAll('[data-videos-series]').forEach((row) => {
-      const wantsAfterDark = row.dataset.videosSeries === 'afterdark';
-      const cards = found.filter(({ classes: list }) => Boolean(list[0].afterDark || list[0].elsewhere) === wantsAfterDark);
+      const cards = filters.listSeries(classes.filter((item) => item.blog === row.dataset.videosSeries), names);
       const track = row.querySelector('.cfp-track');
 
       row.hidden = !cards.length;
@@ -163,6 +157,17 @@ document.addEventListener('DOMContentLoaded', () => {
     button.type = 'button';
     button.addEventListener('click', () => {
       state.series = '';
+      update();
+    });
+    return button;
+  }
+
+  function blogChip() {
+    const source = blogs.find((entry) => entry.blog === state.blog);
+    const button = element('button', 'cfv__chip', `${source.heading} ×`);
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      state.blog = '';
       update();
     });
     return button;
@@ -184,6 +189,9 @@ document.addEventListener('DOMContentLoaded', () => {
       .map((option) => chip({ key: group.key, value: option.slug, label: option.value }))));
     if (state.series) {
       find('chips').prepend(seriesChip());
+    }
+    if (classes.some((item) => item.blog === state.blog)) {
+      find('chips').prepend(blogChip());
     }
 
     // A topic no class has would only lead to an empty page.
@@ -239,7 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function reset() {
-    state = { selected: {}, series: '', tag: '', query: '', savedOnly: false };
+    state = { selected: {}, blog: '', series: '', tag: '', query: '', savedOnly: false };
     find('search').value = '';
     update();
   }
@@ -253,6 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
   root.querySelectorAll('[data-pill]').forEach((pill) => {
     pill.addEventListener('click', () => {
       state.tag = pill.dataset.pill;
+      state.blog = '';
       state.series = '';
       state.savedOnly = false;
       update();
@@ -292,11 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
   find('reset').addEventListener('click', reset);
 
   // The app reports the member's tiers after load.
-  new MutationObserver(() => {
-    if (classes.length) {
-      renderSeries();
-    }
-  }).observe(document.documentElement, { attributeFilter: ['class'] });
+  new MutationObserver(refresh).observe(document.documentElement, { attributeFilter: ['class'] });
 
   // Home category cards arrive asking for the drawer.
   const wanted = new URLSearchParams(window.location.search).get('open');

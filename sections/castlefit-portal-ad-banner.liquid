@@ -5,7 +5,7 @@
 
 {%- liquid
   assign s = section.settings
-  assign all_videos_url = blogs['castlefit'].url
+  assign all_videos_url = pages['castle-fit-listing'].url
 
   paginate blogs['afterdark'].articles by 250
     assign after_dark_urls = blogs['afterdark'].articles | map: 'url' | join: ','

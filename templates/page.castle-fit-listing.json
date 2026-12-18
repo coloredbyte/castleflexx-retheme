@@ -1,0 +1,334 @@
+{
+  "sections": {
+    "main": {
+      "type": "castlefit-videos",
+      "blocks": {
+        "blog-castlefit": {
+          "type": "blog",
+          "settings": {
+            "blog": "castlefit",
+            "tier": "castlefit",
+            "heading": "CastleFit Series"
+          }
+        },
+        "blog-afterdark": {
+          "type": "blog",
+          "settings": {
+            "blog": "afterdark",
+            "tier": "after_dark",
+            "heading": "After Dark Series"
+          }
+        },
+        "pain": {
+          "type": "group",
+          "settings": {
+            "label": "Pain Area",
+            "prefix": "Pain",
+            "order": "Lower Back Pain|Sciatica|Hip Pain|Plantar Fasciitis|Tight Calves|Shoulder Pain|Knee Pain|Neck Pain|General Stiffness|No Pain / Prevention",
+            "fallback": "",
+            "duration": false
+          }
+        },
+        "level": {
+          "type": "group",
+          "settings": {
+            "label": "Level",
+            "prefix": "Level",
+            "order": "Beginner|Intermediate|Advanced|All Levels",
+            "fallback": "",
+            "duration": false
+          }
+        },
+        "position": {
+          "type": "group",
+          "settings": {
+            "label": "Position",
+            "prefix": "Position",
+            "order": "Seated|Standing|Lying Down|Floor-Based",
+            "fallback": "",
+            "duration": false
+          }
+        },
+        "body": {
+          "type": "group",
+          "settings": {
+            "label": "Body Region",
+            "prefix": "Body",
+            "order": "Neck & Shoulders|Upper Back|Lower Back|Hips & Glutes|Hamstrings|Knees|Calves & Ankles|Feet|Full Body",
+            "fallback": "",
+            "duration": false
+          }
+        },
+        "audience": {
+          "type": "group",
+          "settings": {
+            "label": "Audience",
+            "prefix": "Audience",
+            "order": "Beginners|Adults 65+|Athletes & Active Adults|Limited Mobility|General Wellness",
+            "fallback": "",
+            "duration": false
+          }
+        },
+        "language": {
+          "type": "group",
+          "settings": {
+            "label": "Language",
+            "prefix": "Language",
+            "order": "English|Spanish",
+            "fallback": "English",
+            "duration": false
+          }
+        },
+        "length": {
+          "type": "group",
+          "settings": {
+            "label": "Class Duration",
+            "prefix": "",
+            "order": "",
+            "fallback": "",
+            "duration": true
+          }
+        },
+        "pill-back-pain": {
+          "type": "pill",
+          "settings": {
+            "title": "Back Pain",
+            "tag": "back pain"
+          }
+        },
+        "pill-hip-pain": {
+          "type": "pill",
+          "settings": {
+            "title": "Hip Pain",
+            "tag": "hip pain"
+          }
+        },
+        "pill-plantar-fasciitis": {
+          "type": "pill",
+          "settings": {
+            "title": "Plantar Fasciitis",
+            "tag": "plantar fasciitis"
+          }
+        },
+        "pill-tight-calves": {
+          "type": "pill",
+          "settings": {
+            "title": "Tight Calves",
+            "tag": "tight calves"
+          }
+        },
+        "pill-general-stiffness": {
+          "type": "pill",
+          "settings": {
+            "title": "General Stiffness",
+            "tag": "general stiffness"
+          }
+        },
+        "pill-full-body": {
+          "type": "pill",
+          "settings": {
+            "title": "Full Body",
+            "tag": "full body"
+          }
+        },
+        "pill-adults-65": {
+          "type": "pill",
+          "settings": {
+            "title": "Adults 65+",
+            "tag": "65+"
+          }
+        },
+        "pill-shoulder-neck": {
+          "type": "pill",
+          "settings": {
+            "title": "Shoulder & Neck",
+            "tag": "shoulder"
+          }
+        },
+        "series-1": {
+          "type": "series",
+          "settings": {
+            "name": "Getting Started Series",
+            "title": "Getting Started"
+          }
+        },
+        "series-2": {
+          "type": "series",
+          "settings": {
+            "name": "How to properly use your CastleFlexx",
+            "title": "How to Use It"
+          }
+        },
+        "series-3": {
+          "type": "series",
+          "settings": {
+            "name": "Couch Potato Series",
+            "title": "Couch Potato"
+          }
+        },
+        "series-4": {
+          "type": "series",
+          "settings": {
+            "name": "Flows",
+            "title": ""
+          }
+        },
+        "series-5": {
+          "type": "series",
+          "settings": {
+            "name": "Strength Training",
+            "title": ""
+          }
+        },
+        "series-6": {
+          "type": "series",
+          "settings": {
+            "name": "Upper Body",
+            "title": ""
+          }
+        },
+        "series-7": {
+          "type": "series",
+          "settings": {
+            "name": "Balance Standing",
+            "title": "Standing Balance"
+          }
+        },
+        "series-8": {
+          "type": "series",
+          "settings": {
+            "name": "Seniors Age 65+",
+            "title": "Adults 65+"
+          }
+        },
+        "series-9": {
+          "type": "series",
+          "settings": {
+            "name": "Kids - Ages 5-14",
+            "title": "Kids"
+          }
+        },
+        "series-10": {
+          "type": "series",
+          "settings": {
+            "name": "Home Office - Stretching in your work cave",
+            "title": "Home Office"
+          }
+        },
+        "series-11": {
+          "type": "series",
+          "settings": {
+            "name": "Marathon Training / Pro Athletes",
+            "title": "Marathon Training"
+          }
+        },
+        "series-12": {
+          "type": "series",
+          "settings": {
+            "name": "Cyclists | Peloton | Soul Cycle",
+            "title": "Cyclists"
+          }
+        },
+        "series-13": {
+          "type": "series",
+          "settings": {
+            "name": "Pitchers - Pro Baseball Players Only",
+            "title": "Pitchers"
+          }
+        },
+        "series-14": {
+          "type": "series",
+          "settings": {
+            "name": "Learn Series - Short videos explaining each chronic pain issue",
+            "title": "Learn About Pain"
+          }
+        },
+        "series-15": {
+          "type": "series",
+          "settings": {
+            "name": "CastleFlexx HEAT Edition",
+            "title": "HEAT Edition"
+          }
+        },
+        "series-16": {
+          "type": "series",
+          "settings": {
+            "name": "After Dark - Short Library",
+            "title": "Short Library"
+          }
+        },
+        "series-17": {
+          "type": "series",
+          "settings": {
+            "name": "After Dark - Extended",
+            "title": "Extended"
+          }
+        },
+        "series-18": {
+          "type": "series",
+          "settings": {
+            "name": "After Dark - Workouts",
+            "title": "Workouts"
+          }
+        },
+        "series-19": {
+          "type": "series",
+          "settings": {
+            "name": "After Dark - By the Pool",
+            "title": "By the Pool"
+          }
+        },
+        "series-20": {
+          "type": "series",
+          "settings": {
+            "name": "After Dark - Sport Edition",
+            "title": "Sport Edition"
+          }
+        }
+      },
+      "block_order": [
+        "blog-castlefit",
+        "blog-afterdark",
+        "series-1",
+        "series-2",
+        "series-3",
+        "series-4",
+        "series-5",
+        "series-6",
+        "series-7",
+        "series-8",
+        "series-9",
+        "series-10",
+        "series-11",
+        "series-12",
+        "series-13",
+        "series-14",
+        "series-15",
+        "series-16",
+        "series-17",
+        "series-18",
+        "series-19",
+        "series-20",
+        "pain",
+        "level",
+        "position",
+        "body",
+        "audience",
+        "language",
+        "length",
+        "pill-back-pain",
+        "pill-hip-pain",
+        "pill-plantar-fasciitis",
+        "pill-tight-calves",
+        "pill-general-stiffness",
+        "pill-full-body",
+        "pill-adults-65",
+        "pill-shoulder-neck"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
