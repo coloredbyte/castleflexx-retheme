@@ -274,6 +274,16 @@
             "duration": false
           }
         },
+        "teacher": {
+          "type": "group",
+          "settings": {
+            "label": "Teacher",
+            "prefix": "Teacher",
+            "order": "Dan Castle|Sydnee Lincoln",
+            "fallback": "",
+            "duration": false
+          }
+        },
         "length": {
           "type": "group",
           "settings": {
@@ -350,6 +360,7 @@
         "body",
         "audience",
         "language",
+        "teacher",
         "length",
         "pill-back-pain",
         "pill-hip-pain",
