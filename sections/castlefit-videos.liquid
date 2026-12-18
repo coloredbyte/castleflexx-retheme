@@ -34,8 +34,8 @@
         <h2>{{ s.series_heading | escape }}</h2>
         <button type="button" data-videos-series-all data-more="{{ s.see_all_label | escape }}" data-less="{{ s.see_less_label | escape }}">{{ s.see_all_label | escape }}</button>
         <div class="cfp-arrows">
-          <button type="button" class="cfp-arrows__back" data-portal-slide="-1" aria-label="Previous series">&#8594;</button>
-          <button type="button" data-portal-slide="1" aria-label="Next series">&#8594;</button>
+          <button type="button" data-portal-slide="-1" aria-label="Previous series"><img class="cfp-arrows__back" src="{{ 'castlefit-portal-arrow.svg' | asset_url }}" alt="" width="16" height="16"></button>
+          <button type="button" data-portal-slide="1" aria-label="Next series"><img src="{{ 'castlefit-portal-arrow.svg' | asset_url }}" alt="" width="16" height="16"></button>
         </div>
       </div>
       <div class="cfp-track cfv__series-track"></div>
