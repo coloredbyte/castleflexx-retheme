@@ -18,8 +18,12 @@
 {{ 'castlefit-videos.css' | asset_url | stylesheet_tag }}
 
 {% render 'castlefit-class-data', blog_handle: handle %}
+{%- comment -%} After Dark series cards sit beside the CastleFit ones. {%- endcomment -%}
+{%- unless is_after_dark -%}
+  {% render 'castlefit-class-data', blog_handle: 'afterdark' %}
+{%- endunless -%}
 
-<div class="cfp cfp--fit cfp--ad cfv" data-videos="{{ handle }}" data-section="{{ section.id }}" data-page-size="{{ s.page_size }}" data-tag="{{ current_tags.first | escape }}">
+<div class="cfp cfv{% render 'castlefit-tier-classes' %}" data-videos="{{ handle }}" data-section="{{ section.id }}" data-page-size="{{ s.page_size }}" data-tag="{{ current_tags.first | escape }}" data-after-dark-url="{{ blogs['afterdark'].url }}">
   <div class="cfv__wrap">
     <a class="cfv__crumb" href="/pages/castle-fit-portal">{{ s.crumb_label | escape }}</a>
     <h1 class="cfv__title">{% if is_after_dark %}{{ blog.title | escape }}{% else %}{{ s.heading | escape }}{% endif %}</h1>

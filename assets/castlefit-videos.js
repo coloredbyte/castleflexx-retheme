@@ -41,13 +41,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function parse(node) {
     try {
-      return JSON.parse(node.textContent).map((item) => ({ ...item, afterDark: handle === 'afterdark' }));
+      return JSON.parse(node.textContent)
+        .map((item) => ({ ...item, series: item.series || [], afterDark: handle === 'afterdark' }));
     } catch (error) {
       return [];
     }
   }
 
   const dataIn = (scope) => scope.querySelector(`[data-castlefit-classes="${handle}"]`);
+
+  // Web marks the member's tier on the section, the app on <html> after load.
+  const hasAfterDark = () => root.classList.contains('cfp--ad')
+    || document.documentElement.classList.contains('appbrew-after-dark');
+
+  // The other blog's classes, for its series cards only.
+  function otherClasses() {
+    const node = handle === 'castlefit' && document.querySelector('[data-castlefit-classes="afterdark"]');
+    if (!node || !hasAfterDark()) {
+      return [];
+    }
+
+    try {
+      return JSON.parse(node.textContent).map((item) => ({ ...item, series: item.series || [], elsewhere: true }));
+    } catch (error) {
+      return [];
+    }
+  }
 
   // Liquid renders 250 classes a page; fetch the rest.
   async function loadClasses() {
@@ -108,6 +127,11 @@ document.addEventListener('DOMContentLoaded', () => {
     card.querySelector('[data-card-title]').textContent = titleOf(name);
     card.querySelector('[data-card-meta]').textContent = progressOf(list);
     card.addEventListener('click', () => {
+      if (list[0].elsewhere) {
+        window.location.assign(`${root.dataset.afterDarkUrl}?series=${encodeURIComponent(name)}`);
+        return;
+      }
+
       state = { selected: {}, series: name, tag: '', query: '', savedOnly: false };
       find('search').value = '';
       update();
@@ -118,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderSeries() {
-    const found = filters.listSeries(classes, seriesConfig.map((entry) => entry.name));
+    const found = filters.listSeries(classes.concat(otherClasses()), seriesConfig.map((entry) => entry.name));
     const track = find('series').querySelector('.cfp-track');
 
     find('series').hidden = !found.length;
@@ -258,6 +282,13 @@ document.addEventListener('DOMContentLoaded', () => {
     render();
   });
   find('reset').addEventListener('click', reset);
+
+  // The app reports the member's tiers after load.
+  new MutationObserver(() => {
+    if (classes.length) {
+      renderSeries();
+    }
+  }).observe(document.documentElement, { attributeFilter: ['class'] });
 
   // Home category cards arrive asking for the drawer.
   const wanted = new URLSearchParams(window.location.search).get('open');
