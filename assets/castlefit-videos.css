@@ -51,3 +51,6 @@
 @media screen and (min-width: 990px) and (max-width: 1279px) {
   .cfv__wrap { padding-left: 20px; padding-right: 20px; }
 }
+
+/* The stand-in logo sits whole on a light card. */
+.cfv .cfp-video__media img[src*="castlefit-logo"] { object-fit: contain; padding: 0 20%; box-sizing: border-box; background: var(--cfp-soft); }
