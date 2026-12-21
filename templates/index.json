@@ -1854,7 +1854,7 @@
         "padding_bottom": 0,
         "min_columns_mobile": "1",
         "spacing_mobile": 4,
-        "height_mobile": 340,
+        "height_mobile": 200,
         "show_section_divider_mobile": false,
         "full_width_mobile": true,
         "edge_style_mobile": "square",
