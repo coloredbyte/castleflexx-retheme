@@ -980,8 +980,8 @@
             "icon": "none",
             "another_icon": "",
             "custom_icon": "",
-            "heading": "Whats the difference between the one time purchase VS. the subscription purchase aside from the price?",
-            "row_content": "<p>The annual subscription includes the benefit of 60 days satisfaction guarantee AND 1 year of product insurance. If your device breaks or gets damaged just email us and we will replace it for you.</p>",
+            "heading": "What's the difference between the one-time purchase and the subscription?",
+            "row_content": "<p>Both include the same classes and the same experience. One-time purchases have a 30-day refund window. Annual subscriptions have a 60-day refund window. We offer subscribers an incentive to stick with our class system because consistency is the key with CastleFlexx.</p>",
             "open_by_default": true
           }
         },
@@ -1006,12 +1006,24 @@
             "row_content": "<p>Log in on your phone using the CastleFIT app or sign in from any computer and mirror to your big screen.</p>",
             "open_by_default": false
           }
+        },
+        "frequently_asked_question_AfDk01": {
+          "type": "frequently_asked_question",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "Is CastleFIT After Dark included?",
+            "row_content": "<p>No. After Dark is an optional add-on, sold separately.</p>",
+            "open_by_default": false
+          }
         }
       },
       "block_order": [
         "frequently_asked_question_zgntQa",
         "frequently_asked_question_8BePgA",
-        "frequently_asked_question_r6rFNk"
+        "frequently_asked_question_r6rFNk",
+        "frequently_asked_question_AfDk01"
       ],
       "custom_css": [],
       "name": "t:sections.question_and_answer.name",
