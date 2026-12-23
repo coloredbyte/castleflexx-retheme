@@ -217,7 +217,9 @@
               <div x-intersect.once.margin.200px="if($el.innerHTML.trim() === '') $el.remove();" x-data="{ open: {{ faq_default_open | strip }}, catIndex: {{ forloop.index0 }}, isOpen(i) { return this.open.includes(i) }, toggle(i) { this.open.includes(i) ? this.open = this.open.filter(x => x !== i) : this.open.push(i) } }" class="x-block-faq-content grid grid-cols-1{% if section.settings.desktop_layout == "2" %} md:grid md:grid-cols-2{% endif %}{% if section.settings.show_border or section.settings.row_background %} gap-x-2.5 gap-y-2.5{% else %} gap-x-2.5{% endif %}">
               {% # theme-check-enable UnclosedHTMLElement %}
             {% endif %}
-            {% if block.settings.heading and block.settings.row_content %}
+            {%- comment -%} Drop questions that don't apply in a market, e.g. returns in the UK ("GB") {%- endcomment -%}
+            {%- assign hidden_countries = block.settings.hidden_countries | remove: ' ' | upcase | split: ',' -%}
+            {% if block.settings.heading and block.settings.row_content %}{% unless hidden_countries contains localization.country.iso_code %}
               <div {% unless forloop.first %}{% unless section.settings.row_background %}x-intersect.once.margin.200px="if({{ forloop.index }} == catIndex + 1) $el.classList.add('border-t'); if({{ forloop.index }} == catIndex + 2) $el.classList.add('md:border-t')"{% endunless %}{% endunless %} class="x-block-faq-item-{{ forloop.index }} faq-item{% if section.settings.show_border %}{% unless section.settings.row_background %} border{% if settings.edges_type == 'rounded_corners' %} rounded-[10px]{% endif %}{% endunless %}{% else %}{% unless section.settings.row_background %} border-b md:pt-0{% unless forloop.index > 1 %} border-t{% endunless %}{% if forloop.index == 2 and section.settings.desktop_layout == "2" %} md:border-t{% endif %}{% endunless %}{% endif %}"
                 {% if section.settings.collapsible %}
                   {% unless section.settings.show_border %}
@@ -287,7 +289,7 @@
                   </div>
                 </div>
               </div>
-            {% endif %}
+            {% endunless %}{% endif %}
             {% if forloop.last %}
               {% # theme-check-disable UnclosedHTMLElement %}
               </div>
@@ -310,7 +312,9 @@
         {%- for block in section.blocks -%}
           {%- case block.type -%}
             {% when 'frequently_asked_question' %}
-              {% if block.settings.heading and block.settings.row_content %}
+              {%- comment -%} Drop questions that don't apply in a market, e.g. returns in the UK ("GB") {%- endcomment -%}
+              {%- assign hidden_countries = block.settings.hidden_countries | remove: ' ' | upcase | split: ',' -%}
+              {% if block.settings.heading and block.settings.row_content %}{% unless hidden_countries contains localization.country.iso_code %}
                 <div class="x-block-faq-item-{{ forloop.index }} faq-item{% if section.settings.show_border %}{% unless section.settings.row_background %} border{% if settings.edges_type == 'rounded_corners' %} rounded-[10px]{% endif %}{% endunless %}{% else %}{% unless section.settings.row_background %} border-b md:pt-0{% unless forloop.index > 1 %} border-t{% endunless %}{% if forloop.index == 2 and section.settings.desktop_layout == "2" %} md:border-t{% endif %}{% endunless %}{% endif %}"
                   {% if section.settings.collapsible %}
                     {% unless section.settings.show_border %}
@@ -380,7 +384,7 @@
                     </div>
                   </div>
                 </div>
-              {% endif %}
+              {% endunless %}{% endif %}
             {% when 'category' %}
               {%- if block.settings.title != blank -%}
                 <div
@@ -1230,6 +1234,12 @@
           "id": "row_content",
           "default": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>",
           "label": "t:sections.question_and_answer.blocks.frequently_asked_question.settings.row_content.label"
+        },
+        {
+          "type": "text",
+          "id": "hidden_countries",
+          "label": "Hide in countries",
+          "info": "Country codes, comma separated. e.g. GB"
         },
         {
           "type": "checkbox",

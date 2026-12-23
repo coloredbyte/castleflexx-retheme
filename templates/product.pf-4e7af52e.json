@@ -481,6 +481,7 @@
             "custom_icon": "",
             "heading": "What is your return policy?",
             "row_content": "<p>We offer a 30-day return policy.</p>",
+            "hidden_countries": "GB",
             "open_by_default": false
           }
         }
